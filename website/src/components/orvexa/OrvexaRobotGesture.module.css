@@ -1,0 +1,186 @@
+.stage {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 720 / 1050;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 16px 26px rgb(12 72 128 / 16%));
+}
+
+.floorShadow {
+  position: absolute;
+  left: 52%;
+  bottom: 1.5%;
+  width: 44%;
+  height: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(10 62 114 / 24%) 0%,
+    rgb(10 62 114 / 8%) 55%,
+    transparent 75%
+  );
+  transform: translateX(-50%);
+  animation: shadowPulse 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mascot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 52% 96%;
+  animation: roboBreathe 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.layer {
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.headLayer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 56.11% 20.76%;
+  animation: roboHeadGesture 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.visorOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.eyeGlow {
+  animation: eyeGlowPulse 4.6s ease-in-out infinite;
+}
+
+.eyelid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+.armLayer {
+  position: absolute;
+  inset: 0;
+  transform-origin: 39.03% 36.10%;
+  animation: roboThumbsGesture 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  transition: transform 280ms ease;
+  will-change: transform;
+}
+
+.stage:hover .armLayer {
+  animation-duration: 2.8s;
+}
+
+@keyframes roboBreathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  45% {
+    transform: translate3d(0, -4px, 0) scaleY(1.01);
+  }
+}
+
+@keyframes roboHeadGesture {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
+  }
+  22% {
+    transform: rotate(2deg) translate3d(0, -2px, 0);
+  }
+  45% {
+    transform: rotate(-0.8deg) translate3d(0, -1px, 0);
+  }
+  68% {
+    transform: rotate(1.6deg) translate3d(0, -1px, 0);
+  }
+}
+
+@keyframes roboThumbsGesture {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  18% {
+    transform: rotate(-6deg) translate3d(1px, -5px, 0);
+  }
+  34% {
+    transform: rotate(-1.5deg) translate3d(0, -1px, 0);
+  }
+  52% {
+    transform: rotate(-7deg) translate3d(1px, -6px, 0);
+  }
+  74% {
+    transform: rotate(1.8deg) translate3d(0, 2px, 0);
+  }
+}
+
+@keyframes eyeBlink {
+  0%,
+  42%,
+  48%,
+  53%,
+  59%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  45%,
+  56% {
+    transform: scaleY(1);
+    opacity: 0.96;
+  }
+}
+
+@keyframes eyeGlowPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  24%,
+  52% {
+    opacity: 1;
+  }
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 0.9;
+  }
+  45% {
+    transform: translateX(-50%) scale(0.95);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot,
+  .headLayer,
+  .armLayer,
+  .eyelid,
+  .eyeGlow,
+  .floorShadow {
+    animation: none;
+    transform: none;
+  }
+
+  .eyelid {
+    opacity: 0;
+  }
+}

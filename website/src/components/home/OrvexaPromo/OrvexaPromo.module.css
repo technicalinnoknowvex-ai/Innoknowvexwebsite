@@ -120,17 +120,18 @@
 	position: absolute;
 	z-index: 1;
 	right: 20%;
-	bottom: -3%;
-	width: 32%;
-	height: 112%;
-	max-width: 43%;
-	overflow: hidden;
+	bottom: 0;
+	width: 30%;
+	height: 98%;
+	max-width: 40%;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
 }
 
 .robot {
-	object-fit: cover;
-	object-position: center top;
-	transform: translateY(20%) scale(1.06);
+	object-fit: contain;
+	object-position: center bottom;
 	-webkit-user-drag: none;
 	user-select: none;
 }
@@ -299,10 +300,10 @@
 
 	.robotFrame {
 		right: 21%;
-		bottom: -2%;
-		width: 32%;
-		height: 104%;
-		max-width: 40%;
+		bottom: 0;
+		width: 31%;
+		height: 96%;
+		max-width: 38%;
 	}
 
 	.features {
@@ -362,16 +363,16 @@
 		position: relative;
 		right: auto;
 		bottom: auto;
-		width: min(100%, 380px);
-		height: 270px;
+		width: min(100%, 340px);
+		height: 340px;
 		max-width: 100%;
 		align-self: center;
-		margin: -8px 0 -18px;
+		margin: 0;
 	}
 
 	.robot {
-		object-position: center top;
-		transform: translateY(5%) scale(1.04);
+		object-position: center bottom;
+		transform: none;
 	}
 
 	.features {

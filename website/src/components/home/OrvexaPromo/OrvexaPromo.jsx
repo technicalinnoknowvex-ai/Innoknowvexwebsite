@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
 import orbitImage from "../../../assets/images/orvexa/orbit-transparent.webp";
-import robotAnimation from "../../../assets/images/orvexa/robot-animation-optimized.webp";
+import OrvexaRobotGesture from "../../orvexa/OrvexaRobotGesture";
 import styles from "./OrvexaPromo.module.css";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -54,15 +54,7 @@ export default function OrvexaSection() {
         </div>
 
         <div className={styles.robotFrame}>
-          <Image
-            src={robotAnimation}
-            unoptimized
-            alt="Friendly ORVEXA AI robot"
-            fill
-            sizes="(max-width: 700px) 80vw, 38vw"
-            className={styles.robot}
-            draggable={false}
-          />
+          <OrvexaRobotGesture sizes="(max-width: 700px) 75vw, 28vw" />
         </div>
 
         <ul className={styles.features}>
