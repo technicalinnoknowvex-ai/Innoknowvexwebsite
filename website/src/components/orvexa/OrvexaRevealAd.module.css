@@ -1,0 +1,382 @@
+.watchButton {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid rgb(7 143 239 / 32%);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 86%);
+  color: #07244d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgb(7 143 239 / 14%);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.watchButton:hover {
+  background: #fff;
+  border-color: #078fef;
+  box-shadow: 0 10px 26px rgb(7 143 239 / 24%);
+  transform: translateY(-1px);
+}
+
+.watchButtonCompact {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.playBadge {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #078fef, #22c1f6);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgb(34 193 246 / 45%);
+  animation: pulseRing 2.6s ease-out infinite;
+}
+
+.watchButtonCompact .playBadge {
+  width: 22px;
+  height: 22px;
+}
+
+/* Eye-catching floating vertical cinema teaser card */
+.floatingAd {
+  position: fixed;
+  z-index: 900;
+  right: 20px;
+  bottom: 20px;
+  width: 174px;
+  overflow: hidden;
+  border: 1px solid rgb(56 189 248 / 55%);
+  border-radius: 16px;
+  background: #061326;
+  box-shadow:
+    0 20px 44px rgb(3 14 34 / 42%),
+    0 0 24px rgb(14 165 233 / 28%);
+  animation: slideUpIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.floatingTopBar {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 16px;
+  background: linear-gradient(180deg, rgb(3 10 22 / 86%) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e0f5ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: dotBlink 1.8s ease-in-out infinite;
+}
+
+.floatingControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.floatingIconBtn {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  background: rgb(7 20 40 / 74%);
+  color: #e2f2ff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.floatingIconBtn:hover {
+  background: #078fef;
+  color: #fff;
+}
+
+.floatingMediaBtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  padding: 0;
+  border: 0;
+  background: #040d1b;
+  cursor: pointer;
+  text-align: left;
+}
+
+.floatingVideo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.floatingFooter {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 9px 9px;
+  background: linear-gradient(0deg, rgb(3 10 22 / 92%) 0%, transparent 100%);
+}
+
+.comingBadge {
+  padding: 2px 7px;
+  border: 1px solid rgb(56 189 248 / 50%);
+  border-radius: 999px;
+  background: rgb(7 143 239 / 28%);
+  color: #7dd3fc;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.expandHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Cinema Theater Modal */
+.modalBackdrop {
+  position: fixed;
+  z-index: 2200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(3 10 24 / 82%);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 180ms ease both;
+}
+
+.modalCard {
+  width: min(410px, 100%);
+  max-height: calc(100dvh - 36px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(56 189 248 / 45%);
+  border-radius: 20px;
+  background: linear-gradient(160deg, #081830 0%, #050f20 100%);
+  box-shadow:
+    0 28px 80px rgb(0 0 0 / 60%),
+    0 0 40px rgb(14 165 233 / 24%);
+  animation: riseIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.modalTitleGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e6f6ff;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.sparkleIcon {
+  color: #38bdf8;
+}
+
+.modalCloseBtn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+  color: #e2f2ff;
+  cursor: pointer;
+}
+
+.modalCloseBtn:hover {
+  background: rgb(255 255 255 / 18%);
+}
+
+.modalVideoWrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020813;
+}
+
+.modalVideo {
+  width: 100%;
+  max-height: min(70dvh, 660px);
+  aspect-ratio: 9 / 16;
+  display: block;
+  object-fit: contain;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid rgb(255 255 255 / 10%);
+}
+
+.modalCaption {
+  color: #b4d8f4;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.modalExploreLink {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #078fef, #22b7f0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.modalExploreLink:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 193 246 / 52%);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(34 193 246 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 193 246 / 0%);
+  }
+}
+
+@keyframes dotBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes slideUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .watchButton {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .floatingAd {
+    right: 12px;
+    bottom: 12px;
+    width: 128px;
+    border-radius: 13px;
+  }
+
+  .liveTag {
+    font-size: 8px;
+  }
+
+  .comingBadge {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playBadge,
+  .liveDot,
+  .floatingAd,
+  .modalBackdrop,
+  .modalCard {
+    animation: none;
+  }
+}

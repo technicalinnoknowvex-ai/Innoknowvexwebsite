@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Dancing_Script } from "next/font/google";
 import orbitImage from "../../../assets/images/orvexa/orbit-transparent.webp";
 import OrvexaRobotGesture from "../../orvexa/OrvexaRobotGesture";
+import OrvexaRevealAd from "../../orvexa/OrvexaRevealAd";
 import styles from "./OrvexaPromo.module.css";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -50,6 +51,7 @@ export default function OrvexaSection() {
             <Link href="/orvexa" className={styles.exploreButton}>
               Explore ORVEXA <span aria-hidden="true">→</span>
             </Link>
+            <OrvexaRevealAd buttonLabel="Watch Reveal" showFloating />
           </div>
         </div>
 

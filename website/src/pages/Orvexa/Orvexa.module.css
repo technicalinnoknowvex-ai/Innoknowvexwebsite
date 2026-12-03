@@ -98,11 +98,18 @@
   line-height: 1.65;
 }
 
+.statusActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 .comingSoonLabel {
   display: inline-flex;
   min-height: 38px;
   align-items: center;
-  margin-top: 24px;
   padding: 0 15px;
   border: 1px solid rgb(8 127 194 / 24%);
   border-radius: 999px;

@@ -6,6 +6,7 @@ import Footer from "../layout/Footer/Footer";
 import Header from "../layout/Header/Header";
 import orbitImage from "../../assets/images/orvexa/orbit-transparent.webp";
 import OrvexaRobotGesture from "./OrvexaRobotGesture";
+import OrvexaRevealAd from "./OrvexaRevealAd";
 import styles from "../../pages/Orvexa/Orvexa.module.css";
 
 export default function OrvexaPage() {
@@ -37,7 +38,14 @@ export default function OrvexaPage() {
               ORVEXA is being built to help you learn smarter, plan your career,
               and make more of every opportunity. Stay tuned.
             </p>
-            <span className={styles.comingSoonLabel}>Coming soon</span>
+            <div className={styles.statusActions}>
+              <span className={styles.comingSoonLabel}>Coming soon</span>
+              <OrvexaRevealAd
+                buttonLabel="Watch Reveal Trailer"
+                buttonVariant="comingSoon"
+                showExploreInModal={false}
+              />
+            </div>
             <Link className={styles.homeLink} href="/">
               <span aria-hidden="true">←</span> Back to home
             </Link>
