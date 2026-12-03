@@ -4,7 +4,7 @@ import Link from "next/link";
 import Footer from "../../components/layout/Footer/Footer";
 import Header from "../../components/layout/Header/Header";
 import orbitImage from "../../assets/images/orvexa/orbit-transparent.webp";
-import robotAnimation from "../../assets/images/orvexa/robot-animation-optimized.webp";
+import OrvexaRobotGesture from "../../components/orvexa/OrvexaRobotGesture";
 import styles from "./Orvexa.module.css";
 
 export default function Orvexa() {
@@ -60,15 +60,7 @@ export default function Orvexa() {
             </Link>
           </div>
           <div className={styles.robotFrame}>
-            <Image
-              alt="Friendly ORVEXA AI robot"
-              className={styles.robot}
-              fill
-              priority
-              sizes="(max-width: 700px) 76vw, 38vw"
-              src={robotAnimation}
-              unoptimized
-            />
+            <OrvexaRobotGesture />
           </div>
         </section>
       </main>
