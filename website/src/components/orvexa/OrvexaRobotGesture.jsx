@@ -250,6 +250,8 @@ function init2DKeyer(canvas) {
   };
 }
 
+const CLIP_START_TIME = 1.05;
+
 function getEyeGlowLevel(currentTime) {
   const wave = 0.5 - 0.5 * Math.cos(currentTime * Math.PI * 1.15);
   return 0.25 + 0.75 * wave;
@@ -293,6 +295,15 @@ export default function OrvexaRobotGesture({ className = "" }) {
 
     const drawCurrentFrame = () => {
       if (isDisposed || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if (video.currentTime < CLIP_START_TIME - 0.04) {
+        if (!video.seeking) {
+          video.currentTime = CLIP_START_TIME;
+        }
+        return;
+      }
+      if (Number.isFinite(video.duration) && video.currentTime >= video.duration - 0.06) {
+        video.currentTime = CLIP_START_TIME;
+      }
       syncCanvasDimensions();
       keyer.render(video, getEyeGlowLevel(video.currentTime));
       if (!hasPaintedFirstFrame) {
@@ -303,6 +314,9 @@ export default function OrvexaRobotGesture({ className = "" }) {
 
     const startVideo = () => {
       if (isDisposed || !isVisible || document.visibilityState === "hidden") return;
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA && video.currentTime < CLIP_START_TIME - 0.04) {
+        video.currentTime = CLIP_START_TIME;
+      }
       if (video.paused) {
         video.play().catch(() => {});
       }
@@ -357,9 +371,29 @@ export default function OrvexaRobotGesture({ className = "" }) {
           )
         : null;
 
+    const handleLoadedMetadata = () => {
+      if (video.currentTime < CLIP_START_TIME) {
+        video.currentTime = CLIP_START_TIME;
+      }
+    };
+
     const handleLoadedData = () => {
+      if (video.currentTime < CLIP_START_TIME - 0.04) {
+        video.currentTime = CLIP_START_TIME;
+        return;
+      }
       syncCanvasDimensions();
       drawCurrentFrame();
+      startVideo();
+    };
+
+    const handleSeeked = () => {
+      drawCurrentFrame();
+      startVideo();
+    };
+
+    const handleEnded = () => {
+      video.currentTime = CLIP_START_TIME;
       startVideo();
     };
 
@@ -372,15 +406,24 @@ export default function OrvexaRobotGesture({ className = "" }) {
     };
 
     observer?.observe(stage);
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
     video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("seeked", handleSeeked);
+    video.addEventListener("ended", handleEnded);
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      handleLoadedMetadata();
+    }
     startVideo();
     scheduleNextFrame();
 
     return () => {
       isDisposed = true;
       observer?.disconnect();
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
       video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("seeked", handleSeeked);
+      video.removeEventListener("ended", handleEnded);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       stopLoop();
       keyer.dispose();
@@ -397,11 +440,9 @@ export default function OrvexaRobotGesture({ className = "" }) {
       <video
         ref={videoRef}
         aria-hidden="true"
-        autoPlay
         className={styles.videoSource}
         controlsList="nodownload noremoteplayback"
         disablePictureInPicture
-        loop
         muted
         playsInline
         preload="auto"
