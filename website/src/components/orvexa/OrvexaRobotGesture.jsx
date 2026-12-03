@@ -33,56 +33,12 @@ const FRAGMENT_SHADER_SOURCE = `
     float g = tex.g;
     float b = tex.b;
 
-    bool inVisor = (
-      vUv.x >= 0.415 &&
-      vUv.x <= 0.585 &&
-      vUv.y >= 0.215 &&
-      vUv.y <= 0.265
-    );
-
-    if (inVisor) {
-      float eyeBrightness = max(g, b);
-      if (eyeBrightness > 0.20 && b >= r - 0.04) {
-        float coreMask = smoothstep(0.20, 0.70, eyeBrightness);
-        vec3 cyanBoost = vec3(
-          mix(r, 0.72, coreMask * 0.35),
-          min(1.0, g + 0.16 * uGlow * coreMask),
-          min(1.0, b + 0.22 * uGlow * coreMask)
-        );
-        r = mix(r, cyanBoost.r, uGlow * coreMask);
-        g = mix(g, cyanBoost.g, uGlow);
-        b = mix(b, cyanBoost.b, uGlow);
-      } else {
-        float halo = 0.0;
-        vec2 o1 = vec2(0.004, 0.006);
-        vec2 o2 = vec2(0.008, 0.012);
-        vec4 s1 = texture2D(uTex, vUv + vec2(o1.x, 0.0));
-        vec4 s2 = texture2D(uTex, vUv - vec2(o1.x, 0.0));
-        vec4 s3 = texture2D(uTex, vUv + vec2(0.0, o1.y));
-        vec4 s4 = texture2D(uTex, vUv - vec2(0.0, o1.y));
-        vec4 s5 = texture2D(uTex, vUv + vec2(o2.x, o2.y));
-        vec4 s6 = texture2D(uTex, vUv - vec2(o2.x, o2.y));
-        halo += smoothstep(0.32, 0.85, s1.b) * step(s1.r - 0.04, s1.b);
-        halo += smoothstep(0.32, 0.85, s2.b) * step(s2.r - 0.04, s2.b);
-        halo += smoothstep(0.32, 0.85, s3.b) * step(s3.r - 0.04, s3.b);
-        halo += smoothstep(0.32, 0.85, s4.b) * step(s4.r - 0.04, s4.b);
-        halo += smoothstep(0.32, 0.85, s5.b) * step(s5.r - 0.04, s5.b) * 0.6;
-        halo += smoothstep(0.32, 0.85, s6.b) * step(s6.r - 0.04, s6.b) * 0.6;
-        float glowStrength = clamp(halo / 4.2, 0.0, 1.0) * uGlow * 0.42;
-        if (max(r, max(g, b)) < 0.25) {
-          r = min(1.0, r + glowStrength * 0.12);
-          g = min(1.0, g + glowStrength * 0.72);
-          b = min(1.0, b + glowStrength * 1.0);
-        }
-      }
-    }
-
     float maxRB = max(r, b);
     float greenExcess = g - maxRB;
     float greenRatio = greenExcess / max(g, 0.08);
 
     float alpha = 1.0;
-    if (!inVisor && g > 0.16 && greenExcess > 0.075) {
+    if (g > 0.16 && greenExcess > 0.075) {
       float alphaRatio = 1.0 - smoothstep(0.20, 0.38, greenRatio);
       float alphaExcess = 1.0 - smoothstep(0.075, 0.20, greenExcess);
       alpha = max(alphaRatio, alphaExcess);
@@ -101,6 +57,34 @@ const FRAGMENT_SHADER_SOURCE = `
         r = mix(r, whiteShell, mixAmt);
         g = mix(g, whiteShell, mixAmt);
         b = mix(b, whiteShell, mixAmt);
+      }
+    }
+
+    // Smooth elliptical LED eye-glow boost strictly on saturated cyan eye pixels
+    vec2 dv = (vUv - vec2(0.50, 0.21)) / vec2(0.11, 0.055);
+    float visorFalloff = 1.0 - smoothstep(0.55, 1.0, dot(dv, dv));
+    if (alpha > 0.5 && visorFalloff > 0.01) {
+      float cyanChroma = min(b - r, g - r);
+      if (cyanChroma > 0.14 && b > 0.35) {
+        float boost = uGlow * visorFalloff * smoothstep(0.14, 0.45, cyanChroma);
+        r = mix(r, min(1.0, r + 0.24), boost * 0.45);
+        g = min(1.0, g + 0.18 * boost);
+        b = min(1.0, b + 0.24 * boost);
+      } else if (max(r, max(g, b)) < 0.16 && greenExcess < 0.05) {
+        float halo = 0.0;
+        vec2 o1 = vec2(0.004, 0.006);
+        vec4 s1 = texture2D(uTex, vUv + vec2(o1.x, 0.0));
+        vec4 s2 = texture2D(uTex, vUv - vec2(o1.x, 0.0));
+        vec4 s3 = texture2D(uTex, vUv + vec2(0.0, o1.y));
+        vec4 s4 = texture2D(uTex, vUv - vec2(0.0, o1.y));
+        halo += smoothstep(0.40, 0.85, s1.b) * smoothstep(0.12, 0.35, s1.b - s1.r);
+        halo += smoothstep(0.40, 0.85, s2.b) * smoothstep(0.12, 0.35, s2.b - s2.r);
+        halo += smoothstep(0.40, 0.85, s3.b) * smoothstep(0.12, 0.35, s3.b - s3.r);
+        halo += smoothstep(0.40, 0.85, s4.b) * smoothstep(0.12, 0.35, s4.b - s4.r);
+        float glowStrength = clamp(halo / 3.2, 0.0, 1.0) * uGlow * visorFalloff * 0.38;
+        r = min(1.0, r + glowStrength * 0.10);
+        g = min(1.0, g + glowStrength * 0.72);
+        b = min(1.0, b + glowStrength * 1.0);
       }
     }
 
@@ -198,13 +182,10 @@ function init2DKeyer(canvas) {
       const pixels = frame.data;
       const wmMinX = Math.floor(width * 0.85);
       const wmMinY = Math.floor(height * 0.88);
-      const visorMinX = Math.floor(width * 0.415);
-      const visorMaxX = Math.ceil(width * 0.585);
-      const visorMinY = Math.floor(height * 0.215);
-      const visorMaxY = Math.ceil(height * 0.265);
 
       for (let y = 0; y < height; y += 1) {
-        const inVisorY = y >= visorMinY && y <= visorMaxY;
+        const uvY = y / height;
+        const dy = (uvY - 0.21) / 0.055;
         for (let x = 0; x < width; x += 1) {
           const i = (y * width + x) * 4;
           if (x > wmMinX && y > wmMinY) {
@@ -217,19 +198,16 @@ function init2DKeyer(canvas) {
           let b = pixels[i + 2] / 255;
           const rawG = g;
 
-          if (inVisorY && x >= visorMinX && x <= visorMaxX) {
-            const eyeBrightness = Math.max(g, b);
-            if (eyeBrightness > 0.2 && b >= r - 0.04) {
-              const coreMask = smoothstep(0.2, 0.7, eyeBrightness);
-              const boost = glow * coreMask;
-              r += (0.72 - r) * (boost * 0.35);
-              g = Math.min(1, g + 0.16 * boost);
-              b = Math.min(1, b + 0.22 * boost);
-            }
-          }
-
           const maxRB = Math.max(r, b);
           const greenExcess = g - maxRB;
+
+          let alpha = 1;
+          if (rawG > 0.16 && greenExcess > 0.075) {
+            const greenRatio = greenExcess / Math.max(rawG, 0.08);
+            const alphaRatio = 1 - smoothstep(0.2, 0.38, greenRatio);
+            const alphaExcess = 1 - smoothstep(0.075, 0.2, greenExcess);
+            alpha = Math.max(alphaRatio, alphaExcess);
+          }
 
           if (greenExcess > 0.015) {
             const spill = smoothstep(0.015, 0.14, greenExcess);
@@ -247,13 +225,16 @@ function init2DKeyer(canvas) {
             }
           }
 
-          let alpha = 1;
-          const inVisor = inVisorY && x >= visorMinX && x <= visorMaxX;
-          if (!inVisor && rawG > 0.16 && greenExcess > 0.075) {
-            const greenRatio = greenExcess / Math.max(rawG, 0.08);
-            const alphaRatio = 1 - smoothstep(0.2, 0.38, greenRatio);
-            const alphaExcess = 1 - smoothstep(0.075, 0.2, greenExcess);
-            alpha = Math.max(alphaRatio, alphaExcess);
+          if (alpha > 0.5) {
+            const dx = (x / width - 0.5) / 0.11;
+            const visorFalloff = 1 - smoothstep(0.55, 1, dx * dx + dy * dy);
+            const cyanChroma = Math.min(b - r, g - r);
+            if (visorFalloff > 0.01 && cyanChroma > 0.14 && b > 0.35) {
+              const boost = glow * visorFalloff * smoothstep(0.14, 0.45, cyanChroma);
+              r += (Math.min(1, r + 0.24) - r) * (boost * 0.45);
+              g = Math.min(1, g + 0.18 * boost);
+              b = Math.min(1, b + 0.24 * boost);
+            }
           }
 
           pixels[i] = Math.round(r * 255);
