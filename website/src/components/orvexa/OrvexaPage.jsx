@@ -43,10 +43,7 @@ export default function OrvexaPage() {
             </Link>
           </div>
           <div className={styles.robotFrame}>
-            <OrvexaRobotGesture
-              priority
-              sizes="(max-width: 760px) 78vw, 38vw"
-            />
+            <OrvexaRobotGesture />
           </div>
         </section>
       </main>

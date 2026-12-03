@@ -54,7 +54,7 @@ export default function OrvexaSection() {
         </div>
 
         <div className={styles.robotFrame}>
-          <OrvexaRobotGesture sizes="(max-width: 700px) 75vw, 28vw" />
+          <OrvexaRobotGesture />
         </div>
 
         <ul className={styles.features}>
