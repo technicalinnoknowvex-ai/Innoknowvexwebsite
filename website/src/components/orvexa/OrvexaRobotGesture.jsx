@@ -1,12 +1,13 @@
 import Image from "next/image";
 import roboBody from "../../assets/images/orvexa/orvexa-robo-body.png";
 import roboHead from "../../assets/images/orvexa/orvexa-robo-head.png";
-import roboArm from "../../assets/images/orvexa/orvexa-robo-arm.png";
+import roboThumbArm from "../../assets/images/orvexa/orvexa-robo-arm.png";
+import roboWaveArm from "../../assets/images/orvexa/orvexa-robo-wave-arm.png";
 import styles from "./OrvexaRobotGesture.module.css";
 
 /**
- * Renders the studio-cutout ORVEXA mascot with articulated thumbs-up,
- * head-nod, breathing, and blinking visor eye gestures.
+ * Renders the studio-cutout ORVEXA mascot performing expressive "Hi" wave,
+ * thumbs-up, head-nod, breathing, and blinking visor eye gestures.
  */
 export default function OrvexaRobotGesture({
   className = "",
@@ -15,7 +16,7 @@ export default function OrvexaRobotGesture({
 }) {
   return (
     <div
-      aria-label="Friendly ORVEXA AI robot giving a thumbs-up gesture"
+      aria-label="Friendly ORVEXA AI robot waving hello and giving a thumbs-up gesture"
       className={`${styles.stage} ${className}`.trim()}
       role="img"
     >
@@ -47,49 +48,49 @@ export default function OrvexaRobotGesture({
           <svg
             aria-hidden="true"
             className={styles.visorOverlay}
-            viewBox="0 0 720 1050"
+            viewBox="0 0 900 1300"
           >
             <defs>
               <radialGradient id="orvexaEyeGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#9cf4ff" stopOpacity="0.82" />
-                <stop offset="55%" stopColor="#1bc4ff" stopOpacity="0.34" />
+                <stop offset="0%" stopColor="#9cf4ff" stopOpacity="0.85" />
+                <stop offset="55%" stopColor="#1bc4ff" stopOpacity="0.36" />
                 <stop offset="100%" stopColor="#1bc4ff" stopOpacity="0" />
               </radialGradient>
             </defs>
             <circle
               className={styles.eyeGlow}
-              cx="375"
-              cy="145"
-              r="22"
+              cx="471"
+              cy="176"
+              r="28"
               fill="url(#orvexaEyeGlow)"
             />
             <circle
               className={styles.eyeGlow}
-              cx="452"
-              cy="162"
-              r="22"
+              cx="568"
+              cy="198"
+              r="28"
               fill="url(#orvexaEyeGlow)"
             />
             <ellipse
-              className={`${styles.eyelid} ${styles.eyelidLeft}`}
-              cx="375"
-              cy="145"
-              rx="18"
-              ry="14"
+              className={styles.eyelid}
+              cx="471"
+              cy="176"
+              rx="22"
+              ry="17"
               fill="#07101d"
             />
             <ellipse
-              className={`${styles.eyelid} ${styles.eyelidRight}`}
-              cx="452"
-              cy="162"
-              rx="18"
-              ry="14"
+              className={styles.eyelid}
+              cx="568"
+              cy="198"
+              rx="22"
+              ry="17"
               fill="#07101d"
             />
           </svg>
         </div>
 
-        <div className={styles.armLayer} aria-hidden="true">
+        <div className={styles.thumbArmLayer} aria-hidden="true">
           <Image
             alt=""
             className={styles.layer}
@@ -97,7 +98,20 @@ export default function OrvexaRobotGesture({
             fill
             priority={priority}
             sizes={sizes}
-            src={roboArm}
+            src={roboThumbArm}
+            unoptimized
+          />
+        </div>
+
+        <div className={styles.waveArmLayer} aria-hidden="true">
+          <Image
+            alt=""
+            className={styles.layer}
+            draggable={false}
+            fill
+            priority={priority}
+            sizes={sizes}
+            src={roboWaveArm}
             unoptimized
           />
         </div>

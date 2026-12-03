@@ -119,11 +119,11 @@
 .robotFrame {
 	position: absolute;
 	z-index: 1;
-	right: 20%;
+	right: 19%;
 	bottom: 0;
-	width: 30%;
+	width: 32%;
 	height: 98%;
-	max-width: 40%;
+	max-width: 42%;
 	display: flex;
 	align-items: flex-end;
 	justify-content: center;
