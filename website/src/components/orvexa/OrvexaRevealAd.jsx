@@ -3,21 +3,16 @@
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Maximize2, Play, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import { Maximize2, Sparkles, Volume2, VolumeX, X } from "lucide-react";
 import styles from "./OrvexaRevealAd.module.css";
 
 const REVEAL_VIDEO_SRC = "/orvexa/orvexa-reveal.mp4";
 
 /**
- * Renders the "Watch Reveal" trigger button, an optional eye-catching floating
- * 9:16 teaser reel for the homepage, and a full-sound cinema theater modal.
+ * Renders an eye-catching floating 9:16 reveal advertisement reel on the homepage
+ * and expands into a full-sound cinema theater modal when clicked.
  */
-export default function OrvexaRevealAd({
-  buttonLabel = "Watch Reveal",
-  buttonVariant = "banner",
-  showExploreInModal = true,
-  showFloating = false,
-}) {
+export default function OrvexaRevealAd({ showExploreInModal = true }) {
   const [isFloatingVisible, setIsFloatingVisible] = useState(false);
   const [isFloatingMuted, setIsFloatingMuted] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -26,8 +21,6 @@ export default function OrvexaRevealAd({
   const closeButtonRef = useRef(null);
 
   useEffect(() => {
-    if (!showFloating) return undefined;
-
     const timerId = window.setTimeout(() => {
       setIsFloatingVisible(true);
     }, 800);
@@ -35,7 +28,7 @@ export default function OrvexaRevealAd({
     return () => {
       window.clearTimeout(timerId);
     };
-  }, [showFloating]);
+  }, []);
 
   useEffect(() => {
     const floatVideo = floatingVideoRef.current;
@@ -103,12 +96,7 @@ export default function OrvexaRevealAd({
     setIsFloatingMuted(nextMuted);
   }, [isFloatingMuted]);
 
-  const triggerClass =
-    buttonVariant === "comingSoon"
-      ? `${styles.watchButton} ${styles.watchButtonCompact}`
-      : styles.watchButton;
-
-  const floatingNode = showFloating && isFloatingVisible && !isModalOpen ? (
+  const floatingNode = isFloatingVisible && !isModalOpen ? (
     <aside
       aria-label="ORVEXA reveal advertisement"
       className={styles.floatingAd}
@@ -231,13 +219,6 @@ export default function OrvexaRevealAd({
 
   return (
     <>
-      <button className={triggerClass} onClick={openModal} type="button">
-        <span className={styles.playBadge} aria-hidden="true">
-          <Play size={13} fill="currentColor" />
-        </span>
-        <span>{buttonLabel}</span>
-      </button>
-
       {typeof document !== "undefined" && floatingNode && createPortal(floatingNode, document.body)}
       {typeof document !== "undefined" && modalNode && createPortal(modalNode, document.body)}
     </>

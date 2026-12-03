@@ -51,7 +51,7 @@ export default function OrvexaSection() {
             <Link href="/orvexa" className={styles.exploreButton}>
               Explore ORVEXA <span aria-hidden="true">→</span>
             </Link>
-            <OrvexaRevealAd buttonLabel="Watch Reveal" showFloating />
+            <OrvexaRevealAd />
           </div>
         </div>
 
