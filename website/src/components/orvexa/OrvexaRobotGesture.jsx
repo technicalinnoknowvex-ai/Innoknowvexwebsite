@@ -19,6 +19,7 @@ const FRAGMENT_SHADER_SOURCE = `
   precision mediump float;
   #endif
   uniform sampler2D uTex;
+  uniform float uBlink;
   varying vec2 vUv;
 
   void main() {
@@ -31,6 +32,24 @@ const FRAGMENT_SHADER_SOURCE = `
     float r = tex.r;
     float g = tex.g;
     float b = tex.b;
+
+    if (
+      uBlink > 0.01 &&
+      vUv.x >= 0.425 &&
+      vUv.x <= 0.575 &&
+      vUv.y >= 0.218 &&
+      vUv.y <= 0.262
+    ) {
+      float eyeBrightness = max(g, b);
+      if (eyeBrightness > 0.20 && b >= r - 0.04) {
+        float eyeMask = smoothstep(0.20, 0.46, eyeBrightness);
+        vec3 closedVisor = vec3(0.02, 0.045, 0.09);
+        vec3 blinked = mix(vec3(r, g, b), closedVisor, uBlink * 0.94 * eyeMask);
+        r = blinked.r;
+        g = blinked.g;
+        b = blinked.b;
+      }
+    }
 
     float maxRB = max(r, b);
     float greenExcess = g - maxRB;
@@ -111,11 +130,14 @@ function initWebGLKeyer(canvas) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
+  const blinkLoc = gl.getUniformLocation(program, "uBlink");
+
   return {
-    render(video) {
+    render(video, blink = 0) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
+      if (blinkLoc) gl.uniform1f(blinkLoc, blink);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -140,15 +162,20 @@ function init2DKeyer(canvas) {
   if (!ctx) return null;
 
   return {
-    render(video) {
+    render(video, blink = 0) {
       const { width, height } = canvas;
       ctx.drawImage(video, 0, 0, width, height);
       const frame = ctx.getImageData(0, 0, width, height);
       const pixels = frame.data;
       const wmMinX = Math.floor(width * 0.85);
       const wmMinY = Math.floor(height * 0.88);
+      const visorMinX = Math.floor(width * 0.425);
+      const visorMaxX = Math.ceil(width * 0.575);
+      const visorMinY = Math.floor(height * 0.218);
+      const visorMaxY = Math.ceil(height * 0.262);
 
       for (let y = 0; y < height; y += 1) {
+        const inVisorY = blink > 0.01 && y >= visorMinY && y <= visorMaxY;
         for (let x = 0; x < width; x += 1) {
           const i = (y * width + x) * 4;
           if (x > wmMinX && y > wmMinY) {
@@ -159,6 +186,17 @@ function init2DKeyer(canvas) {
           let r = pixels[i] / 255;
           let g = pixels[i + 1] / 255;
           let b = pixels[i + 2] / 255;
+
+          if (inVisorY && x >= visorMinX && x <= visorMaxX) {
+            const eyeBrightness = Math.max(g, b);
+            if (eyeBrightness > 0.2 && b >= r - 0.04) {
+              const blinkMix = blink * 0.94 * smoothstep(0.2, 0.46, eyeBrightness);
+              r += (0.02 - r) * blinkMix;
+              g += (0.045 - g) * blinkMix;
+              b += (0.09 - b) * blinkMix;
+            }
+          }
+
           const maxRB = Math.max(r, b);
           const greenExcess = g - maxRB;
 
@@ -197,6 +235,18 @@ function init2DKeyer(canvas) {
     },
     dispose() {},
   };
+}
+
+function blinkPulse(time, start, width = 0.17) {
+  if (time < start || time > start + width) return 0;
+  return Math.sin(((time - start) / width) * Math.PI);
+}
+
+function getBlinkAmount(currentTime) {
+  return Math.max(
+    blinkPulse(currentTime, 0.78, 0.17),
+    blinkPulse(currentTime, 1.92, 0.17),
+  );
 }
 
 /**
@@ -238,7 +288,7 @@ export default function OrvexaRobotGesture({ className = "" }) {
     const drawCurrentFrame = () => {
       if (isDisposed || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
       syncCanvasDimensions();
-      keyer.render(video);
+      keyer.render(video, getBlinkAmount(video.currentTime));
       if (!hasPaintedFirstFrame) {
         hasPaintedFirstFrame = true;
         setIsReady(true);
