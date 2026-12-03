@@ -33,12 +33,14 @@ const FRAGMENT_SHADER_SOURCE = `
     float g = tex.g;
     float b = tex.b;
 
-    if (
+    bool inVisor = (
       vUv.x >= 0.415 &&
       vUv.x <= 0.585 &&
       vUv.y >= 0.215 &&
       vUv.y <= 0.265
-    ) {
+    );
+
+    if (inVisor) {
       float eyeBrightness = max(g, b);
       if (eyeBrightness > 0.20 && b >= r - 0.04) {
         float coreMask = smoothstep(0.20, 0.70, eyeBrightness);
@@ -79,9 +81,12 @@ const FRAGMENT_SHADER_SOURCE = `
     float greenExcess = g - maxRB;
     float greenRatio = greenExcess / max(g, 0.08);
 
-    float alphaRatio = 1.0 - smoothstep(0.15, 0.34, greenRatio);
-    float alphaExcess = 1.0 - smoothstep(0.06, 0.18, greenExcess);
-    float alpha = (greenExcess > 0.045) ? min(alphaRatio, alphaExcess) : 1.0;
+    float alpha = 1.0;
+    if (!inVisor && g > 0.16 && greenExcess > 0.075) {
+      float alphaRatio = 1.0 - smoothstep(0.20, 0.38, greenRatio);
+      float alphaExcess = 1.0 - smoothstep(0.075, 0.20, greenExcess);
+      alpha = max(alphaRatio, alphaExcess);
+    }
 
     if (greenExcess > 0.015) {
       float spill = smoothstep(0.015, 0.14, greenExcess);
@@ -199,7 +204,7 @@ function init2DKeyer(canvas) {
       const visorMaxY = Math.ceil(height * 0.265);
 
       for (let y = 0; y < height; y += 1) {
-        const inVisorY = glow > 0.01 && y >= visorMinY && y <= visorMaxY;
+        const inVisorY = y >= visorMinY && y <= visorMaxY;
         for (let x = 0; x < width; x += 1) {
           const i = (y * width + x) * 4;
           if (x > wmMinX && y > wmMinY) {
@@ -210,6 +215,7 @@ function init2DKeyer(canvas) {
           let r = pixels[i] / 255;
           let g = pixels[i + 1] / 255;
           let b = pixels[i + 2] / 255;
+          const rawG = g;
 
           if (inVisorY && x >= visorMinX && x <= visorMaxX) {
             const eyeBrightness = Math.max(g, b);
@@ -242,11 +248,12 @@ function init2DKeyer(canvas) {
           }
 
           let alpha = 1;
-          if (greenExcess > 0.045) {
-            const greenRatio = greenExcess / Math.max(pixels[i + 1] / 255, 0.08);
-            const alphaRatio = 1 - smoothstep(0.15, 0.34, greenRatio);
-            const alphaExcess = 1 - smoothstep(0.06, 0.18, greenExcess);
-            alpha = Math.min(alphaRatio, alphaExcess);
+          const inVisor = inVisorY && x >= visorMinX && x <= visorMaxX;
+          if (!inVisor && rawG > 0.16 && greenExcess > 0.075) {
+            const greenRatio = greenExcess / Math.max(rawG, 0.08);
+            const alphaRatio = 1 - smoothstep(0.2, 0.38, greenRatio);
+            const alphaExcess = 1 - smoothstep(0.075, 0.2, greenExcess);
+            alpha = Math.max(alphaRatio, alphaExcess);
           }
 
           pixels[i] = Math.round(r * 255);
