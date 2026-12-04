@@ -6,34 +6,32 @@ import { X } from "lucide-react";
 import styles from "./ChristmasTheme.module.css";
 
 const SNOWFLAKES = [
-  { id: 1, left: "2%", size: 22, duration: "10.5s", delay: "-2s", drift: "24px", depth: "near", glyph: "❄" },
-  { id: 2, left: "5%", size: 13, duration: "13.5s", delay: "-6s", drift: "-18px", depth: "far", glyph: "dot" },
-  { id: 3, left: "9%", size: 24, duration: "11.5s", delay: "-9s", drift: "28px", depth: "near", glyph: "❅" },
-  { id: 4, left: "13%", size: 15, duration: "9.8s", delay: "-1s", drift: "-20px", depth: "mid", glyph: "dot" },
-  { id: 5, left: "17%", size: 18, duration: "14.5s", delay: "-11s", drift: "22px", depth: "mid", glyph: "❆" },
-  { id: 6, left: "21%", size: 12, duration: "12.8s", delay: "-4s", drift: "-24px", depth: "far", glyph: "dot" },
-  { id: 7, left: "25%", size: 25, duration: "15.2s", delay: "-8s", drift: "30px", depth: "near", glyph: "❅" },
-  { id: 8, left: "29%", size: 14, duration: "11.2s", delay: "-3s", drift: "-16px", depth: "mid", glyph: "dot" },
-  { id: 9, left: "34%", size: 20, duration: "13s", delay: "-10s", drift: "22px", depth: "mid", glyph: "❄" },
-  { id: 10, left: "38%", size: 11, duration: "10.2s", delay: "-5s", drift: "-18px", depth: "far", glyph: "dot" },
-  { id: 11, left: "42%", size: 23, duration: "14s", delay: "-7s", drift: "26px", depth: "near", glyph: "❆" },
-  { id: 12, left: "46%", size: 16, duration: "11.6s", delay: "-12s", drift: "-22px", depth: "mid", glyph: "dot" },
-  { id: 13, left: "50%", size: 19, duration: "15s", delay: "-2.5s", drift: "20px", depth: "mid", glyph: "❅" },
-  { id: 14, left: "54%", size: 12, duration: "10.8s", delay: "-6.5s", drift: "-18px", depth: "far", glyph: "dot" },
-  { id: 15, left: "58%", size: 25, duration: "13.2s", delay: "-9.5s", drift: "26px", depth: "near", glyph: "❄" },
-  { id: 16, left: "62%", size: 15, duration: "12s", delay: "-4.5s", drift: "-22px", depth: "mid", glyph: "dot" },
-  { id: 17, left: "66%", size: 21, duration: "14.2s", delay: "-8.5s", drift: "18px", depth: "near", glyph: "❅" },
-  { id: 18, left: "70%", size: 13, duration: "11.8s", delay: "-1.5s", drift: "-16px", depth: "far", glyph: "dot" },
-  { id: 19, left: "74%", size: 22, duration: "12.5s", delay: "-5.2s", drift: "24px", depth: "near", glyph: "❆" },
-  { id: 20, left: "78%", size: 14, duration: "10.6s", delay: "-9.1s", drift: "-20px", depth: "mid", glyph: "dot" },
-  { id: 21, left: "82%", size: 19, duration: "14.8s", delay: "-3.4s", drift: "22px", depth: "mid", glyph: "❄" },
-  { id: 22, left: "86%", size: 16, duration: "12.4s", delay: "-7.6s", drift: "-24px", depth: "mid", glyph: "dot" },
-  { id: 23, left: "90%", size: 24, duration: "13.6s", delay: "-10.4s", drift: "20px", depth: "near", glyph: "❅" },
-  { id: 24, left: "94%", size: 13, duration: "11.4s", delay: "-2.8s", drift: "-18px", depth: "far", glyph: "dot" },
-  { id: 25, left: "97%", size: 18, duration: "14.4s", delay: "-6.2s", drift: "-22px", depth: "mid", glyph: "✦" },
-  { id: 26, left: "31%", size: 26, duration: "16s", delay: "-13s", drift: "32px", depth: "near", glyph: "dot" },
-  { id: 27, left: "64%", size: 24, duration: "15.6s", delay: "-11.5s", drift: "-28px", depth: "near", glyph: "dot" },
-  { id: 28, left: "84%", size: 22, duration: "14.9s", delay: "-4.8s", drift: "26px", depth: "near", glyph: "dot" },
+  { id: 1, left: "2%", size: 11, duration: "12.5s", delay: "-2s", drift: "18px", depth: "near", glyph: "❄" },
+  { id: 2, left: "5%", size: 5, duration: "15.5s", delay: "-6s", drift: "-14px", depth: "far", glyph: "dot" },
+  { id: 3, left: "9%", size: 8, duration: "11.5s", delay: "-9s", drift: "20px", depth: "near", glyph: "dot" },
+  { id: 4, left: "13%", size: 6, duration: "10.8s", delay: "-1s", drift: "-16px", depth: "mid", glyph: "dot" },
+  { id: 5, left: "17%", size: 10, duration: "14.8s", delay: "-11s", drift: "15px", depth: "mid", glyph: "❅" },
+  { id: 6, left: "21%", size: 4, duration: "16.8s", delay: "-4s", drift: "-18px", depth: "far", glyph: "dot" },
+  { id: 7, left: "25%", size: 9, duration: "13.2s", delay: "-8s", drift: "22px", depth: "near", glyph: "dot" },
+  { id: 8, left: "29%", size: 6, duration: "12.2s", delay: "-3s", drift: "-12px", depth: "mid", glyph: "dot" },
+  { id: 9, left: "34%", size: 12, duration: "13.6s", delay: "-10s", drift: "16px", depth: "mid", glyph: "❆" },
+  { id: 10, left: "38%", size: 5, duration: "14.2s", delay: "-5s", drift: "-14px", depth: "far", glyph: "dot" },
+  { id: 11, left: "42%", size: 8, duration: "11.8s", delay: "-7s", drift: "19px", depth: "near", glyph: "dot" },
+  { id: 12, left: "46%", size: 7, duration: "12.6s", delay: "-12s", drift: "-16px", depth: "mid", glyph: "dot" },
+  { id: 13, left: "50%", size: 13, duration: "15s", delay: "-2.5s", drift: "15px", depth: "near", glyph: "❄" },
+  { id: 14, left: "54%", size: 5, duration: "15.8s", delay: "-6.5s", drift: "-14px", depth: "far", glyph: "dot" },
+  { id: 15, left: "58%", size: 9, duration: "12.2s", delay: "-9.5s", drift: "20px", depth: "near", glyph: "dot" },
+  { id: 16, left: "62%", size: 6, duration: "13s", delay: "-4.5s", drift: "-17px", depth: "mid", glyph: "dot" },
+  { id: 17, left: "66%", size: 11, duration: "14.4s", delay: "-8.5s", drift: "14px", depth: "mid", glyph: "❅" },
+  { id: 18, left: "70%", size: 4, duration: "16.4s", delay: "-1.5s", drift: "-13px", depth: "far", glyph: "dot" },
+  { id: 19, left: "74%", size: 8, duration: "12.5s", delay: "-5.2s", drift: "18px", depth: "near", glyph: "dot" },
+  { id: 20, left: "78%", size: 6, duration: "11.6s", delay: "-9.1s", drift: "-15px", depth: "mid", glyph: "dot" },
+  { id: 21, left: "82%", size: 10, duration: "14.8s", delay: "-3.4s", drift: "16px", depth: "mid", glyph: "❆" },
+  { id: 22, left: "86%", size: 7, duration: "12.9s", delay: "-7.6s", drift: "-18px", depth: "mid", glyph: "dot" },
+  { id: 23, left: "90%", size: 9, duration: "13.4s", delay: "-10.4s", drift: "17px", depth: "near", glyph: "dot" },
+  { id: 24, left: "94%", size: 5, duration: "15.4s", delay: "-2.8s", drift: "-14px", depth: "far", glyph: "dot" },
+  { id: 25, left: "97%", size: 7, duration: "14s", delay: "-6.2s", drift: "-16px", depth: "mid", glyph: "dot" },
+  { id: 26, left: "48%", size: 10, duration: "13.8s", delay: "-13s", drift: "21px", depth: "near", glyph: "dot" },
 ];
 
 const LIGHT_BULBS = [
@@ -145,33 +143,26 @@ function SnowBank() {
     <div className={styles.snowBankWrap} aria-hidden="true">
       <svg
         className={styles.snowBankSvg}
-        viewBox="0 0 1440 72"
+        viewBox="0 0 1440 36"
         preserveAspectRatio="none"
       >
-        {/* Distant icy blue drift shadow for realistic depth */}
+        {/* Subtle icy drift contour for depth against light backgrounds */}
         <path
-          d="M0,44 C140,22 280,52 440,34 C610,16 760,48 940,32 C1110,16 1280,44 1440,26 L1440,72 L0,72 Z"
-          fill="#d9ecff"
-          opacity="0.88"
+          d="M0,22 C160,11 310,27 490,17 C670,8 840,26 1020,16 C1190,8 1330,22 1440,14 L1440,36 L0,36 Z"
+          fill="#dcedff"
+          opacity="0.82"
         />
-        {/* Mid-layer soft snowbank */}
+        {/* Thin layer of soft collected snow */}
         <path
-          d="M0,50 C180,32 340,56 540,40 C720,26 900,54 1100,38 C1260,26 1360,44 1440,36 L1440,72 L0,72 Z"
-          fill="#eef7ff"
+          d="M0,26 C140,17 280,29 450,21 C630,14 790,28 970,20 C1140,13 1300,27 1440,19 L1440,36 L0,36 Z"
+          fill="#f2f8ff"
           opacity="0.94"
         />
-        {/* Foreground fresh white fallen snow crust */}
+        {/* Crisp white fresh powder dusting at the very bottom */}
         <path
-          d="M0,56 C120,42 250,62 410,48 C590,34 740,60 920,46 C1080,34 1260,58 1440,44 L1440,72 L0,72 Z"
+          d="M0,29 C130,22 270,32 430,25 C610,18 770,31 940,24 C1120,18 1280,30 1440,23 L1440,36 L0,36 Z"
           fill="#ffffff"
         />
-        {/* Settled snow specks along drift ridge */}
-        <circle cx="95" cy="48" r="2.2" fill="#ffffff" opacity="0.95" />
-        <circle cx="290" cy="54" r="1.8" fill="#dbeeff" opacity="0.9" />
-        <circle cx="520" cy="43" r="2.4" fill="#ffffff" opacity="0.95" />
-        <circle cx="770" cy="52" r="1.9" fill="#dbeeff" opacity="0.9" />
-        <circle cx="1030" cy="42" r="2.3" fill="#ffffff" opacity="0.95" />
-        <circle cx="1295" cy="50" r="2" fill="#dbeeff" opacity="0.9" />
       </svg>
     </div>
   );

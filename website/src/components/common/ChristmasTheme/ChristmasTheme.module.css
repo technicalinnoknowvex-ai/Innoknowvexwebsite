@@ -123,42 +123,44 @@
 .snowDot {
   border-radius: 50%;
   background: radial-gradient(
-    circle at 35% 35%,
+    circle at 40% 40%,
     #ffffff 0%,
-    #eaf6ff 48%,
-    rgb(186 230 253 / 72%) 78%,
+    rgb(240 249 255 / 92%) 42%,
+    rgb(186 230 253 / 45%) 72%,
     transparent 100%
   );
-  box-shadow:
-    0 2px 6px rgb(30 80 140 / 24%),
-    0 0 12px rgb(147 213 255 / 76%);
+  box-shadow: 0 1px 4px rgb(40 96 160 / 20%);
 }
 
 .snowDot[data-depth="near"] {
-  filter: blur(1.4px);
+  filter: blur(0.9px);
+}
+
+.snowDot[data-depth="mid"] {
+  filter: blur(0.3px);
 }
 
 .snowGlyph[data-depth="near"] {
-  filter: blur(0.4px);
+  filter: blur(0.25px);
 }
 
 .snowDot[data-depth="far"],
 .snowGlyph[data-depth="far"] {
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
-/* Snow accumulating along the bottom edge of the viewport */
+/* Light layer of snow collecting softly along the bottom edge of the screen */
 .snowBankWrap {
   position: fixed;
   z-index: 880;
   right: 0;
   bottom: 0;
   left: 0;
-  height: 44px;
+  height: 20px;
   pointer-events: none;
   transform-origin: bottom center;
-  filter: drop-shadow(0 -3px 8px rgb(56 128 196 / 20%));
-  animation: snowAccumulate 14s ease-out both;
+  filter: drop-shadow(0 -2px 5px rgb(56 128 196 / 16%));
+  animation: snowAccumulate 16s ease-out both;
 }
 
 .snowBankSvg {
@@ -364,31 +366,31 @@
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
     opacity: 0;
   }
   8% {
-    opacity: 0.94;
-  }
-  30% {
-    transform: translate3d(calc(var(--snow-drift, 20px) * -0.45), 26vh, 0) rotate(65deg);
-  }
-  65% {
-    transform: translate3d(calc(var(--snow-drift, 20px) * 0.65), 64vh, 0) rotate(145deg);
-  }
-  92% {
     opacity: 0.9;
   }
+  30% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -0.4), 28vh, 0) rotate(40deg);
+  }
+  65% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * 0.6), 66vh, 0) rotate(95deg);
+  }
+  92% {
+    opacity: 0.85;
+  }
   100% {
-    transform: translate3d(var(--snow-drift, 20px), 108vh, 0) rotate(220deg);
+    transform: translate3d(var(--snow-drift, 16px), 100vh, 0) rotate(140deg);
     opacity: 0;
   }
 }
 
 @keyframes snowAccumulate {
   0% {
-    opacity: 0.35;
-    transform: translateY(24px) scaleY(0.45);
+    opacity: 0.25;
+    transform: translateY(14px) scaleY(0.35);
   }
   100% {
     opacity: 1;
@@ -432,7 +434,7 @@
   }
 
   .snowBankWrap {
-    height: 30px;
+    height: 13px;
   }
 
   .greetingCard {
