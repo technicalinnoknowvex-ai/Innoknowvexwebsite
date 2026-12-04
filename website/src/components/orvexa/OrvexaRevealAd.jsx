@@ -37,7 +37,7 @@ export default function OrvexaRevealAd({ showExploreInModal = true }) {
     if (isModalOpen) {
       floatVideo.pause();
     } else if (isFloatingVisible && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      floatVideo.play().catch(() => {});
+      floatVideo.play().catch(() => { });
     }
   }, [isFloatingVisible, isModalOpen]);
 
@@ -61,7 +61,7 @@ export default function OrvexaRevealAd({ showExploreInModal = true }) {
       modalVideo.muted = false;
       modalVideo.play().catch(() => {
         modalVideo.muted = true;
-        modalVideo.play().catch(() => {});
+        modalVideo.play().catch(() => { });
       });
     }
 
@@ -91,7 +91,7 @@ export default function OrvexaRevealAd({ showExploreInModal = true }) {
     const nextMuted = !isFloatingMuted;
     video.muted = nextMuted;
     if (!nextMuted && video.paused) {
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
     setIsFloatingMuted(nextMuted);
   }, [isFloatingMuted]);

@@ -43,12 +43,10 @@
   width: 52%;
   height: 4.5%;
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(10 62 114 / 24%) 0%,
-    rgb(10 62 114 / 8%) 55%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse at center,
+      rgb(10 62 114 / 24%) 0%,
+      rgb(10 62 114 / 8%) 55%,
+      transparent 75%);
   transform: translateX(-50%);
   pointer-events: none;
 }
