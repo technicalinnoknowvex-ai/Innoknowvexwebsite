@@ -1,9 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import styles from "./ChristmasTheme.module.css";
+
+const GREETING_SEEN_KEY = "innoknowvex-christmas-greeting-seen";
+const emptySubscribe = () => () => {};
 
 const SNOWFLAKES = [
   { id: 1, left: "2%", size: 11, duration: "12.5s", delay: "-2s", drift: "18px", depth: "near", glyph: "❄" },
@@ -169,15 +172,23 @@ function SnowBank() {
 }
 
 export default function ChristmasTheme() {
+  const isClientMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
   const pathname = usePathname();
+  const activePath =
+    pathname ?? (isClientMounted ? window.location.pathname : "");
   const isUtilityRoute =
-    pathname?.startsWith("/checkout") || pathname?.startsWith("/auth/admin");
+    activePath.startsWith("/checkout") || activePath.startsWith("/auth/admin");
 
-  const [greetingVisible, setGreetingVisible] = useState(true);
+  const [greetingVisible, setGreetingVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const dismissGreeting = useCallback(() => {
+    setHasInteracted(true);
     setIsClosing(true);
     window.setTimeout(() => {
       setGreetingVisible(false);
@@ -190,8 +201,31 @@ export default function ChristmasTheme() {
     setGreetingVisible(true);
   }, []);
 
+  // Auto-open the Merry Christmas card only once per browser session
   useEffect(() => {
-    if (isUtilityRoute || !greetingVisible || hasInteracted) return undefined;
+    if (!isClientMounted || isUtilityRoute) return undefined;
+    try {
+      if (window.sessionStorage.getItem(GREETING_SEEN_KEY)) return undefined;
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+
+    const showTimer = window.setTimeout(() => {
+      try {
+        window.sessionStorage.setItem(GREETING_SEEN_KEY, "true");
+      } catch {
+        // Ignore storage failures in restricted contexts
+      }
+      setGreetingVisible(true);
+    }, 250);
+
+    return () => window.clearTimeout(showTimer);
+  }, [isClientMounted, isUtilityRoute]);
+
+  useEffect(() => {
+    if (!isClientMounted || isUtilityRoute || !greetingVisible || hasInteracted) {
+      return undefined;
+    }
 
     const fadeTimer = window.setTimeout(() => {
       setIsClosing(true);
@@ -204,7 +238,7 @@ export default function ChristmasTheme() {
       window.clearTimeout(fadeTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [greetingVisible, hasInteracted, isUtilityRoute]);
+  }, [greetingVisible, hasInteracted, isClientMounted, isUtilityRoute]);
 
   useEffect(() => {
     if (!greetingVisible) return undefined;
@@ -216,6 +250,10 @@ export default function ChristmasTheme() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [dismissGreeting, greetingVisible]);
+
+  if (!isClientMounted) {
+    return null;
+  }
 
   return (
     <>
