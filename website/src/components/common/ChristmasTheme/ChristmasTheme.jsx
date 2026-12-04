@@ -1,30 +1,39 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { X } from "lucide-react";
 import styles from "./ChristmasTheme.module.css";
 
 const SNOWFLAKES = [
-  { id: 1, left: "3%", size: 13, duration: "10.5s", delay: "-2s", drift: "20px", glyph: "❄" },
-  { id: 2, left: "7%", size: 8, duration: "14s", delay: "-6s", drift: "-14px", glyph: "dot" },
-  { id: 3, left: "12%", size: 15, duration: "12s", delay: "-9s", drift: "22px", glyph: "❅" },
-  { id: 4, left: "17%", size: 7, duration: "10s", delay: "-1s", drift: "-16px", glyph: "dot" },
-  { id: 5, left: "22%", size: 11, duration: "15s", delay: "-11s", drift: "16px", glyph: "✦" },
-  { id: 6, left: "27%", size: 9, duration: "13s", delay: "-4s", drift: "-20px", glyph: "dot" },
-  { id: 7, left: "33%", size: 16, duration: "16s", delay: "-8s", drift: "24px", glyph: "❅" },
-  { id: 8, left: "39%", size: 7, duration: "11.5s", delay: "-3s", drift: "-12px", glyph: "dot" },
-  { id: 9, left: "45%", size: 12, duration: "13.5s", delay: "-10s", drift: "18px", glyph: "❄" },
-  { id: 10, left: "51%", size: 8, duration: "10.2s", delay: "-5s", drift: "-16px", glyph: "dot" },
-  { id: 11, left: "57%", size: 14, duration: "14.5s", delay: "-7s", drift: "20px", glyph: "❅" },
-  { id: 12, left: "62%", size: 9, duration: "12s", delay: "-12s", drift: "-18px", glyph: "dot" },
-  { id: 13, left: "68%", size: 11, duration: "15.5s", delay: "-2.5s", drift: "14px", glyph: "✦" },
-  { id: 14, left: "73%", size: 7, duration: "11s", delay: "-6.5s", drift: "-15px", glyph: "dot" },
-  { id: 15, left: "79%", size: 13, duration: "13.8s", delay: "-9.5s", drift: "20px", glyph: "❅" },
-  { id: 16, left: "85%", size: 8, duration: "12.2s", delay: "-4.5s", drift: "-18px", glyph: "dot" },
-  { id: 17, left: "90%", size: 13, duration: "14.2s", delay: "-8.5s", drift: "14px", glyph: "❄" },
-  { id: 18, left: "95%", size: 9, duration: "11.8s", delay: "-1.5s", drift: "-14px", glyph: "dot" },
+  { id: 1, left: "2%", size: 22, duration: "10.5s", delay: "-2s", drift: "24px", depth: "near", glyph: "❄" },
+  { id: 2, left: "5%", size: 13, duration: "13.5s", delay: "-6s", drift: "-18px", depth: "far", glyph: "dot" },
+  { id: 3, left: "9%", size: 24, duration: "11.5s", delay: "-9s", drift: "28px", depth: "near", glyph: "❅" },
+  { id: 4, left: "13%", size: 15, duration: "9.8s", delay: "-1s", drift: "-20px", depth: "mid", glyph: "dot" },
+  { id: 5, left: "17%", size: 18, duration: "14.5s", delay: "-11s", drift: "22px", depth: "mid", glyph: "❆" },
+  { id: 6, left: "21%", size: 12, duration: "12.8s", delay: "-4s", drift: "-24px", depth: "far", glyph: "dot" },
+  { id: 7, left: "25%", size: 25, duration: "15.2s", delay: "-8s", drift: "30px", depth: "near", glyph: "❅" },
+  { id: 8, left: "29%", size: 14, duration: "11.2s", delay: "-3s", drift: "-16px", depth: "mid", glyph: "dot" },
+  { id: 9, left: "34%", size: 20, duration: "13s", delay: "-10s", drift: "22px", depth: "mid", glyph: "❄" },
+  { id: 10, left: "38%", size: 11, duration: "10.2s", delay: "-5s", drift: "-18px", depth: "far", glyph: "dot" },
+  { id: 11, left: "42%", size: 23, duration: "14s", delay: "-7s", drift: "26px", depth: "near", glyph: "❆" },
+  { id: 12, left: "46%", size: 16, duration: "11.6s", delay: "-12s", drift: "-22px", depth: "mid", glyph: "dot" },
+  { id: 13, left: "50%", size: 19, duration: "15s", delay: "-2.5s", drift: "20px", depth: "mid", glyph: "❅" },
+  { id: 14, left: "54%", size: 12, duration: "10.8s", delay: "-6.5s", drift: "-18px", depth: "far", glyph: "dot" },
+  { id: 15, left: "58%", size: 25, duration: "13.2s", delay: "-9.5s", drift: "26px", depth: "near", glyph: "❄" },
+  { id: 16, left: "62%", size: 15, duration: "12s", delay: "-4.5s", drift: "-22px", depth: "mid", glyph: "dot" },
+  { id: 17, left: "66%", size: 21, duration: "14.2s", delay: "-8.5s", drift: "18px", depth: "near", glyph: "❅" },
+  { id: 18, left: "70%", size: 13, duration: "11.8s", delay: "-1.5s", drift: "-16px", depth: "far", glyph: "dot" },
+  { id: 19, left: "74%", size: 22, duration: "12.5s", delay: "-5.2s", drift: "24px", depth: "near", glyph: "❆" },
+  { id: 20, left: "78%", size: 14, duration: "10.6s", delay: "-9.1s", drift: "-20px", depth: "mid", glyph: "dot" },
+  { id: 21, left: "82%", size: 19, duration: "14.8s", delay: "-3.4s", drift: "22px", depth: "mid", glyph: "❄" },
+  { id: 22, left: "86%", size: 16, duration: "12.4s", delay: "-7.6s", drift: "-24px", depth: "mid", glyph: "dot" },
+  { id: 23, left: "90%", size: 24, duration: "13.6s", delay: "-10.4s", drift: "20px", depth: "near", glyph: "❅" },
+  { id: 24, left: "94%", size: 13, duration: "11.4s", delay: "-2.8s", drift: "-18px", depth: "far", glyph: "dot" },
+  { id: 25, left: "97%", size: 18, duration: "14.4s", delay: "-6.2s", drift: "-22px", depth: "mid", glyph: "✦" },
+  { id: 26, left: "31%", size: 26, duration: "16s", delay: "-13s", drift: "32px", depth: "near", glyph: "dot" },
+  { id: 27, left: "64%", size: 24, duration: "15.6s", delay: "-11.5s", drift: "-28px", depth: "near", glyph: "dot" },
+  { id: 28, left: "84%", size: 22, duration: "14.9s", delay: "-4.8s", drift: "26px", depth: "near", glyph: "dot" },
 ];
 
 const LIGHT_BULBS = [
@@ -32,33 +41,6 @@ const LIGHT_BULBS = [
   "emerald", "cyan", "gold", "red", "emerald", "cyan",
   "gold", "red", "emerald", "cyan", "gold", "red",
   "emerald", "cyan", "gold", "red", "emerald", "cyan",
-];
-
-const EDTECH_GIFTS = [
-  {
-    id: "skills",
-    color: "crimson",
-    badge: "AI & Coding",
-    title: "Future Skills",
-    desc: "Hands-on AI, Web & Tech Mastery",
-    icon: "💻",
-  },
-  {
-    id: "internships",
-    color: "emerald",
-    badge: "Live Projects",
-    title: "Real Internships",
-    desc: "Build Real-World Experience",
-    icon: "🚀",
-  },
-  {
-    id: "career",
-    color: "royal",
-    badge: "Mentorship",
-    title: "Career Boost",
-    desc: "Certifications & Job Readiness",
-    icon: "🎓",
-  },
 ];
 
 function SantaClausIllustration() {
@@ -158,6 +140,43 @@ function SantaSleighFlyby() {
   );
 }
 
+function SnowBank() {
+  return (
+    <div className={styles.snowBankWrap} aria-hidden="true">
+      <svg
+        className={styles.snowBankSvg}
+        viewBox="0 0 1440 72"
+        preserveAspectRatio="none"
+      >
+        {/* Distant icy blue drift shadow for realistic depth */}
+        <path
+          d="M0,44 C140,22 280,52 440,34 C610,16 760,48 940,32 C1110,16 1280,44 1440,26 L1440,72 L0,72 Z"
+          fill="#d9ecff"
+          opacity="0.88"
+        />
+        {/* Mid-layer soft snowbank */}
+        <path
+          d="M0,50 C180,32 340,56 540,40 C720,26 900,54 1100,38 C1260,26 1360,44 1440,36 L1440,72 L0,72 Z"
+          fill="#eef7ff"
+          opacity="0.94"
+        />
+        {/* Foreground fresh white fallen snow crust */}
+        <path
+          d="M0,56 C120,42 250,62 410,48 C590,34 740,60 920,46 C1080,34 1260,58 1440,44 L1440,72 L0,72 Z"
+          fill="#ffffff"
+        />
+        {/* Settled snow specks along drift ridge */}
+        <circle cx="95" cy="48" r="2.2" fill="#ffffff" opacity="0.95" />
+        <circle cx="290" cy="54" r="1.8" fill="#dbeeff" opacity="0.9" />
+        <circle cx="520" cy="43" r="2.4" fill="#ffffff" opacity="0.95" />
+        <circle cx="770" cy="52" r="1.9" fill="#dbeeff" opacity="0.9" />
+        <circle cx="1030" cy="42" r="2.3" fill="#ffffff" opacity="0.95" />
+        <circle cx="1295" cy="50" r="2" fill="#dbeeff" opacity="0.9" />
+      </svg>
+    </div>
+  );
+}
+
 export default function ChristmasTheme() {
   const pathname = usePathname();
   const isUtilityRoute =
@@ -165,7 +184,6 @@ export default function ChristmasTheme() {
 
   const [greetingVisible, setGreetingVisible] = useState(true);
   const [isClosing, setIsClosing] = useState(false);
-  const [openedGifts, setOpenedGifts] = useState(["skills", "internships", "career"]);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   const dismissGreeting = useCallback(() => {
@@ -179,13 +197,6 @@ export default function ChristmasTheme() {
     setIsClosing(false);
     setHasInteracted(true);
     setGreetingVisible(true);
-  }, []);
-
-  const toggleGift = useCallback((giftId) => {
-    setHasInteracted(true);
-    setOpenedGifts((prev) =>
-      prev.includes(giftId) ? prev : [...prev, giftId],
-    );
   }, []);
 
   useEffect(() => {
@@ -236,6 +247,7 @@ export default function ChristmasTheme() {
           {SNOWFLAKES.map((flake) => (
             <span
               className={flake.glyph === "dot" ? styles.snowDot : styles.snowGlyph}
+              data-depth={flake.depth}
               key={flake.id}
               style={{
                 left: flake.left,
@@ -253,10 +265,13 @@ export default function ChristmasTheme() {
         </div>
       </div>
 
-      {/* Festive Santa + EdTech Gifts Merry Christmas Card */}
+      {/* Collected fresh snowfall resting along the bottom edge of the screen */}
+      <SnowBank />
+
+      {/* Clean Festive Santa Merry Christmas Card */}
       {!isUtilityRoute && greetingVisible && (
         <div
-          aria-label="Merry Christmas wishes and EdTech gifts from Innoknowvex"
+          aria-label="Merry Christmas wishes from Innoknowvex"
           className={`${styles.greetingWrap} ${isClosing ? styles.greetingExit : ""}`}
           role="dialog"
         >
@@ -282,63 +297,23 @@ export default function ChristmasTheme() {
 
             <h2 className={styles.greetingTitle}>Merry Christmas!</h2>
             <p className={styles.greetingCopy}>
-              Santa&apos;s special <strong>EdTech gifts</strong> are here — unwrap future-ready
-              skills, real-world internships &amp; career success!
+              Wishing you a joyful Merry Christmas! May this festive season unwrap{" "}
+              <strong>future-ready skills</strong>, real-world internships &amp; bright career success.
             </p>
-
-            <div className={styles.giftsGrid}>
-              {EDTECH_GIFTS.map((gift) => {
-                const isOpen = openedGifts.includes(gift.id);
-                return (
-                  <button
-                    className={`${styles.giftCard} ${isOpen ? styles.giftOpened : ""}`}
-                    data-theme={gift.color}
-                    key={gift.id}
-                    onClick={() => toggleGift(gift.id)}
-                    type="button"
-                  >
-                    <span className={styles.giftRibbon} aria-hidden="true" />
-                    <span className={styles.giftEmoji} aria-hidden="true">
-                      {isOpen ? gift.icon : "🎁"}
-                    </span>
-                    <span className={styles.giftBadge}>{gift.badge}</span>
-                    <strong className={styles.giftTitle}>{gift.title}</strong>
-                    <span className={styles.giftDesc}>{gift.desc}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className={styles.cardActions}>
-              <Link
-                className={styles.unwrapCta}
-                href="/programs"
-                onClick={dismissGreeting}
-              >
-                🎄 Unwrap Your Learning Gift →
-              </Link>
-              <button
-                className={styles.laterBtn}
-                onClick={dismissGreeting}
-                type="button"
-              >
-                Explore Website
-              </button>
-            </div>
           </div>
         </div>
       )}
 
-      {/* Discreet bottom-left pill so users can re-open Santa's EdTech wishes anytime */}
+      {/* Discreet bottom-left pill so users can re-open Merry Christmas wishes anytime */}
       {!isUtilityRoute && !greetingVisible && (
         <button
-          aria-label="Open Merry Christmas EdTech wishes"
+          aria-label="Open Merry Christmas wishes"
           className={styles.reopenPill}
           onClick={reopenGreeting}
           type="button"
         >
           <span aria-hidden="true">🎅</span>
-          <span>Santa&apos;s EdTech Gift</span>
+          <span>Merry Christmas</span>
         </button>
       )}
     </>
