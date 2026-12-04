@@ -92,7 +92,7 @@ export default function Header({ fixed = false, activeItem = "" }) {
 
         <div className={styles.actions}>
           <span className={styles.christmasPill} aria-label="Merry Christmas">
-            <span aria-hidden="true">🎄</span> Merry Christmas
+            <span aria-hidden="true">🎅</span> Merry Christmas
           </span>
           <AuthNavAction />
           <button
