@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import ScrollToTopOnReload from "../components/common/ScrollToTopOnReload/ScrollToTopOnReload";
 import StudentGuidancePopup from "../components/common/StudentGuidancePopup/StudentGuidancePopup";
 import DroneAnnouncement from "../components/common/DroneAnnouncement/DroneAnnouncement";
+import ChristmasTheme from "../components/common/ChristmasTheme/ChristmasTheme";
 import { getSiteUrl } from "../lib/seo";
 import "./globals.css";
 
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollToTopOnReload />
         <StudentGuidancePopup />
         <DroneAnnouncement />
+        <ChristmasTheme />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

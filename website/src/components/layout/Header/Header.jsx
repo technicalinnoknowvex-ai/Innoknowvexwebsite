@@ -83,7 +83,7 @@ export default function Header({ fixed = false, activeItem = "" }) {
               </Link>
               {index < navItems.length - 1 && (
                 <span className={styles.navStar} aria-hidden="true">
-                  ✦
+                  ❄
                 </span>
               )}
             </span>
@@ -91,6 +91,9 @@ export default function Header({ fixed = false, activeItem = "" }) {
         </nav>
 
         <div className={styles.actions}>
+          <span className={styles.christmasPill} aria-label="Merry Christmas">
+            <span aria-hidden="true">🎄</span> Merry Christmas
+          </span>
           <AuthNavAction />
           <button
             className={styles.mobileMenuButton}

@@ -1,0 +1,285 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Twinkling garland string across top of viewport */
+.lightsStrand {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-top: 2px solid rgb(20 92 54 / 55%);
+}
+
+.bulb {
+  position: relative;
+  width: 9px;
+  height: 12px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  animation: bulbTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.bulb::before {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #174b31;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.bulb[data-color="gold"] {
+  background: #ffe07d;
+  box-shadow: 0 0 8px 2px rgb(255 210 88 / 75%);
+}
+
+.bulb[data-color="red"] {
+  background: #ff6978;
+  box-shadow: 0 0 8px 2px rgb(255 82 104 / 75%);
+}
+
+.bulb[data-color="emerald"] {
+  background: #4be39a;
+  box-shadow: 0 0 8px 2px rgb(58 214 138 / 72%);
+}
+
+.bulb[data-color="cyan"] {
+  background: #7fe7ff;
+  box-shadow: 0 0 8px 2px rgb(92 216 255 / 72%);
+}
+
+/* Gentle snowfall */
+.snowField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.snowGlyph,
+.snowDot {
+  position: absolute;
+  top: -8%;
+  color: rgb(255 255 255 / 88%);
+  text-shadow: 0 0 8px rgb(125 211 252 / 75%);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowDot {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, rgb(186 230 253 / 80%) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgb(186 230 253 / 70%);
+}
+
+/* Centered festive greeting card */
+.greetingWrap {
+  position: fixed;
+  z-index: 1200;
+  top: 50%;
+  left: 50%;
+  width: min(460px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  animation: cardEnter 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.greetingExit {
+  pointer-events: none;
+  animation: cardExit 420ms ease both;
+}
+
+.greetingCard {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 26px 24px 22px;
+  border: 1px solid rgb(255 227 168 / 72%);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 215 112 / 24%), transparent 60%),
+    linear-gradient(145deg, rgb(12 52 38 / 96%) 0%, rgb(96 18 35 / 96%) 56%, rgb(22 44 74 / 96%) 100%);
+  box-shadow:
+    0 24px 80px rgb(6 14 28 / 55%),
+    0 0 38px rgb(255 204 92 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 35%);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.greetingCard::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgb(255 220 140 / 38%);
+  border-radius: 20px;
+  content: "";
+  pointer-events: none;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 12%);
+  color: #fff3d6;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.closeBtn:hover {
+  background: rgb(255 255 255 / 24%);
+  transform: scale(1.06);
+}
+
+.ornamentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.ornamentLine {
+  flex: 0 1 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 220 140 / 70%), transparent);
+}
+
+.treeEmblem {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 35%));
+}
+
+.seasonEyebrow {
+  color: #ffe39e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.greetingTitle {
+  margin: 2px 0 0;
+  background: linear-gradient(100deg, #fff8dc 10%, #ffd466 48%, #fff3c4 85%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: clamp(32px, 7vw, 46px);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  text-shadow: 0 4px 20px rgb(255 196 76 / 26%);
+}
+
+.greetingCopy {
+  max-width: 350px;
+  margin: 0;
+  color: #fff3df;
+  font-size: clamp(13px, 2.2vw, 15px);
+  line-height: 1.45;
+}
+
+.sparkleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  color: #ffe29a;
+  font-size: 14px;
+}
+
+@keyframes bulbTwinkle {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), 112vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cardExit {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -54%) scale(0.94);
+  }
+}
+
+@media (max-width: 640px) {
+  .bulb:nth-child(even) {
+    display: none;
+  }
+
+  .greetingCard {
+    padding: 22px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb,
+  .snowGlyph,
+  .snowDot,
+  .greetingWrap {
+    animation: none;
+  }
+
+  .snowGlyph,
+  .snowDot {
+    display: none;
+  }
+}
