@@ -497,7 +497,9 @@ export default function OrvexaPage({
       videoRef.current?.pause();
       // Keep the original introduction paused while the companion uses its idle segment.
       if (stage === "chat" && videoRef.current) {
-        videoRef.current.currentTime = 6.9;
+        if (Number.isFinite(videoRef.current.duration) && videoRef.current.duration > 0) {
+          videoRef.current.currentTime = Math.min(6.9, Math.max(0, videoRef.current.duration - 0.1));
+        }
         if (openingStuntPendingRef.current) {
           playRobotStunt();
         } else { startRobotIdle(); }
@@ -598,6 +600,13 @@ export default function OrvexaPage({
       const pixels = frame.data;
 
       for (let index = 0; index < pixels.length; index += 4) {
+        const pixel = index / 4;
+        const x = pixel % frameWidth;
+        const y = Math.floor(pixel / frameWidth);
+        if (sourceVideo === video && x >= frameWidth * 0.84 && y >= frameHeight * 0.87) {
+          pixels[index + 3] = 0;
+          continue;
+        }
         const red = pixels[index];
         const green = pixels[index + 1];
         const blue = pixels[index + 2];
@@ -613,9 +622,6 @@ export default function OrvexaPage({
         pixels[index + 3] = 255 * (1 - smoothKey);
         if (keyAmount >= 1) continue;
         if (pixels[index + 3] > 96) {
-          const pixel = index / 4;
-          const x = pixel % frameWidth;
-          const y = Math.floor(pixel / frameWidth);
           minX = Math.min(minX, x); minY = Math.min(minY, y);
           maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
         }
@@ -1119,18 +1125,25 @@ export default function OrvexaPage({
 
           <div className={styles.robotFrame} data-speaking={isSpeaking} aria-hidden={stage !== "intro"}>
             <div className={styles.robotAura} />
+            <div className={styles.robotHoloRing} />
             <video ref={videoRef} className={styles.robotVideoSource} controlsList="nodownload noremoteplayback" disablePictureInPicture loop muted playsInline preload="auto" aria-hidden="true">
-              <source src="/orvexa/cuterobo.mp4" type="video/mp4" />
+              <source src="/orvexa/orvexa-intro.mp4" type="video/mp4" />
             </video>
             <canvas ref={canvasRef} aria-label="Animated ORVEXA robot" className={styles.robotVideoCanvas} height="1280" role="img" width="720" />
             <div className={styles.robotFloor} />
           </div>
 
           {stage === "intro" && <div className={styles.introControls}>
-            <p><Volume2 size={15} /> {isSpeaking ? "A hello from your future learning companion" : "Let’s get to know each other"}</p>
-            <div>
-              {canPlayGreeting && !isSpeaking && <button type="button" className={styles.textButton} onClick={playGreeting}><Play size={14} /> Play greeting</button>}
-              <button type="button" className={styles.textButton} onClick={finishIntro}>{isSpeaking ? "Skip intro" : "Continue"} <ArrowUpRight size={15} /></button>
+            <p className={styles.introStatus}>
+              <span className={styles.voiceWave} data-active={isSpeaking} aria-hidden="true">
+                <i /><i /><i /><i /><i />
+              </span>
+              <Volume2 size={15} />
+              <span>{isSpeaking ? "ORVEXA is speaking — your AI guide" : "Let’s get to know each other"}</span>
+            </p>
+            <div className={styles.introActions}>
+              {canPlayGreeting && !isSpeaking && <button type="button" className={styles.playGreetingBtn} onClick={playGreeting}><Play size={14} /> Play greeting</button>}
+              <button type="button" className={styles.skipIntroBtn} onClick={finishIntro}>{isSpeaking ? "Skip intro" : "Continue"} <ArrowUpRight size={15} /></button>
             </div>
           </div>}
 
@@ -1144,6 +1157,11 @@ export default function OrvexaPage({
               </span>
             </button>
             <p className={styles.launchHint}>Type or speak. Let’s find your next step.</p>
+            <div className={styles.readyCapabilities} aria-hidden="true">
+              <span>✦ Learning Paths</span>
+              <span>✦ Internship Match</span>
+              <span>✦ Live Voice AI</span>
+            </div>
             <span className={styles.previewNote}>AI-powered chat · Optional browser voice</span>
           </div>
 
