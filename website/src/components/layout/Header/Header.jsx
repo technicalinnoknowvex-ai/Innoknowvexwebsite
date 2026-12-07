@@ -8,12 +8,12 @@ import brandLogo from "../../../assets/images/hero/logo.png";
 import styles from "./Header.module.css";
 
 const navItems = [
-  { label: "Home", href: "/" },
-  { label: "Programs", href: "/programs" },
-  { label: "ORVEXA", href: "/#orvexa-title" },
-  { label: "About", href: "/about" },
-  { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/#contact" },
+  { id: "Home", label: "Home", href: "/" },
+  { id: "Programs", label: "Job Ready Programs", href: "/programs" },
+  { id: "ORVEXA", label: "ORVEXA", href: "/#orvexa-title" },
+  { id: "About", label: "About", href: "/about" },
+  { id: "Careers", label: "Careers", href: "/careers" },
+  { id: "Contact", label: "Contact", href: "/#contact" },
 ];
 
 export default function Header({ fixed = false, activeItem = "" }) {
@@ -68,26 +68,30 @@ export default function Header({ fixed = false, activeItem = "" }) {
           data-open={menuOpen}
           aria-label="Main navigation"
         >
-          {navItems.map((item, index) => (
-            <span className={styles.navItem} key={item.label}>
-              <Link
-                href={item.href}
-                className={item.label === selectedItem ? styles.activeLink : styles.link}
-                aria-current={item.label === selectedItem ? "page" : undefined}
-                onClick={() => {
-                  setSelectedItem(item.label);
-                  setMenuOpen(false);
-                }}
-              >
-                {item.label}
-              </Link>
-              {index < navItems.length - 1 && (
-                <span className={styles.navStar} aria-hidden="true">
-                  ✦
-                </span>
-              )}
-            </span>
-          ))}
+          {navItems.map((item, index) => {
+            const isActive =
+              item.id === selectedItem || item.label === selectedItem;
+            return (
+              <span className={styles.navItem} key={item.id}>
+                <Link
+                  href={item.href}
+                  className={isActive ? styles.activeLink : styles.link}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => {
+                    setSelectedItem(item.id);
+                    setMenuOpen(false);
+                  }}
+                >
+                  {item.label}
+                </Link>
+                {index < navItems.length - 1 && (
+                  <span className={styles.navStar} aria-hidden="true">
+                    ✦
+                  </span>
+                )}
+              </span>
+            );
+          })}
         </nav>
 
         <div className={styles.actions}>
