@@ -198,6 +198,16 @@
   color: #df4c40;
 }
 
+.highlightedBenefit {
+  color: #0b2c52 !important;
+  font-weight: 750;
+}
+
+.highlightedBenefit span {
+  background: linear-gradient(135deg, #078cf1, #14b8a6) !important;
+  color: #fff !important;
+}
+
 .flatRateNote {
   margin: auto 0 0;
   padding-top: 20px;
@@ -207,23 +217,70 @@
   text-align: center;
 }
 
-.offlineGrid {
+.offlineGrid,
+.singlePlanGrid {
   display: grid;
-  max-width: 930px;
-  grid-template-columns: minmax(280px, 0.85fr) minmax(300px, 1.15fr);
+  max-width: 960px;
+  grid-template-columns: minmax(290px, 0.88fr) minmax(300px, 1.12fr);
   align-items: stretch;
-  gap: 22px;
+  gap: 24px;
   margin: 0 auto;
 }
 
-.offlineGrid .card {
+.offlineGrid .card,
+.singlePlanGrid .card {
   border-color: #087cf0;
 }
 
+.calloutBadge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border: 1px solid rgb(125 211 252 / 42%);
+  border-radius: 999px;
+  background: rgb(56 189 248 / 14%);
+  color: #7fe0ff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.advantageList {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.advantageList li {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid rgb(125 211 252 / 24%);
+  border-radius: 12px;
+  background: rgb(5 29 58 / 68%);
+  backdrop-filter: blur(4px);
+}
+
+.advantageList strong {
+  color: #8ee0ff;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.advantageList span {
+  color: rgb(232 245 255 / 84%);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
 .offlineCallout {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  overflow: hidden;
   padding: 34px;
   border: 1px solid #dce8f5;
   border-radius: 8px 22px 22px;
@@ -231,6 +288,38 @@
     radial-gradient(ellipse at 100% 0, rgb(31 142 231 / 27%), transparent 42%),
     linear-gradient(125deg, #041d38, #073b68);
   color: #fff;
+}
+
+.videoCallout {
+  isolation: isolate;
+}
+
+.calloutVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.calloutOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(31 142 231 / 22%), transparent 52%),
+    linear-gradient(155deg, rgb(4 29 56 / 30%), rgb(7 59 104 / 38%));
+  pointer-events: none;
+}
+
+.calloutContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
 }
 
 .calloutIcon {
@@ -315,6 +404,7 @@
   }
 
   .cardGrid,
+  .singlePlanGrid,
   .offlineGrid {
     grid-template-columns: 1fr;
   }
@@ -332,5 +422,9 @@
   .card,
   .enrollButton {
     transition: none;
+  }
+
+  .calloutVideo {
+    display: none;
   }
 }

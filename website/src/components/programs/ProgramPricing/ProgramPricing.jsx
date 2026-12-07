@@ -9,32 +9,35 @@ import { userFacingError } from "../../../lib/user-facing-error";
 import styles from "./ProgramPricing.module.css";
 
 const planBenefits = [
-  { label: "Recorded session", selfLearning: true, mentorPaced: true, professional: true },
+  { label: "AI-integrated hands-on learning", highlight: true, selfLearning: false, mentorPaced: true, professional: true },
+  { label: "Job-ready industry skills", highlight: true, selfLearning: true, mentorPaced: true, professional: true },
   { label: "Hands-on internship", selfLearning: true, mentorPaced: true, professional: true },
-  { label: "Hands-on project", selfLearning: true, mentorPaced: true, professional: true },
-  { label: "Certification", selfLearning: true, mentorPaced: true, professional: true },
-  { label: "Doubt clearing", selfLearning: false, mentorPaced: true, professional: true },
-  { label: "Live session", selfLearning: false, mentorPaced: true, professional: true },
-  { label: "Mentor guidance", selfLearning: false, mentorPaced: true, professional: true },
-  { label: "Placement", selfLearning: false, mentorPaced: false, professional: true },
-  { label: "Mock interview", selfLearning: false, mentorPaced: false, professional: true },
+  { label: "Real-world portfolio projects", selfLearning: true, mentorPaced: true, professional: true },
+  { label: "Live interactive sessions", selfLearning: false, mentorPaced: true, professional: true },
+  { label: "Recorded sessions access", selfLearning: true, mentorPaced: true, professional: true },
+  { label: "Dedicated doubt clearing", selfLearning: false, mentorPaced: true, professional: true },
+  { label: "1-on-1 mentor guidance", selfLearning: false, mentorPaced: true, professional: true },
+  { label: "Industry certification", selfLearning: true, mentorPaced: true, professional: true },
+  { label: "Placement support & mock interviews", selfLearning: false, mentorPaced: false, professional: true },
 ];
 
 const planDetails = [
-  {
-    key: "selfLearning",
-    name: "Self-Learning",
-    description: "Learn at your own pace with the resources you need to succeed independently.",
-  },
-  {
-    key: "mentorPaced",
-    name: "Mentor-Paced",
-    description: "Get personalized guidance, mentor support, and live sessions for accelerated learning.",
-  },
+  // Temporarily commented out — uncomment these two cards to restore them in the future.
+  // {
+  //   key: "selfLearning",
+  //   name: "Self-Learning",
+  //   description: "Learn at your own pace with the resources you need to succeed independently.",
+  // },
+  // {
+  //   key: "mentorPaced",
+  //   name: "Mentor-Paced",
+  //   description: "Get personalized guidance, mentor support, and live sessions for accelerated learning.",
+  // },
   {
     key: "professional",
     name: "Professional",
-    description: "Complete career transformation with placement support, mock interviews, and mentorship.",
+    description:
+      "Complete AI-integrated training designed to build job-ready skills, real project experience, and confident career placement.",
     featured: true,
   },
 ];
@@ -75,8 +78,11 @@ function PricingCard({
         Enroll Now <span aria-hidden="true">→</span>
       </button>
       <ul className={styles.benefits} aria-label={`${name} benefits`}>
-        {benefits.map(({ label, included }) => (
-          <li className={included ? styles.included : styles.excluded} key={label}>
+        {benefits.map(({ label, included, highlight }) => (
+          <li
+            className={`${included ? styles.included : styles.excluded} ${highlight ? styles.highlightedBenefit : ""}`}
+            key={label}
+          >
             <span aria-hidden="true">{included ? "✓" : "×"}</span>
             {label}
           </li>
@@ -89,30 +95,37 @@ function PricingCard({
 
 export default function ProgramPricing({ courseNames, isOffline, programTitle }) {
   const router = useRouter();
-  const [pricing, setPricing] = useState(null);
-  const [error, setError] = useState("");
+  const [pricingState, setPricingState] = useState({ key: "", data: null, error: "" });
   const [retryCount, setRetryCount] = useState(0);
   const lookupKey = courseNames.join("|");
+  const requestKey = `${lookupKey}#${retryCount}`;
 
   useEffect(() => {
     let isCurrent = true;
-    setPricing(null);
-    setError("");
 
     getProgramPricing(courseNames)
       .then((result) => {
-        if (isCurrent) setPricing(result);
+        if (isCurrent) {
+          setPricingState({ key: requestKey, data: result, error: "" });
+        }
       })
       .catch((loadError) => {
         if (isCurrent) {
-          setError(userFacingError(loadError, "We couldn’t load pricing. Please try again."));
+          setPricingState({
+            key: requestKey,
+            data: null,
+            error: userFacingError(loadError, "We couldn’t load pricing. Please try again."),
+          });
         }
       });
 
     return () => {
       isCurrent = false;
     };
-  }, [courseNames, lookupKey, retryCount]);
+  }, [courseNames, requestKey]);
+
+  const pricing = pricingState.key === requestKey ? pricingState.data : null;
+  const error = pricingState.key === requestKey ? pricingState.error : "";
 
   if (error) {
     return (
@@ -147,7 +160,11 @@ export default function ProgramPricing({ courseNames, isOffline, programTitle })
   }
 
   if (isOffline) {
-    const benefits = planBenefits.map(({ label }) => ({ label, included: true }));
+    const benefits = planBenefits.map(({ label, highlight }) => ({
+      label,
+      highlight,
+      included: true,
+    }));
 
     return (
       <section className={styles.section} aria-labelledby="pricing-title">
@@ -160,7 +177,7 @@ export default function ProgramPricing({ courseNames, isOffline, programTitle })
           <PricingCard
             benefits={benefits}
             currency={pricing.currency}
-            description="Learn in person with hands-on practice, dedicated guidance, and complete career support."
+            description="Learn in person with AI-integrated practice, job-ready projects, dedicated mentorship, and full career support."
             flatRate
             name="Complete Offline Program"
             onEnroll={() => startCheckout({
@@ -174,7 +191,7 @@ export default function ProgramPricing({ courseNames, isOffline, programTitle })
           <aside className={styles.offlineCallout}>
             <span className={styles.calloutIcon} aria-hidden="true">✦</span>
             <h3>All the support. One enrollment.</h3>
-            <p>Get live learning, mentor guidance, internship experience, certification, placement support, and mock interviews together.</p>
+            <p>Get AI-integrated learning, job-ready skills, internship experience, certification, placement support, and mock interviews together.</p>
           </aside>
         </div>
       </section>
@@ -184,14 +201,21 @@ export default function ProgramPricing({ courseNames, isOffline, programTitle })
   return (
     <section className={styles.section} aria-labelledby="pricing-title">
       <div className={styles.heading}>
-        <span className={styles.eyebrow}>CHOOSE YOUR LEARNING PATH</span>
-        <h2 id="pricing-title">Invest in the way you want to grow</h2>
-        <p>Every path builds practical skills. Choose the level of guidance and career support that fits you.</p>
+        <span className={styles.eyebrow}>ALL-IN-ONE PROFESSIONAL TRACK</span>
+        <h2 id="pricing-title">Master Job-Ready Skills. Powered by AI.</h2>
+        <p>
+          One complete Professional program combining AI-integrated learning, real
+          internships, expert mentorship, and career placement support.
+        </p>
       </div>
-      <div className={styles.cardGrid}>
+      <div className={planDetails.length > 1 ? styles.cardGrid : styles.singlePlanGrid}>
         {planDetails.map((plan) => (
           <PricingCard
-            benefits={planBenefits.map(({ label, [plan.key]: included }) => ({ label, included }))}
+            benefits={planBenefits.map(({ label, highlight, [plan.key]: included }) => ({
+              label,
+              highlight,
+              included,
+            }))}
             currency={pricing.currency}
             description={plan.description}
             featured={plan.featured}
@@ -206,6 +230,48 @@ export default function ProgramPricing({ courseNames, isOffline, programTitle })
             price={pricing[plan.key]}
           />
         ))}
+        {planDetails.length === 1 && (
+          <aside className={`${styles.offlineCallout} ${styles.videoCallout}`}>
+            <video
+              aria-hidden="true"
+              autoPlay
+              className={styles.calloutVideo}
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              draggable={false}
+              loop
+              muted
+              onContextMenu={(event) => event.preventDefault()}
+              playsInline
+              preload="metadata"
+            >
+              <source src="/programs/pricecardvideo.mp4" type="video/mp4" />
+            </video>
+            <div className={styles.calloutOverlay} aria-hidden="true" />
+            <div className={styles.calloutContent}>
+              <span className={styles.calloutBadge}>AI-INTEGRATED · JOB-READY</span>
+              <h3>Everything you need to go from learner to hired professional.</h3>
+              <p>
+                Skip basic theory tracks — build practical, portfolio-ready solutions using
+                modern AI workflows alongside live mentors and placement guidance.
+              </p>
+              <ul className={styles.advantageList}>
+                <li>
+                  <strong>AI-Integrated Learning</strong>
+                  <span>Apply modern AI tools &amp; smart workflows directly inside real projects</span>
+                </li>
+                <li>
+                  <strong>Job-Ready Industry Skills</strong>
+                  <span>Train on production standards backed by internships &amp; mock interviews</span>
+                </li>
+                <li>
+                  <strong>Complete Placement Support</strong>
+                  <span>1-on-1 mentorship, verified certification &amp; career readiness coaching</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+        )}
       </div>
     </section>
   );

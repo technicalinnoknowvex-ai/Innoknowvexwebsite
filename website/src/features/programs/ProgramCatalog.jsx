@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Footer from "../../components/layout/Footer/Footer";
 import Header from "../../components/layout/Header/Header";
 import LoadingIndicator from "../../components/common/LoadingIndicator/LoadingIndicator";
 import usePrograms from "../../hooks/usePrograms";
+import { lockBodyScroll } from "../../lib/scroll-lock";
+import InternationalGlobe from "./InternationalGlobe";
 import advancedFullStackWebDevelopment from "../../assets/images/programs/course-image-assets/advanced-full-stack-web-development.jpg";
 import androidDevelopment from "../../assets/images/programs/course-image-assets/android-development.png";
 import artificialIntelligence from "../../assets/images/programs/course-image-assets/artificial-intelligence.jpg";
@@ -159,10 +161,93 @@ function ProgramCard({ program, cardImage }) {
   );
 }
 
+const GLOBE_REVEAL_KEY = "innoknowvex-programs-globe-seen";
+const REVEAL_WORDS = ["INTERNATIONAL", "JOB READY", "PROGRAMS"];
+const REVEAL_WORD_OFFSETS = REVEAL_WORDS.reduce((acc, word, index) => {
+  acc.push(index === 0 ? 0 : acc[index - 1] + REVEAL_WORDS[index - 1].length);
+  return acc;
+}, []);
+const HERO_TITLE_WORDS = [
+  { text: "Master", accent: false },
+  { text: "Skills", accent: false },
+  { text: "That", accent: false },
+  { text: "Move", accent: false },
+  { text: "Your", accent: true },
+  { text: "Future", accent: true },
+  { text: "Forward.", accent: true },
+];
+
 export default function ProgramCatalog() {
   const { items: programs, isLoading, error, retry } = usePrograms();
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All programs");
+  const [revealStage, setRevealStage] = useState("idle");
+  const [minDurationMet, setMinDurationMet] = useState(false);
+  const globeAssemblyRef = useRef(null);
+  const heroGlobeRef = useRef(null);
+
+  const finishOpening = useCallback(() => {
+    setMinDurationMet(true);
+    setRevealStage((prev) => (prev === "opening" ? "emerging" : prev));
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let alreadySeen = false;
+    try {
+      alreadySeen = Boolean(window.sessionStorage.getItem(GLOBE_REVEAL_KEY));
+    } catch {
+      alreadySeen = false;
+    }
+
+    const initTimer = window.setTimeout(() => {
+      if (reducedMotion || alreadySeen) {
+        setRevealStage("done");
+        return;
+      }
+      try {
+        window.sessionStorage.setItem(GLOBE_REVEAL_KEY, "true");
+      } catch {
+        // Ignore storage access errors in restricted contexts
+      }
+      setMinDurationMet(false);
+      setRevealStage("opening");
+    }, 20);
+
+    return () => window.clearTimeout(initTimer);
+  }, []);
+
+  useEffect(() => {
+    if (revealStage !== "opening") return undefined;
+
+    const releaseScrollLock = lockBodyScroll();
+
+    const durationTimer = window.setTimeout(() => {
+      setMinDurationMet(true);
+    }, 6200);
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        finishOpening();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      releaseScrollLock();
+      window.clearTimeout(durationTimer);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [finishOpening, revealStage]);
+
+  useEffect(() => {
+    if (revealStage !== "opening" || !minDurationMet) return undefined;
+    const handoffTimer = window.setTimeout(() => {
+      setRevealStage("emerging");
+    }, 60);
+    return () => window.clearTimeout(handoffTimer);
+  }, [minDurationMet, revealStage]);
 
   const categories = useMemo(() => {
     const availableCategories = [
@@ -217,26 +302,174 @@ export default function ProgramCatalog() {
     });
   }, [activeCategory, programsWithImages, query]);
 
+  // Smoothly rotate & glide the center 3D globe directly into the Hero dock slot
+  useLayoutEffect(() => {
+    if (revealStage !== "emerging") return undefined;
+    const overlayGlobe = globeAssemblyRef.current;
+    const targetGlobe = heroGlobeRef.current;
+    if (!overlayGlobe || !targetGlobe) {
+      const fallbackTimer = window.setTimeout(() => setRevealStage("done"), 450);
+      return () => window.clearTimeout(fallbackTimer);
+    }
+
+    const fromRect = overlayGlobe.getBoundingClientRect();
+    const toRect = targetGlobe.getBoundingClientRect();
+    const dx =
+      toRect.left + toRect.width / 2 - (fromRect.left + fromRect.width / 2);
+    const dy =
+      toRect.top + toRect.height / 2 - (fromRect.top + fromRect.height / 2);
+    const scale = fromRect.width > 0 ? toRect.width / fromRect.width : 0.65;
+
+    overlayGlobe.style.transition = "none";
+    overlayGlobe.style.transform = "translate3d(0, 0, 0) scale(1)";
+    overlayGlobe.getBoundingClientRect();
+
+    const rafId = window.requestAnimationFrame(() => {
+      overlayGlobe.style.transition =
+        "transform 1400ms cubic-bezier(0.22, 1, 0.36, 1)";
+      overlayGlobe.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+    });
+
+    const doneTimer = window.setTimeout(() => {
+      setRevealStage("done");
+    }, 1420);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(doneTimer);
+    };
+  }, [revealStage]);
+
+  const showOverlay = revealStage === "opening" || revealStage === "emerging";
+
   return (
     <>
       <Header activeItem="Programs" />
+
+      {showOverlay && (
+        <div
+          aria-label="Innoknowvex International Job Ready Programs 3D reveal"
+          className={`${styles.globeOverlay} ${revealStage === "emerging" ? styles.globeOverlayExit : ""}`}
+          role="dialog"
+        >
+          <div className={styles.overlayBackdrop} aria-hidden="true" />
+          <div className={styles.globeStage}>
+            <div className={styles.globeAssembly} ref={globeAssemblyRef}>
+              <div className={styles.globeInnerEntrance}>
+                <span className={styles.orbitRingOne} aria-hidden="true" />
+                <span className={styles.orbitRingTwo} aria-hidden="true" />
+                <span className={styles.globeShockwave} aria-hidden="true" />
+                <InternationalGlobe
+                  className={styles.overlayGlobeCanvas}
+                  showBrandBand
+                  showLabels
+                  size={520}
+                  spinSpeed={revealStage === "emerging" ? 0.55 : 0.24}
+                />
+              </div>
+            </div>
+
+            <div className={styles.revealHeadlineWrap}>
+              <div className={styles.revealBrandRow}>
+                <span className={styles.brandWing} aria-hidden="true" />
+                <span className={styles.revealBrandName}>INNOKNOWVEX</span>
+                <span className={styles.brandWing} aria-hidden="true" />
+              </div>
+              <span className={styles.revealEyebrow}>GLOBAL CAREER CONNECTIONS</span>
+              <p className={styles.revealHeadline} aria-label="International Job Ready Programs">
+                {REVEAL_WORDS.map((word, wordIndex) => (
+                  <span className={styles.revealWord} key={word} aria-hidden="true">
+                    {Array.from(word).map((char, charIndex) => (
+                      <span
+                        className={styles.revealChar}
+                        key={`${word}-${charIndex}`}
+                        style={{
+                          animationDelay: `${560 + (REVEAL_WORD_OFFSETS[wordIndex] + charIndex) * 58}ms`,
+                        }}
+                      >
+                        {char === " " ? "\u00A0" : char}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </p>
+              <span className={styles.revealAccentBar} aria-hidden="true" />
+              <p className={styles.revealSub}>
+                Connecting learners to skills &amp; opportunities worldwide…
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <main className={styles.catalogPage}>
         <section className={styles.hero} aria-labelledby="programs-title">
           <div className={styles.heroGlow} aria-hidden="true" />
           <div className={styles.heroInner}>
-            <p className={styles.eyebrow}>Learn · Build · Grow</p>
-            <h1 id="programs-title">
-              Find the program that moves <span>you forward.</span>
-            </h1>
-            <p className={styles.heroDescription}>
-              Explore practical, industry-focused programs designed to help you
-              build real skills and prepare for what comes next.
-            </p>
-            {!isLoading && !error && (
-              <p className={styles.programCount}>
-                {programs.length} {programs.length === 1 ? "program" : "programs"} to explore
-              </p>
-            )}
+            <div className={styles.heroLayout}>
+              <div
+                className={`${styles.heroCopy} ${
+                  revealStage === "opening"
+                    ? styles.heroCopyOpening
+                    : revealStage === "emerging"
+                      ? styles.heroCopyReveal
+                      : ""
+                }`}
+              >
+                <p className={styles.internationalPill}>
+                  <span className={styles.pillDot} aria-hidden="true" />
+                  <span className={styles.internationalShimmer}>International Job Ready Programs</span>
+                </p>
+                <p className={styles.eyebrow}>Learn · Build · Grow</p>
+                <h1
+                  aria-label="Master Skills That Move Your Future Forward."
+                  id="programs-title"
+                >
+                  {HERO_TITLE_WORDS.map((item, index) => (
+                    <span
+                      aria-hidden="true"
+                      className={`${styles.heroTitleWord} ${item.accent ? styles.heroTitleAccent : ""}`}
+                      key={`${item.text}-${index}`}
+                      style={
+                        revealStage === "emerging"
+                          ? { animationDelay: `${340 + index * 90}ms` }
+                          : undefined
+                      }
+                    >
+                      {item.text}
+                    </span>
+                  ))}
+                </h1>
+                <span className={styles.heroTitleLine} aria-hidden="true" />
+                <p className={styles.heroDescription}>
+                  Explore practical, AI-integrated learning programs designed to build
+                  job-ready skills, real-world project experience, and global career confidence.
+                </p>
+                {!isLoading && !error && (
+                  <div className={styles.heroMetaRow}>
+                    <p className={styles.programCount}>
+                      {programs.length} {programs.length === 1 ? "program" : "programs"} to explore
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div
+                className={`${styles.heroGlobeDock} ${showOverlay ? styles.heroGlobeHidden : ""}`}
+                ref={heroGlobeRef}
+              >
+                <span className={styles.heroOrbAura} aria-hidden="true" />
+                <span className={styles.heroOrbitOuter} aria-hidden="true" />
+                <span className={styles.heroOrbitInner} aria-hidden="true" />
+                <InternationalGlobe
+                  className={styles.heroGlobeCanvas}
+                  showBrandBand
+                  showLabels={false}
+                  size={324}
+                  spinSpeed={0.22}
+                />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -309,7 +542,9 @@ export default function ProgramCatalog() {
             {!isLoading && !error && programs.length > 0 && (
               <>
                 {visiblePrograms.length > 0 ? (
-                  <div className={styles.programGrid}>
+                  <div
+                    className={`${styles.programGrid} ${revealStage === "emerging" ? styles.programGridReveal : ""}`}
+                  >
                     {visiblePrograms.map((program) => (
                       <ProgramCard
                         key={program.id || program.slug || program.title}

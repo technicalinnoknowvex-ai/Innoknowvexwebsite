@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { submitCollegePartnershipInquiry } from "../../../services/collegePartnershipService";
+import { lockBodyScroll } from "../../../lib/scroll-lock";
 import { userFacingError } from "../../../lib/user-facing-error";
 import styles from "./CollegePartnershipInquiry.module.css";
 import footerStyles from "../../layout/Footer/Footer.module.css";
@@ -42,7 +43,7 @@ export default function CollegePartnershipInquiry({ className = "", variant = "d
       return undefined;
     }
 
-    const previousOverflow = document.body.style.overflow;
+    const releaseScrollLock = lockBodyScroll();
     const focusTimeout = window.setTimeout(
       () => firstFieldRef.current?.focus({ preventScroll: true }),
       0,
@@ -73,12 +74,11 @@ export default function CollegePartnershipInquiry({ className = "", variant = "d
       }
     }
 
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.clearTimeout(focusTimeout);
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, isSubmitting]);

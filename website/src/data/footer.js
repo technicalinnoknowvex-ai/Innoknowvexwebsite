@@ -6,6 +6,15 @@ const footerSection = {
   address:
     "Aratt Girija Towers, Survey 157/1, 2nd Floor, Manipal County Club Road, Opposite Lake View County Apartment, Singasandra, Bengaluru, Karnataka - 560068",
   landmark: "Landmark: Above Star market",
+  globalInternshipsHeading: "Global Internships",
+  globalInternshipCountries: [
+    { label: "USA", href: "/programs" },
+    { label: "UK", href: "/programs" },
+    { label: "Germany", href: "/programs" },
+    { label: "Dubai", href: "/programs" },
+    { label: "Canada", href: "/programs" },
+    { label: "Singapore", href: "/programs" },
+  ],
   socialLinks: [
     {
       label: "Facebook",

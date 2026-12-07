@@ -249,6 +249,53 @@ button.contactItem:focus-visible {
   margin-top: 0.7rem;
 }
 
+.globalInternships {
+  margin-top: 1.05rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(174 203 232 / 14%);
+}
+
+.globalTitle {
+  margin: 0 0 0.5rem;
+  color: #47baf3;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.countryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.countryLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid rgb(125 211 252 / 26%);
+  border-radius: 999px;
+  background: rgb(14 48 86 / 65%);
+  color: #dbeeff;
+  font-size: 0.73rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.countryLink:hover,
+.countryLink:focus-visible {
+  transform: translateY(-1px);
+  border-color: #55c4fa;
+  background: rgb(22 86 146 / 85%);
+  color: #fff;
+}
+
 .linkColumn {
   min-width: 0;
 }
@@ -374,6 +421,7 @@ button.contactItem:focus-visible {
 
   .socialLink,
   .contactItem,
+  .countryLink,
   .linkList a {
     transition: none;
   }

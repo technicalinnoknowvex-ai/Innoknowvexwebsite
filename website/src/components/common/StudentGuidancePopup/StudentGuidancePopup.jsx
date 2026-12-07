@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { submitStudentLead } from "../../../services/studentLeadService";
+import { isBodyScrollLocked, lockBodyScroll } from "../../../lib/scroll-lock";
 import { userFacingError } from "../../../lib/user-facing-error";
 import styles from "./StudentGuidancePopup.module.css";
 
@@ -58,9 +59,17 @@ export default function StudentGuidancePopup() {
   useEffect(() => {
     if (isHiddenPage || !shouldAutoOpen()) return undefined;
 
-    autoOpenTimeoutRef.current = window.setTimeout(() => {
-      openPopup();
-    }, AUTO_OPEN_DELAY_MS);
+    const scheduleAutoOpen = (delay) => {
+      autoOpenTimeoutRef.current = window.setTimeout(() => {
+        if (isBodyScrollLocked()) {
+          scheduleAutoOpen(1500);
+          return;
+        }
+        openPopup();
+      }, delay);
+    };
+
+    scheduleAutoOpen(AUTO_OPEN_DELAY_MS);
 
     return () => window.clearTimeout(autoOpenTimeoutRef.current);
   }, [isHiddenPage, openPopup, pathname]);
@@ -81,7 +90,7 @@ export default function StudentGuidancePopup() {
       return undefined;
     }
 
-    const previousOverflow = document.body.style.overflow;
+    const releaseScrollLock = lockBodyScroll();
     const focusTimeout = window.setTimeout(() => firstFieldRef.current?.focus(), 0);
 
     function handleKeyDown(event) {
@@ -109,12 +118,11 @@ export default function StudentGuidancePopup() {
       }
     }
 
-    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.clearTimeout(focusTimeout);
-      document.body.style.overflow = previousOverflow;
+      releaseScrollLock();
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [closePopup, isOpen, isSubmitting]);

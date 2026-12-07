@@ -1,6 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    const inlineMediaHeaders = [
+      { key: "Content-Disposition", value: "inline" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+    ];
+
+    return [
+      { source: "/:path*.mp4", headers: inlineMediaHeaders },
+      { source: "/:path*.webm", headers: inlineMediaHeaders },
+      { source: "/:path*.mov", headers: inlineMediaHeaders },
+      { source: "/:path*.png", headers: inlineMediaHeaders },
+      { source: "/:path*.jpg", headers: inlineMediaHeaders },
+      { source: "/:path*.jpeg", headers: inlineMediaHeaders },
+      { source: "/:path*.webp", headers: inlineMediaHeaders },
+      { source: "/:path*.svg", headers: inlineMediaHeaders },
+    ];
+  },
   async redirects() {
     return [
       { source: "/Home/Home", destination: "/", permanent: true },

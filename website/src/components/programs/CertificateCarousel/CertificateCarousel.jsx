@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { lockBodyScroll } from "../../../lib/scroll-lock";
 import internshipCertificate from "../../../assets/images/programs/Internship_certificate.jpeg";
 import trainingCertificate from "../../../assets/images/programs/Training_certificate.jpeg";
 import styles from "./CertificateCarousel.module.css";
@@ -29,12 +30,12 @@ export default function CertificateCarousel() {
       if (event.key === "Escape") setSelectedCertificate(null);
     };
 
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     document.addEventListener("keydown", closeOnEscape);
     closeButtonRef.current?.focus();
 
     return () => {
-      document.body.style.overflow = "";
+      releaseScrollLock();
       document.removeEventListener("keydown", closeOnEscape);
       previouslyFocusedElement?.focus?.();
     };

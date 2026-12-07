@@ -144,6 +144,23 @@ export default function Footer() {
                   <small>{footerSection.landmark}</small>
                 </span>
               </div>
+
+              <div className={styles.globalInternships}>
+                <p className={styles.globalTitle}>
+                  {footerSection.globalInternshipsHeading}
+                </p>
+                <div className={styles.countryLinks}>
+                  {footerSection.globalInternshipCountries.map((country) => (
+                    <Link
+                      className={styles.countryLink}
+                      href={country.href}
+                      key={country.label}
+                    >
+                      {country.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
 
