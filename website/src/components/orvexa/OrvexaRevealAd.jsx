@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Maximize2, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import { lockBodyScroll } from "../../lib/scroll-lock";
 import styles from "./OrvexaRevealAd.module.css";
 
 const REVEAL_VIDEO_SRC = "/orvexa/orvexa-reveal.mp4";
@@ -50,8 +51,7 @@ export default function OrvexaRevealAd({ showExploreInModal = true }) {
       }
     };
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
     window.addEventListener("keydown", handleKeyDown);
     closeButtonRef.current?.focus();
 
@@ -66,7 +66,7 @@ export default function OrvexaRevealAd({ showExploreInModal = true }) {
     }
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isModalOpen]);

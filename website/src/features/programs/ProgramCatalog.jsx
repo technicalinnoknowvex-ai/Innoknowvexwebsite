@@ -7,6 +7,7 @@ import Footer from "../../components/layout/Footer/Footer";
 import Header from "../../components/layout/Header/Header";
 import LoadingIndicator from "../../components/common/LoadingIndicator/LoadingIndicator";
 import usePrograms from "../../hooks/usePrograms";
+import { lockBodyScroll } from "../../lib/scroll-lock";
 import InternationalGlobe from "./InternationalGlobe";
 import advancedFullStackWebDevelopment from "../../assets/images/programs/course-image-assets/advanced-full-stack-web-development.jpg";
 import androidDevelopment from "../../assets/images/programs/course-image-assets/android-development.png";
@@ -220,8 +221,7 @@ export default function ProgramCatalog() {
   useEffect(() => {
     if (revealStage !== "opening") return undefined;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const releaseScrollLock = lockBodyScroll();
 
     const durationTimer = window.setTimeout(() => {
       setMinDurationMet(true);
@@ -235,19 +235,19 @@ export default function ProgramCatalog() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScrollLock();
       window.clearTimeout(durationTimer);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [finishOpening, revealStage]);
 
   useEffect(() => {
-    if (revealStage !== "opening" || !minDurationMet || isLoading) return undefined;
+    if (revealStage !== "opening" || !minDurationMet) return undefined;
     const handoffTimer = window.setTimeout(() => {
       setRevealStage("emerging");
     }, 60);
     return () => window.clearTimeout(handoffTimer);
-  }, [isLoading, minDurationMet, revealStage]);
+  }, [minDurationMet, revealStage]);
 
   const categories = useMemo(() => {
     const availableCategories = [
