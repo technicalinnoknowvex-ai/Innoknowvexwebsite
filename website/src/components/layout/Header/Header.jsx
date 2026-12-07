@@ -10,7 +10,7 @@ import styles from "./Header.module.css";
 const navItems = [
   { id: "Home", label: "Home", href: "/" },
   { id: "Programs", label: "Job Ready Programs", href: "/programs" },
-  { id: "ORVEXA", label: "ORVEXA", href: "/#orvexa-title" },
+  { id: "ORVEXA", label: "ORVEXA", href: "/orvexa" },
   { id: "About", label: "About", href: "/about" },
   { id: "Careers", label: "Careers", href: "/careers" },
   { id: "Contact", label: "Contact", href: "/#contact" },
