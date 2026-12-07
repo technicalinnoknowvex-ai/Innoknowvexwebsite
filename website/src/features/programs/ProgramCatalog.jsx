@@ -167,13 +167,13 @@ const REVEAL_WORD_OFFSETS = REVEAL_WORDS.reduce((acc, word, index) => {
   return acc;
 }, []);
 const HERO_TITLE_WORDS = [
-  { text: "Find", accent: false },
-  { text: "the", accent: false },
-  { text: "program", accent: false },
-  { text: "that", accent: false },
-  { text: "moves", accent: false },
-  { text: "you", accent: true },
-  { text: "forward.", accent: true },
+  { text: "Master", accent: false },
+  { text: "Skills", accent: false },
+  { text: "That", accent: false },
+  { text: "Move", accent: false },
+  { text: "Your", accent: true },
+  { text: "Future", accent: true },
+  { text: "Forward.", accent: true },
 ];
 
 export default function ProgramCatalog() {
@@ -422,7 +422,7 @@ export default function ProgramCatalog() {
                 </p>
                 <p className={styles.eyebrow}>Learn · Build · Grow</p>
                 <h1
-                  aria-label="Find the program that moves you forward."
+                  aria-label="Master Skills That Move Your Future Forward."
                   id="programs-title"
                 >
                   {HERO_TITLE_WORDS.map((item, index) => (
@@ -440,9 +440,10 @@ export default function ProgramCatalog() {
                     </span>
                   ))}
                 </h1>
+                <span className={styles.heroTitleLine} aria-hidden="true" />
                 <p className={styles.heroDescription}>
-                  Explore practical, industry-focused programs designed to help you
-                  build real skills and prepare for what comes next.
+                  Explore practical, AI-integrated learning programs designed to build
+                  job-ready skills, real-world project experience, and global career confidence.
                 </p>
                 {!isLoading && !error && (
                   <div className={styles.heroMetaRow}>
