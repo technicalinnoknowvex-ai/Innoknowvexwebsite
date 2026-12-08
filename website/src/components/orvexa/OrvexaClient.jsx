@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import orbitImage from "./assets/orbit-transparent.webp";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowUp, Menu, Mic, Play, Plus, Square, X, Volume2 } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Menu, Mic, Play, Plus, Sparkles, Square, X, Volume2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./Orvexa.module.css";
@@ -1108,6 +1108,7 @@ export default function OrvexaPage({
         <section className={styles.scene} data-stage={stage} aria-labelledby="orvexa-title">
           <div className={styles.grid} aria-hidden="true" />
           <div className={styles.halo} aria-hidden="true" />
+          <div className={styles.stageAurora} aria-hidden="true" />
           <div className={styles.orbitOne} aria-hidden="true" />
           <div className={styles.orbitTwo} aria-hidden="true" />
           <div className={styles.orbitThree} aria-hidden="true" />
@@ -1404,6 +1405,9 @@ export default function OrvexaPage({
                     {profileStep < 4 ? (
                       <>
                         <p className={styles.onboardingProgress}>A few optional details · Step {profileStep + 1} of 4</p>
+                        <div className={styles.onboardingTrack} aria-hidden="true">
+                          <span style={{ width: `${((profileStep + 1) / 4) * 100}%` }} />
+                        </div>
                         {profileStep === 0 && (
                           <div className={styles.onboardingFields}>
                             <label>
@@ -1574,6 +1578,10 @@ export default function OrvexaPage({
                       >
                         {message.role === "assistant" ? (
                           <>
+                            <div className={styles.assistantBubbleMeta} aria-hidden="true">
+                              <OrbitMark className={styles.messageOrbit} />
+                              <span>ORVEXA</span>
+                            </div>
                             <div className={styles.markdownMessage}>
                               <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
                             </div>
@@ -1594,7 +1602,12 @@ export default function OrvexaPage({
                         ) : <p>{message.content}</p>}
                       </div>
                     ))}
-                    {isSending && <p className={styles.typingIndicator} role="status">ORVEXA is thinking…</p>}
+                    {isSending && (
+                      <div className={styles.typingIndicator} role="status">
+                        <span className={styles.typingDots} aria-hidden="true"><i /><i /><i /></span>
+                        <span>ORVEXA is thinking…</span>
+                      </div>
+                    )}
                     {!isSending && latestMessageIsAssistant && (
                       <div className={styles.followUpPrompts} aria-label="Suggested follow-up questions">
                         {suggestedFollowUps.map((text) => (
@@ -1623,7 +1636,7 @@ export default function OrvexaPage({
                     {profileStatus === "complete" && <button className={styles.profileEditLink} type="button" onClick={() => setSkipProfileSetup(false)}>Review your saved profile</button>}
                     {profileStatus === "incomplete" && <button className={styles.profileEditLink} type="button" onClick={() => { setSkipProfileSetup(false); setProfileStep(0); }}>Set up your learner profile</button>}
                     <div className={styles.suggestions}>
-                      {["Find my learning path", "Explore my career options", "Improve my resume"].map((text) => <button type="button" key={text} onClick={() => { setDraft(text); inputRef.current?.focus(); }}>{text}<ArrowUpRight size={16} /></button>)}
+                      {["Find my learning path", "Explore my career options", "Improve my resume"].map((text) => <button type="button" key={text} onClick={() => { setDraft(text); inputRef.current?.focus(); }}><Sparkles size={13} className={styles.suggestionSparkle} aria-hidden="true" /><span>{text}</span><ArrowUpRight size={15} /></button>)}
                     </div>
                   </div>
                 )}
