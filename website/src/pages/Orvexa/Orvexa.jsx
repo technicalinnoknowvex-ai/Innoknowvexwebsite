@@ -4,7 +4,7 @@ import Link from "next/link";
 import Footer from "../../components/layout/Footer/Footer";
 import Header from "../../components/layout/Header/Header";
 import orbitImage from "../../assets/images/orvexa/orbit-transparent.webp";
-import OrvexaRobotGesture from "../../components/orvexa/OrvexaRobotGesture";
+import OrvexaGymnastics from "../../components/orvexa/OrvexaGymnastics";
 import styles from "./Orvexa.module.css";
 
 export default function Orvexa() {
@@ -60,7 +60,7 @@ export default function Orvexa() {
             </Link>
           </div>
           <div className={styles.robotFrame}>
-            <OrvexaRobotGesture />
+            <OrvexaGymnastics />
           </div>
         </section>
       </main>
