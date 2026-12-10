@@ -107,3 +107,69 @@ export async function getAssistantConversationMessages(accessToken, conversation
   }
   return result.data.messages;
 }
+
+export async function scoreResumeWithOrvexa(accessToken, { resume, jobDescription = "" }) {
+  const result = await assistantRequest(accessToken, "resume/score", {
+    method: "POST",
+    body: JSON.stringify({ resume, jobDescription }),
+  });
+
+  if (!result.data?.ats) {
+    throw new Error("ORVEXA could not calculate the ATS score.");
+  }
+  return result.data;
+}
+
+export async function tailorResumeWithOrvexa(accessToken, { resume, jobDescription = "" }) {
+  const result = await assistantRequest(accessToken, "resume/tailor", {
+    method: "POST",
+    body: JSON.stringify({ resume, jobDescription }),
+  });
+
+  if (!result.data?.resume || !result.data?.ats) {
+    throw new Error("ORVEXA returned an invalid tailored resume response.");
+  }
+  return result.data;
+}
+
+export async function analyzeResumeFileWithOrvexa(accessToken, file, jobDescription = "") {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (jobDescription.trim()) {
+    formData.append("jobDescription", jobDescription.trim());
+  }
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}/api/assistant/resume/analyze`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    });
+  } catch {
+    throw new Error("Unable to upload your resume to ORVEXA. Check your connection and try again.");
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("ORVEXA returned an invalid response while analyzing your resume.");
+  }
+
+  if (!response.ok) {
+    const error = new Error(
+      (typeof result.error === "string" && result.error) ||
+        `ORVEXA could not analyze that resume (HTTP ${response.status}).`,
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  if (!result.data?.refinedResume || !result.data?.refinedAts) {
+    throw new Error("ORVEXA returned incomplete ATS analysis data.");
+  }
+  return result.data;
+}

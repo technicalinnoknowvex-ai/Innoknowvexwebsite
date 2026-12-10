@@ -34,3 +34,30 @@ a {
 button {
   cursor: pointer;
 }
+
+#orvexa-print-resume {
+  display: none;
+}
+
+@page {
+  size: A4;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  body.orvexa-printing {
+    background: #fff !important;
+  }
+
+  body.orvexa-printing > *:not(#orvexa-print-resume) {
+    display: none !important;
+  }
+
+  body.orvexa-printing #orvexa-print-resume {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+}

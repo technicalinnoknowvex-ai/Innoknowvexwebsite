@@ -4,10 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import orbitImage from "./assets/orbit-transparent.webp";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ArrowUp, Menu, Mic, Play, Plus, Sparkles, Square, X, Volume2 } from "lucide-react";
+import { ArrowUpRight, ArrowUp, FileText, Menu, MessageSquare, Mic, Play, Plus, Sparkles, Square, X, Volume2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import styles from "./Orvexa.module.css";
+import ResumeStudio from "./resume/ResumeStudio";
 import {
   followUpPrompts,
   isLikelySpeechEcho,
@@ -150,6 +151,8 @@ export default function OrvexaPage({
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [skipProfileSetup, setSkipProfileSetup] = useState(false);
+  const [studioMode, setStudioMode] = useState("chat");
+  const [currentUser, setCurrentUser] = useState(null);
   const launchRef = useRef(null);
   const closeRef = useRef(null);
   const inputRef = useRef(null);
@@ -384,9 +387,15 @@ export default function OrvexaPage({
       }
 
       try {
-        const savedProfile = await authApi.getStudentPortfolio(accessToken);
+        const [savedProfile, loadedUser] = await Promise.all([
+          authApi.getStudentPortfolio(accessToken),
+          typeof authApi.getCurrentUser === "function"
+            ? authApi.getCurrentUser(accessToken).catch(() => null)
+            : Promise.resolve(null),
+        ]);
         if (!isCurrent) return;
         const nextProfile = { ...EMPTY_PROFILE, ...savedProfile };
+        setCurrentUser(loadedUser?.user || loadedUser || null);
         setProfile(nextProfile);
         setProfileDraft(profileToDraft(nextProfile));
         setSkipProfileSetup(nextProfile.onboarding_completed);
@@ -1105,7 +1114,12 @@ export default function OrvexaPage({
       }} onDragStart={(event) => {
         if (event.target instanceof Element && event.target.closest("img, canvas, video, [data-orvexa-art]")) event.preventDefault();
       }}>
-        <section className={styles.scene} data-stage={stage} aria-labelledby="orvexa-title">
+        <section
+          className={styles.scene}
+          data-stage={stage}
+          data-studio={stage === "chat" ? studioMode : undefined}
+          aria-labelledby="orvexa-title"
+        >
           <div className={styles.grid} aria-hidden="true" />
           <div className={styles.halo} aria-hidden="true" />
           <div className={styles.stageAurora} aria-hidden="true" />
@@ -1160,13 +1174,13 @@ export default function OrvexaPage({
             <p className={styles.launchHint}>Type or speak. Let’s find your next step.</p>
             <div className={styles.readyCapabilities} aria-hidden="true">
               <span>✦ Learning Paths</span>
-              <span>✦ Internship Match</span>
+              <span>✦ ATS Resume Studio</span>
               <span>✦ Live Voice AI</span>
             </div>
             <span className={styles.previewNote}>AI-powered chat · Optional browser voice</span>
           </div>
 
-          {stage === "chat" && <div className={styles.chatLayer}>
+          {stage === "chat" && <div className={styles.chatLayer} data-studio={studioMode}>
             <aside className={styles.companionDock} data-robot-mode={robotMode} aria-hidden="true" onPointerEnter={playRobotStunt} onPointerLeave={stopRobotStunt}>
               <video ref={helloVideoRef} className={styles.robotVideoSource} controlsList="nodownload noremoteplayback" disablePictureInPicture muted playsInline preload="auto" onLoadedData={() => {
                 if (stageRef.current === "chat" && !stuntPlayingRef.current) startRobotIdle();
@@ -1206,10 +1220,35 @@ export default function OrvexaPage({
                   <h2 id="chat-title">ORVEXA</h2>
                   <p className={styles.liveStatus} data-state={assistantStatus}>
                     <span aria-hidden="true" />
-                    {assistantStatusLabel}
+                    {studioMode === "resume" ? "Resume & ATS Studio" : assistantStatusLabel}
                   </p>
                 </div>
-                {profileStatus !== "signed-out" && (
+                <div className={styles.studioSwitcher} role="tablist" aria-label="ORVEXA workspaces">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={studioMode === "chat"}
+                    className={`${styles.studioSwitchBtn} ${studioMode === "chat" ? styles.studioSwitchActive : ""}`}
+                    onClick={() => setStudioMode("chat")}
+                  >
+                    <MessageSquare size={14} />
+                    <span>Chat</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={studioMode === "resume"}
+                    className={`${styles.studioSwitchBtn} ${studioMode === "resume" ? styles.studioSwitchActive : ""}`}
+                    onClick={() => {
+                      setIsHistoryOpen(false);
+                      setStudioMode("resume");
+                    }}
+                  >
+                    <FileText size={14} />
+                    <span>Resume Studio</span>
+                  </button>
+                </div>
+                {studioMode === "chat" && profileStatus !== "signed-out" && (
                   <button
                     type="button"
                     className={styles.historyToggle}
@@ -1222,9 +1261,18 @@ export default function OrvexaPage({
                     <span>Chats</span>
                   </button>
                 )}
-                {stuntEnabled && <button type="button" className={styles.motionToggle} aria-label="Play robot move" onClick={playRobotStunt} title="Play robot gymnastics"><Play size={14} /><span>Robot move</span></button>}
+                {studioMode === "chat" && stuntEnabled && <button type="button" className={styles.motionToggle} aria-label="Play robot move" onClick={playRobotStunt} title="Play robot gymnastics"><Play size={14} /><span>Robot move</span></button>}
                 <button ref={closeRef} type="button" className={styles.iconButton} aria-label="Close ORVEXA" onClick={closeAssistant}><X size={21} /></button>
               </header>
+              {studioMode === "resume" ? (
+                <ResumeStudio
+                  profile={profile}
+                  user={currentUser}
+                  getAccessToken={getAccessToken}
+                  isSignedIn={profileStatus !== "signed-out"}
+                />
+              ) : (
+                <>
               {isVoiceSessionActive && (
                 <div className={styles.voiceConversation} data-state={voiceSessionStatus} role="region" aria-label="ORVEXA voice conversation">
                   <button type="button" className={styles.endVoiceButton} onClick={endVoiceSession}>
@@ -1637,6 +1685,7 @@ export default function OrvexaPage({
                     {profileStatus === "incomplete" && <button className={styles.profileEditLink} type="button" onClick={() => { setSkipProfileSetup(false); setProfileStep(0); }}>Set up your learner profile</button>}
                     <div className={styles.suggestions}>
                       {["Find my learning path", "Explore my career options", "Improve my resume"].map((text) => <button type="button" key={text} onClick={() => { setDraft(text); inputRef.current?.focus(); }}><Sparkles size={13} className={styles.suggestionSparkle} aria-hidden="true" /><span>{text}</span><ArrowUpRight size={15} /></button>)}
+                      <button type="button" onClick={() => setStudioMode("resume")}><FileText size={13} className={styles.suggestionSparkle} aria-hidden="true" /><span>Open Resume Studio</span><ArrowUpRight size={15} /></button>
                     </div>
                   </div>
                 )}
@@ -1663,6 +1712,8 @@ export default function OrvexaPage({
                   </form>
                   <p className={styles.composerFootnote}>Built for your possibilities. Designed around you.</p>
                 </div>
+              )}
+                </>
               )}
             </section>
           </div>}

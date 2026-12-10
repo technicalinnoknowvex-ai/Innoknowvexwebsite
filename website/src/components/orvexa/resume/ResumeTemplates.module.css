@@ -1,0 +1,454 @@
+.sheet {
+  --resume-accent: #0284c7;
+  --resume-ink: #0f2438;
+  --resume-muted: #4b6278;
+  --resume-rule: #d8e5f0;
+  width: 100%;
+  min-height: 760px;
+  padding: 28px 30px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--resume-ink);
+  box-shadow: 0 18px 46px rgba(8, 30, 52, 0.14);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 11.4px;
+  line-height: 1.5;
+  text-align: left;
+  user-select: text;
+}
+
+.printSheet {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.resumeHeader {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--resume-accent);
+}
+
+.identityBlock h1 {
+  margin: 0;
+  color: var(--resume-ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.headline {
+  margin: 3px 0 0;
+  color: var(--resume-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contactRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--resume-muted);
+  font-size: 10.3px;
+}
+
+.sectionBlock {
+  margin-top: 13px;
+}
+
+.sectionBlock h2 {
+  margin: 0 0 7px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--resume-rule);
+  color: var(--resume-accent);
+  font-size: 10.3px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.summaryText {
+  margin: 0;
+  color: #243b52;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.skillPillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.skillPill {
+  padding: 2.5px 8px;
+  border: 1px solid #cde3f2;
+  border-radius: 5px;
+  background: #f3f9fe;
+  color: #0e3d5f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.skillsInline {
+  margin: 0;
+  color: #243b52;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.entryStack {
+  display: grid;
+  gap: 9px;
+}
+
+.entry {
+  display: grid;
+  gap: 3px;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.entryHeader h3 {
+  display: inline;
+  margin: 0;
+  color: var(--resume-ink);
+  font-size: 11.8px;
+  font-weight: 750;
+}
+
+.entrySub {
+  display: block;
+  color: var(--resume-muted);
+  font-size: 10.5px;
+  font-weight: 550;
+}
+
+.entryMeta {
+  flex: none;
+  color: var(--resume-muted);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.techLine {
+  margin: 1px 0 0;
+  color: var(--resume-muted);
+  font-size: 10.2px;
+}
+
+.techLine strong {
+  color: var(--resume-ink);
+}
+
+.bulletList {
+  display: grid;
+  gap: 3px;
+  margin: 3px 0 0;
+  padding-left: 16px;
+  color: #243b52;
+}
+
+.bulletList li {
+  line-height: 1.46;
+}
+
+/* Shared Two-Column Sidebar Layout */
+.sidebarSheet {
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sidebarRail {
+  padding: 24px 18px;
+}
+
+.sidebarMain {
+  padding: 24px 24px;
+}
+
+.sidebarList {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* 1. Modern Azure */
+.sheet[data-template="modern-azure"] .resumeHeader {
+  padding: 14px 16px;
+  border-bottom: 0;
+  border-left: 4px solid #0284c7;
+  border-radius: 6px;
+  background: linear-gradient(120deg, #eff8ff, #f8fcff);
+}
+
+/* 2. Classic Executive Serif */
+.sheet[data-template="classic-executive"] {
+  --resume-accent: #0f2942;
+  --resume-rule: #b8c7d4;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.sheet[data-template="classic-executive"] .resumeHeader {
+  text-align: center;
+  border-bottom: 1.5px solid #0f2942;
+}
+
+.sheet[data-template="classic-executive"] .contactRow {
+  justify-content: center;
+}
+
+/* 3. Obsidian Sidebar */
+.sheet[data-template="obsidian-sidebar"] {
+  --resume-accent: #0f172a;
+  --resume-rule: #dbe4ee;
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail h1 {
+  color: #fff;
+  font-size: 19px;
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail .headline {
+  color: #7dd3fc;
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail h2 {
+  color: #7dd3fc;
+  border-bottom-color: rgba(148, 163, 184, 0.25);
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail .entryHeader h3,
+.sheet[data-template="obsidian-sidebar"] .sidebarRail .entrySub,
+.sheet[data-template="obsidian-sidebar"] .sidebarRail .entryMeta {
+  color: #cbd5e1;
+}
+
+.sheet[data-template="obsidian-sidebar"] .sidebarRail .skillPill {
+  border-color: rgba(125, 211, 252, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+/* 4. Cobalt Banner */
+.sheet[data-template="cobalt-banner"] {
+  --resume-accent: #1d4ed8;
+  --resume-rule: #dbe5f9;
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.sheet[data-template="cobalt-banner"] .resumeHeader {
+  margin: 0 -30px 16px;
+  padding: 22px 30px 18px;
+  border-bottom: 0;
+  background: linear-gradient(130deg, #0f295c, #1d4ed8);
+  color: #fff;
+}
+
+.printSheet[data-template="cobalt-banner"] .resumeHeader {
+  margin: 0 0 16px;
+}
+
+.sheet[data-template="cobalt-banner"] .identityBlock h1 {
+  color: #fff;
+}
+
+.sheet[data-template="cobalt-banner"] .headline {
+  color: #bfdbfe;
+}
+
+.sheet[data-template="cobalt-banner"] .contactRow {
+  color: #dbeafe;
+}
+
+/* 5. Indigo Split Rail */
+.sheet[data-template="indigo-split"] {
+  --resume-accent: #4338ca;
+  --resume-rule: #dde2f8;
+}
+
+.sheet[data-template="indigo-split"] .sidebarRail {
+  background: #eef2ff;
+  border-right: 1px solid #d5ddfa;
+}
+
+.sheet[data-template="indigo-split"] .sidebarRail h1 {
+  font-size: 19px;
+}
+
+.sheet[data-template="indigo-split"] .skillPill {
+  border-color: #c7d2fe;
+  background: #fff;
+  color: #312e81;
+}
+
+/* 6. Fresher Spotlight */
+.sheet[data-template="fresher-spotlight"] {
+  --resume-accent: #2563eb;
+  --resume-rule: #dbe6fb;
+}
+
+.sheet[data-template="fresher-spotlight"] .resumeHeader {
+  border-bottom: 2.5px solid #2563eb;
+}
+
+.sheet[data-template="fresher-spotlight"] .skillPill {
+  border-color: #c7d9fc;
+  background: #eff5ff;
+  color: #1e3a8a;
+}
+
+/* 7. Nordic Tech */
+.sheet[data-template="tech-compact"] {
+  --resume-accent: #0f766e;
+  --resume-rule: #cce6e2;
+  font-size: 11px;
+  line-height: 1.44;
+}
+
+.sheet[data-template="tech-compact"] .resumeHeader {
+  border-bottom: 2.5px solid #0f766e;
+}
+
+.sheet[data-template="tech-compact"] .techLine {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9.8px;
+}
+
+/* 8. Emerald Minimal */
+.sheet[data-template="emerald-impact"] {
+  --resume-accent: #059669;
+  --resume-rule: #d1fae5;
+}
+
+.sheet[data-template="emerald-impact"] .resumeHeader {
+  border-bottom: 1.5px solid #059669;
+}
+
+.sheet[data-template="emerald-impact"] .sectionBlock h2 {
+  letter-spacing: 0.14em;
+}
+
+/* 9. Graphite Engineer */
+.sheet[data-template="graphite-grid"] {
+  --resume-accent: #334155;
+  --resume-rule: #cbd5e1;
+}
+
+.sheet[data-template="graphite-grid"] .resumeHeader {
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1e293b;
+}
+
+.sheet[data-template="graphite-grid"] .sectionBlock h2 {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  padding: 3px 6px;
+  border-bottom: 0;
+  border-left: 3px solid #334155;
+  background: #f1f5f9;
+}
+
+/* 10. Warm Editorial */
+.sheet[data-template="amber-editorial"] {
+  --resume-accent: #b45309;
+  --resume-rule: #fde68a;
+}
+
+.sheet[data-template="amber-editorial"] .identityBlock h1 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 24px;
+}
+
+.sheet[data-template="amber-editorial"] .resumeHeader {
+  border-bottom: 2px solid #d97706;
+}
+
+/* 11. Midnight Timeline */
+.sheet[data-template="midnight-timeline"] {
+  --resume-accent: #0369a1;
+  --resume-rule: #cfe4f2;
+}
+
+.sheet[data-template="midnight-timeline"] .resumeHeader {
+  padding: 14px 16px;
+  border-bottom: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #062849, #0c4a6e);
+  color: #fff;
+}
+
+.sheet[data-template="midnight-timeline"] .identityBlock h1 {
+  color: #fff;
+}
+
+.sheet[data-template="midnight-timeline"] .headline {
+  color: #7dd3fc;
+}
+
+.sheet[data-template="midnight-timeline"] .contactRow {
+  color: #bae6fd;
+}
+
+.sheet[data-template="midnight-timeline"] .entryStack {
+  padding-left: 12px;
+  border-left: 2px solid #bae6fd;
+}
+
+.sheet[data-template="midnight-timeline"] .entry {
+  position: relative;
+}
+
+.sheet[data-template="midnight-timeline"] .entry::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -17px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #0369a1;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* 12. Executive Crimson */
+.sheet[data-template="crimson-consulting"] {
+  --resume-accent: #9f1239;
+  --resume-rule: #f3d0da;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
+.sheet[data-template="crimson-consulting"] .resumeHeader {
+  padding-bottom: 10px;
+  border-bottom: 2.5px solid #9f1239;
+}
+
+.sheet[data-template="crimson-consulting"] .sectionBlock h2 {
+  letter-spacing: 0.14em;
+}
