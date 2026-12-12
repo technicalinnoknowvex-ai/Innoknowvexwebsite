@@ -8,7 +8,10 @@ import Header from "../../components/layout/Header/Header";
 import LoadingIndicator from "../../components/common/LoadingIndicator/LoadingIndicator";
 import usePrograms from "../../hooks/usePrograms";
 import { lockBodyScroll } from "../../lib/scroll-lock";
-import InternationalGlobe from "./InternationalGlobe";
+import InternationalGlobe, {
+  alignGlobeToIndia,
+  resetGlobeRotation,
+} from "./InternationalGlobe";
 import advancedFullStackWebDevelopment from "../../assets/images/programs/course-image-assets/advanced-full-stack-web-development.jpg";
 import androidDevelopment from "../../assets/images/programs/course-image-assets/android-development.png";
 import artificialIntelligence from "../../assets/images/programs/course-image-assets/artificial-intelligence.jpg";
@@ -202,6 +205,7 @@ export default function ProgramCatalog() {
     }
 
     const initTimer = window.setTimeout(() => {
+      resetGlobeRotation();
       if (reducedMotion || alreadySeen) {
         setRevealStage("done");
         return;
@@ -308,7 +312,10 @@ export default function ProgramCatalog() {
     const overlayGlobe = globeAssemblyRef.current;
     const targetGlobe = heroGlobeRef.current;
     if (!overlayGlobe || !targetGlobe) {
-      const fallbackTimer = window.setTimeout(() => setRevealStage("done"), 450);
+      const fallbackTimer = window.setTimeout(() => {
+        alignGlobeToIndia();
+        setRevealStage("done");
+      }, 450);
       return () => window.clearTimeout(fallbackTimer);
     }
 
@@ -319,6 +326,10 @@ export default function ProgramCatalog() {
     const dy =
       toRect.top + toRect.height / 2 - (fromRect.top + fromRect.height / 2);
     const scale = fromRect.width > 0 ? toRect.width / fromRect.width : 0.65;
+
+    // While the globe glides into the hero dock, ease its rotation back to
+    // India so the continuous spin starts from India the moment it settles.
+    alignGlobeToIndia(1350);
 
     overlayGlobe.style.transition = "none";
     overlayGlobe.style.transform = "translate3d(0, 0, 0) scale(1)";
@@ -331,6 +342,7 @@ export default function ProgramCatalog() {
     });
 
     const doneTimer = window.setTimeout(() => {
+      alignGlobeToIndia(500);
       setRevealStage("done");
     }, 1420);
 

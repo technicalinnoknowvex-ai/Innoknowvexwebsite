@@ -4,11 +4,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { startCheckout } from "../../../lib/checkout";
 import { getProgramPricing } from "../../../services/programService";
+import christmasOffer from "../../../data/christmasOffer";
 import LoadingIndicator from "../../common/LoadingIndicator/LoadingIndicator";
 import { userFacingError } from "../../../lib/user-facing-error";
 import styles from "./ProgramPricing.module.css";
 
 const planBenefits = [
+  { label: "Job guarantee", highlight: true, selfLearning: false, mentorPaced: false, professional: true },
   { label: "AI-integrated hands-on learning", highlight: true, selfLearning: false, mentorPaced: true, professional: true },
   { label: "Job-ready industry skills", highlight: true, selfLearning: true, mentorPaced: true, professional: true },
   { label: "Hands-on internship", selfLearning: true, mentorPaced: true, professional: true },
@@ -62,6 +64,12 @@ function PricingCard({
 }) {
   return (
     <article className={`${styles.card} ${featured ? styles.featuredCard : ""}`}>
+      <span
+        className={styles.offerTag}
+        title={`Christmas offer ends ${christmasOffer.endDateFull}`}
+      >
+        <span aria-hidden="true">🎄</span> Christmas Offer
+      </span>
       {featured && <span className={styles.popularBadge}>CAREER-READY</span>}
       <div className={styles.cardHeading}>
         <span className={styles.planMark} aria-hidden="true">✦</span>

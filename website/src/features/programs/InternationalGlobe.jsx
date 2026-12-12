@@ -336,11 +336,49 @@ function drawContinents(ctx, cx, cy, radius, rotY, tiltX, isLarge) {
 }
 
 // Shared rotation state so overlay and hero globes stay pixel-locked across handoff
+const INDIA_HUB =
+  GLOBAL_HUBS.find((hub) => hub.isOrigin) ?? { lat: 20.6, lon: 78.9 };
+// Nudge India slightly left of center at launch so it stays in view longer
+// while the globe rotates (it drifts across the centre towards the right).
+const INDIA_START_OFFSET = 0.35;
+// Longitude-derived angle that frames India on the front face, offset left
+const INDIA_START_ROTATION = (() => {
+  const indiaVector = latLonToUnitVector(INDIA_HUB.lat, INDIA_HUB.lon);
+  return Math.atan2(indiaVector.x, indiaVector.z) + INDIA_START_OFFSET;
+})();
+const TWO_PI = Math.PI * 2;
+
 const SHARED_GLOBE_STATE = {
-  rotY: 2.15, // Start centered around India, Asia, Europe & Africa
+  rotY: INDIA_START_ROTATION,
   orbitAngle: -Math.PI * 0.5,
   lastTickMs: 0,
+  settle: null, // Smooth re-orientation back to India after the reveal handoff
 };
+
+/**
+ * Eases the shared globe rotation back to the India-centered angle using the
+ * shortest path. Called once the opening reveal has docked into the hero.
+ */
+export function alignGlobeToIndia(durationMs = 1100) {
+  const from = SHARED_GLOBE_STATE.rotY;
+  let delta = (INDIA_START_ROTATION - from) % TWO_PI;
+  if (delta > Math.PI) delta -= TWO_PI;
+  if (delta < -Math.PI) delta += TWO_PI;
+
+  SHARED_GLOBE_STATE.settle = {
+    from,
+    delta,
+    startMs: performance.now(),
+    durationMs: Math.max(0, durationMs),
+  };
+}
+
+/** Instantly re-centers the globe on India (used when the reveal is skipped). */
+export function resetGlobeRotation() {
+  SHARED_GLOBE_STATE.rotY = INDIA_START_ROTATION;
+  SHARED_GLOBE_STATE.settle = null;
+  SHARED_GLOBE_STATE.lastTickMs = 0;
+}
 
 function drawInnoknowvexRing(ctx, cx, cy, radius, orbitAngle, isLarge) {
   const ringRadius = radius * 1.12;
@@ -441,7 +479,17 @@ export default function InternationalGlobe({
 
     const drawFrame = (now) => {
       const elapsedSinceTick = (now - SHARED_GLOBE_STATE.lastTickMs) / 1000;
-      if (!reducedMotion && !dragRef.current.active && elapsedSinceTick > 0.004) {
+      const settle = SHARED_GLOBE_STATE.settle;
+
+      if (settle) {
+        const progress = settle.durationMs > 0
+          ? Math.min(1, (now - settle.startMs) / settle.durationMs)
+          : 1;
+        const eased = 1 - Math.pow(1 - progress, 3);
+        SHARED_GLOBE_STATE.rotY = settle.from + settle.delta * eased;
+        SHARED_GLOBE_STATE.lastTickMs = now;
+        if (progress >= 1) SHARED_GLOBE_STATE.settle = null;
+      } else if (!reducedMotion && !dragRef.current.active && elapsedSinceTick > 0.004) {
         const dt = Math.min(0.05, elapsedSinceTick);
         SHARED_GLOBE_STATE.rotY -= spinSpeedRef.current * dt;
         SHARED_GLOBE_STATE.orbitAngle += 0.22 * dt;
@@ -652,6 +700,7 @@ export default function InternationalGlobe({
   }, [showBrandBand, showLabels, size]);
 
   const handlePointerDown = (event) => {
+    SHARED_GLOBE_STATE.settle = null;
     dragRef.current = { active: true, lastX: event.clientX };
   };
 

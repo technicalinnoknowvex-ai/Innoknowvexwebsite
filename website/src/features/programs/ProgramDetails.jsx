@@ -7,6 +7,7 @@ import { getCurriculumForProgram } from "../../data/curriculum";
 import { getProjectsForProgram as getCourseProjects } from "../../data/courseProjects";
 import LoadingIndicator from "../../components/common/LoadingIndicator/LoadingIndicator";
 import CertificateCarousel from "../../components/programs/CertificateCarousel/CertificateCarousel";
+import ChristmasOffer from "../../components/programs/ChristmasOffer/ChristmasOffer";
 import ProgramPricing from "../../components/programs/ProgramPricing/ProgramPricing";
 import TestimonialsSection from "../../components/home/TestimonialsSection/TestimonialsSection";
 import {
@@ -375,6 +376,10 @@ export default function ProgramDetails({ slug }) {
         className={styles.programPage}
         ref={pageRef}
       >
+        <ChristmasOffer
+          isOffline={routeProgramSlug.startsWith("offline-")}
+          programTitle={program.title}
+        />
         <section className={styles.hero} aria-labelledby="program-title">
           {bannerImage && (
             <Image

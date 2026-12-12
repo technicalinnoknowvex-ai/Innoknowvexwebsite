@@ -4,8 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import AuthNavAction from "../../auth/AuthNavAction";
+import christmasOffer from "../../../data/christmasOffer";
 import brandLogo from "../../../assets/images/hero/logo.png";
 import styles from "./Header.module.css";
+
+function formatPrice(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
 
 const navItems = [
   { id: "Home", label: "Home", href: "/" },
@@ -92,9 +101,55 @@ export default function Header({ fixed = false, activeItem = "" }) {
               </span>
             );
           })}
+          <Link
+            className={styles.mobileOffer}
+            href="/programs"
+            onClick={() => {
+              setSelectedItem("Programs");
+              setMenuOpen(false);
+            }}
+          >
+            <span className={styles.mobileOfferIcon} aria-hidden="true">
+              🎄
+            </span>
+            <span className={styles.mobileOfferText}>
+              <strong className={styles.mobileOfferTitle}>Christmas Offer</strong>
+              <span className={styles.mobileOfferDetail}>
+                Offline &amp; Online · Save up to{" "}
+                {formatPrice(christmasOffer.offline.discount)}
+              </span>
+            </span>
+            <span className={styles.mobileOfferArrow} aria-hidden="true">
+              →
+            </span>
+          </Link>
         </nav>
 
         <div className={styles.actions}>
+          <Link
+            aria-label={`Christmas offer: save up to ${formatPrice(
+              christmasOffer.offline.discount,
+            )} on offline and online programs. Explore programs.`}
+            className={styles.offerLink}
+            href="/programs"
+          >
+            <span className={styles.offerTitle}>
+              <span className={styles.offerTree} aria-hidden="true">
+                🎄
+              </span>
+              <span className={styles.offerTitleText}>Christmas Offer</span>
+            </span>
+            <span className={styles.offerText}>
+              <span className={styles.offerScope}>Offline &amp; Online</span>
+              <span className={styles.offerSaving}>
+                {" "}· Save up to {formatPrice(christmasOffer.offline.discount)}
+              </span>
+              <span className={styles.offerArrow} aria-hidden="true">
+                {" "}
+                →
+              </span>
+            </span>
+          </Link>
           <AuthNavAction />
           <button
             className={styles.mobileMenuButton}
