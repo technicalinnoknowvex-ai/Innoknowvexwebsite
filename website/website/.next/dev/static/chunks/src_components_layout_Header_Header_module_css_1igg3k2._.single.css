@@ -1,0 +1,282 @@
+/* [project]/src/components/layout/Header/Header.module.css [app-client] (css) */
+.Header-module__85i50G__navbar {
+  z-index: 50;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background: #ffffffc7;
+  border-bottom: 1px solid #73a9d05c;
+  height: 68px;
+  position: relative;
+  box-shadow: 0 4px 18px #1032501a;
+}
+
+.Header-module__85i50G__fixed {
+  z-index: 1000;
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+.Header-module__85i50G__inner {
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 1280px);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+}
+
+.Header-module__85i50G__actions {
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.Header-module__85i50G__brand {
+  flex: 0 350px;
+  align-items: center;
+  width: 350px;
+  min-width: 0;
+  height: 68px;
+  display: flex;
+  overflow: hidden;
+}
+
+.Header-module__85i50G__logo {
+  object-fit: cover;
+  object-position: center 44%;
+  mix-blend-mode: multiply;
+  width: 350px;
+  height: 70px;
+  transform: scale(1.2);
+}
+
+.Header-module__85i50G__links {
+  white-space: nowrap;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  display: flex;
+}
+
+.Header-module__85i50G__navItem {
+  align-items: center;
+  gap: 18px;
+  display: inline-flex;
+}
+
+.Header-module__85i50G__navStar {
+  color: #0b7ec4;
+  transform-origin: center;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+}
+
+.Header-module__85i50G__navStar:hover {
+  animation: .8s linear infinite Header-module__85i50G__navStarSpin;
+}
+
+@keyframes Header-module__85i50G__navStarSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.Header-module__85i50G__mobileMenuButton {
+  display: none;
+}
+
+.Header-module__85i50G__link, .Header-module__85i50G__activeLink {
+  color: #102f4d;
+  text-shadow: 0 1px #ffffff73;
+  border-bottom: 2px solid #0000;
+  align-items: center;
+  height: auto;
+  padding-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .15s, border-color .15s;
+  display: inline-flex;
+}
+
+.Header-module__85i50G__link:hover, .Header-module__85i50G__activeLink {
+  color: #064f82;
+  border-bottom-color: #0569aa;
+}
+
+@media (max-width: 1100px) {
+  .Header-module__85i50G__links, .Header-module__85i50G__navItem {
+    gap: 12px;
+  }
+
+  .Header-module__85i50G__brand, .Header-module__85i50G__logo {
+    width: 290px;
+  }
+
+  .Header-module__85i50G__brand {
+    flex-basis: 290px;
+  }
+}
+
+@media (max-width: 900px) {
+  .Header-module__85i50G__links {
+    display: none;
+  }
+
+  .Header-module__85i50G__links[data-open="true"] {
+    z-index: 2;
+    white-space: normal;
+    background: #fffffffa;
+    border-bottom: 1px solid #73a9d05c;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    height: auto;
+    max-height: calc(100svh - 68px);
+    padding: 12px 16px 16px;
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    overflow-y: auto;
+    box-shadow: 0 12px 24px #10325029;
+  }
+
+  .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__link, .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__activeLink {
+    min-height: 44px;
+    text-shadow: none;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+
+  .Header-module__85i50G__navItem {
+    min-height: 44px;
+  }
+
+  .Header-module__85i50G__navStar {
+    display: none;
+  }
+
+  .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__link:hover, .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__activeLink {
+    color: #064f82;
+    background: #edf7ff;
+  }
+
+  .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__activeLink:last-child, .Header-module__85i50G__links[data-open="true"] .Header-module__85i50G__link:last-child {
+    border-bottom: 0;
+  }
+
+  .Header-module__85i50G__brand, .Header-module__85i50G__logo {
+    width: min(38vw, 290px);
+  }
+
+  .Header-module__85i50G__logo {
+    object-position: center;
+    transform: scale(1.6);
+  }
+
+  .Header-module__85i50G__brand {
+    flex: 290px;
+  }
+
+  .Header-module__85i50G__mobileMenuButton {
+    z-index: 3;
+    color: #102f4d;
+    background: #fff;
+    border: 1px solid #102f4d47;
+    border-radius: 8px;
+    flex-direction: column;
+    flex: 0 0 40px;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    position: relative;
+    box-shadow: 0 2px 8px #102f4d24;
+  }
+
+  .Header-module__85i50G__mobileMenuButton:focus-visible {
+    outline-offset: 2px;
+    outline: 3px solid #78baff;
+  }
+
+  .Header-module__85i50G__mobileMenuButton span {
+    background: currentColor;
+    border-radius: 2px;
+    width: 18px;
+    height: 2px;
+    transition: transform .16s, opacity .16s;
+  }
+
+  .Header-module__85i50G__mobileMenuButton[aria-expanded="true"] span:first-child {
+    transform: translateY(7px)rotate(45deg);
+  }
+
+  .Header-module__85i50G__mobileMenuButton[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .Header-module__85i50G__mobileMenuButton[aria-expanded="true"] span:last-child {
+    transform: translateY(-7px)rotate(-45deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .Header-module__85i50G__inner {
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .Header-module__85i50G__actions {
+    gap: 7px;
+    min-height: 40px;
+  }
+
+  .Header-module__85i50G__actions > a, .Header-module__85i50G__profileMenu > button {
+    min-height: 40px;
+  }
+
+  .Header-module__85i50G__profileMenu > button {
+    width: 40px;
+  }
+
+  .Header-module__85i50G__brand, .Header-module__85i50G__logo {
+    width: 100%;
+  }
+
+  .Header-module__85i50G__logo {
+    transform: translateY(12px)scale(1.7);
+  }
+
+  .Header-module__85i50G__brand {
+    flex: 1 1 0;
+  }
+
+  .Header-module__85i50G__links[data-open="true"] {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Header-module__85i50G__mobileMenuButton span {
+    transition: none;
+  }
+
+  .Header-module__85i50G__navStar:hover {
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_layout_Header_Header_module_css_1igg3k2._.single.css.map*/

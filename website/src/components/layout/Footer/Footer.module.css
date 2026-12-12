@@ -346,6 +346,12 @@ button.contactItem:focus-visible {
   letter-spacing: 0.08em;
 }
 
+.holidayWish {
+  color: #ffe29a !important;
+  font-weight: 700;
+  letter-spacing: 0.03em !important;
+}
+
 @media (max-width: 1050px) {
   .topGrid {
     grid-template-columns: minmax(230px, 1fr) minmax(0, 1.5fr);

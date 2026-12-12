@@ -1,0 +1,58 @@
+/* [project]/src/components/common/LoadingIndicator/LoadingIndicator.module.css [app-client] (css) */
+.LoadingIndicator-module__cbeRwG__loader {
+  color: #536780;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 180px;
+  padding: 24px;
+  display: flex;
+}
+
+.LoadingIndicator-module__cbeRwG__logoFrame {
+  flex: none;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  display: grid;
+  position: relative;
+}
+
+.LoadingIndicator-module__cbeRwG__logo {
+  z-index: 1;
+  object-fit: contain;
+  width: 112px;
+  height: 112px;
+  position: relative;
+}
+
+.LoadingIndicator-module__cbeRwG__ring {
+  border: 3px solid #087cf0;
+  border-color: #087cf0 #27b8f4 #087cf026 #087cf026;
+  border-radius: 50%;
+  animation: 1s linear infinite LoadingIndicator-module__cbeRwG__rotate;
+  position: absolute;
+  inset: 0;
+}
+
+.LoadingIndicator-module__cbeRwG__label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@keyframes LoadingIndicator-module__cbeRwG__rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .LoadingIndicator-module__cbeRwG__ring {
+    border-color: #087cf0;
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_common_LoadingIndicator_LoadingIndicator_module_css_1igg3k2._.single.css.map*/

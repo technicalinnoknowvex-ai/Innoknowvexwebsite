@@ -200,6 +200,7 @@ export default function Footer() {
 
         <div className={styles.bottomBar}>
           <p>© 2025 Innoknowvex. All rights reserved.</p>
+          <span className={styles.holidayWish}>🎅 Merry Christmas • Unwrap the Gift of Skills 🎄</span>
           <span>Learn · Build · Grow</span>
         </div>
       </div>

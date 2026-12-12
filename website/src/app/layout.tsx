@@ -5,6 +5,7 @@ import StudentGuidancePopup from "../components/common/StudentGuidancePopup/Stud
 // Temporarily hidden — uncomment import and <DroneAnnouncement /> to re-enable later
 // import DroneAnnouncement from "../components/common/DroneAnnouncement/DroneAnnouncement";
 import MediaProtection from "../components/common/MediaProtection/MediaProtection";
+import ChristmasTheme from "../components/common/ChristmasTheme/ChristmasTheme";
 import { getSiteUrl } from "../lib/seo";
 import "./globals.css";
 
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollToTopOnReload />
         <StudentGuidancePopup />
         {/* <DroneAnnouncement /> */}
+        <ChristmasTheme />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

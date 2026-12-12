@@ -1,0 +1,445 @@
+/* [project]/src/components/home/OrvexaPromo/OrvexaPromo.module.css [app-client] (css) */
+.OrvexaPromo-module__1lfLKG__section {
+  background: #fff;
+  width: 100%;
+  max-width: none;
+  padding: 28px 12px 0;
+}
+
+.OrvexaPromo-module__1lfLKG__promo {
+  background: linear-gradient(112deg, #e8f6ff 0%, #d9efff 53%, #e9f6ff 100%);
+  border-radius: 9px;
+  width: 100%;
+  max-width: 1416px;
+  min-height: 420px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.OrvexaPromo-module__1lfLKG__copy {
+  z-index: 2;
+  width: 55%;
+  padding: 30px 0 30px 38px;
+  position: relative;
+}
+
+.OrvexaPromo-module__1lfLKG__intro {
+  color: #087fc2;
+  letter-spacing: .2em;
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.OrvexaPromo-module__1lfLKG__wordmark {
+  align-items: center;
+  gap: 0;
+  display: flex;
+}
+
+.OrvexaPromo-module__1lfLKG__wordmark h2 {
+  color: #071f46;
+  margin: 0;
+  font-size: 78px;
+  font-weight: 900;
+  line-height: .98;
+}
+
+.OrvexaPromo-module__1lfLKG__orbitImage {
+  object-fit: contain;
+  flex: none;
+  width: 190px;
+  height: 141px;
+}
+
+.OrvexaPromo-module__1lfLKG__brandLine {
+  color: #071f46;
+  letter-spacing: .22em;
+  margin: 0 0 0 178px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.OrvexaPromo-module__1lfLKG__brandAccent {
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #087fc2, #22b7f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.OrvexaPromo-module__1lfLKG__byline {
+  color: #071f46;
+  text-align: right;
+  width: 250px;
+  margin: 0 0 16px 178px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.OrvexaPromo-module__1lfLKG__description {
+  color: #193b61;
+  max-width: 500px;
+  margin: 0 0 20px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.OrvexaPromo-module__1lfLKG__actions {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.OrvexaPromo-module__1lfLKG__exploreButton {
+  min-height: 54px;
+  font: inherit;
+  white-space: nowrap;
+  color: #fff;
+  background: #078fef;
+  border: 1px solid #0000;
+  border-radius: 6px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.OrvexaPromo-module__1lfLKG__exploreButton:hover {
+  background: #0879ce;
+}
+
+.OrvexaPromo-module__1lfLKG__robotFrame {
+  z-index: 1;
+  justify-content: center;
+  align-items: flex-end;
+  width: 32%;
+  max-width: 42%;
+  height: 112%;
+  display: flex;
+  position: absolute;
+  bottom: -3%;
+  right: 20%;
+}
+
+.OrvexaPromo-module__1lfLKG__robot {
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.OrvexaPromo-module__1lfLKG__features {
+  z-index: 2;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #163354;
+  background: #ffffff94;
+  border: 1px solid #ffffffbf;
+  border-radius: 8px;
+  gap: 25px;
+  width: 190px;
+  margin: 0;
+  padding: 13px 14px;
+  font-size: 15px;
+  list-style: none;
+  display: grid;
+  position: absolute;
+  top: 40%;
+  right: 60px;
+  transform: translateY(-50%);
+  box-shadow: 0 8px 24px #216fae1a;
+}
+
+.OrvexaPromo-module__1lfLKG__features li {
+  opacity: 0;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.25;
+  transition: opacity .38s, transform .38s;
+  display: flex;
+  transform: translateY(10px);
+}
+
+.OrvexaPromo-module__1lfLKG__promo[data-revealed="true"] .OrvexaPromo-module__1lfLKG__features li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.OrvexaPromo-module__1lfLKG__features li:first-child {
+  transition-delay: 90ms;
+}
+
+.OrvexaPromo-module__1lfLKG__features li:nth-child(2) {
+  transition-delay: .15s;
+}
+
+.OrvexaPromo-module__1lfLKG__features li:nth-child(3) {
+  transition-delay: .21s;
+}
+
+.OrvexaPromo-module__1lfLKG__features li:nth-child(4) {
+  transition-delay: .27s;
+}
+
+.OrvexaPromo-module__1lfLKG__features li:nth-child(5) {
+  transition-delay: .33s;
+}
+
+.OrvexaPromo-module__1lfLKG__tagline {
+  z-index: 2;
+  color: #19395e;
+  text-align: left;
+  width: 200px;
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: .98;
+  position: absolute;
+  bottom: 35px;
+  right: 60px;
+  transform: rotate(-7deg);
+}
+
+.OrvexaPromo-module__1lfLKG__tagline:after {
+  content: "";
+  transform-origin: 0;
+  background: linear-gradient(90deg, #25c4f4, #078fef);
+  border-radius: 50%;
+  width: 72%;
+  height: 3px;
+  transition: transform .65s cubic-bezier(.2, .7, .25, 1);
+  position: absolute;
+  bottom: -8px;
+  left: 28%;
+  transform: scaleX(0);
+  box-shadow: 0 2px 7px #078fef3d;
+}
+
+.OrvexaPromo-module__1lfLKG__promo[data-revealed="true"] .OrvexaPromo-module__1lfLKG__tagline:after {
+  transition-delay: .36s;
+  transform: scaleX(1);
+}
+
+.OrvexaPromo-module__1lfLKG__taglineTop, .OrvexaPromo-module__1lfLKG__taglineBottom {
+  display: block;
+}
+
+.OrvexaPromo-module__1lfLKG__taglineTop {
+  margin-left: 62px;
+}
+
+.OrvexaPromo-module__1lfLKG__taglineBottom {
+  white-space: nowrap;
+}
+
+.OrvexaPromo-module__1lfLKG__check {
+  color: #fff;
+  background: #1597f5;
+  border-radius: 50%;
+  flex: 0 0 16px;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+}
+
+@media (max-width: 900px) {
+  .OrvexaPromo-module__1lfLKG__promo {
+    min-height: 390px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__copy {
+    width: 56%;
+    padding-left: 28px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__wordmark h2 {
+    font-size: 56px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__orbitImage {
+    width: 136px;
+    height: 101px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__brandLine, .OrvexaPromo-module__1lfLKG__byline {
+    margin-left: 128px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__brandLine {
+    font-size: 14px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__byline {
+    width: 190px;
+    font-size: 12px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__description {
+    max-width: 360px;
+    font-size: 16px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__exploreButton {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__robotFrame {
+    width: 31%;
+    max-width: 38%;
+    height: 106%;
+    bottom: -2%;
+    right: 21%;
+  }
+
+  .OrvexaPromo-module__1lfLKG__features {
+    gap: 15px;
+    width: 158px;
+    font-size: 13px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 680px) {
+  .OrvexaPromo-module__1lfLKG__section {
+    padding: 24px 12px 0;
+  }
+
+  .OrvexaPromo-module__1lfLKG__promo {
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+    padding: 24px 20px 20px;
+    display: flex;
+  }
+
+  .OrvexaPromo-module__1lfLKG__copy {
+    width: 100%;
+    padding: 0;
+  }
+
+  .OrvexaPromo-module__1lfLKG__intro {
+    font-size: 13px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__wordmark h2 {
+    font-size: 48px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__orbitImage {
+    width: 116px;
+    height: 86px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__brandLine, .OrvexaPromo-module__1lfLKG__byline {
+    margin-left: 110px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__description {
+    font-size: 16px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__exploreButton {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__robotFrame {
+    align-self: center;
+    width: min(100%, 300px);
+    max-width: 100%;
+    height: 360px;
+    margin: -14px 0 -8px;
+    position: relative;
+    bottom: auto;
+    right: auto;
+  }
+
+  .OrvexaPromo-module__1lfLKG__robot {
+    object-position: center bottom;
+    transform: none;
+  }
+
+  .OrvexaPromo-module__1lfLKG__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+    width: 100%;
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+  }
+
+  .OrvexaPromo-module__1lfLKG__tagline {
+    align-self: flex-end;
+    margin: 0 4px 4px 0;
+    font-size: 30px;
+    position: relative;
+    bottom: auto;
+    right: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .OrvexaPromo-module__1lfLKG__section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__promo {
+    padding: 21px 16px 18px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__wordmark h2 {
+    font-size: 42px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__orbitImage {
+    width: 102px;
+    height: 76px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__brandLine, .OrvexaPromo-module__1lfLKG__byline {
+    margin-left: 96px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__byline {
+    width: 154px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__exploreButton {
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .OrvexaPromo-module__1lfLKG__features {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .OrvexaPromo-module__1lfLKG__features li, .OrvexaPromo-module__1lfLKG__promo[data-revealed="true"] .OrvexaPromo-module__1lfLKG__features li {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
+
+  .OrvexaPromo-module__1lfLKG__tagline:after, .OrvexaPromo-module__1lfLKG__promo[data-revealed="true"] .OrvexaPromo-module__1lfLKG__tagline:after {
+    transition: none;
+    transform: scaleX(1);
+  }
+}
+
+/*# sourceMappingURL=src_components_home_OrvexaPromo_OrvexaPromo_module_css_1igg3k2._.single.css.map*/
