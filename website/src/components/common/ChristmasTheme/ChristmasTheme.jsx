@@ -7,8 +7,27 @@ import styles from "./ChristmasTheme.module.css";
 
 const SLEIGH_CLIP_START = 0.95;
 const MAX_SLEIGH_HEIGHT = 270;
+const GREETING_SESSION_KEY = "innoknowvex_christmas_greeting_shown";
 const emptySubscribe = () => () => {};
 let hasShownGreetingThisLoad = false;
+
+function hasSeenGreetingInSession() {
+  if (hasShownGreetingThisLoad) return true;
+  try {
+    return window.sessionStorage.getItem(GREETING_SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markGreetingSeenInSession() {
+  hasShownGreetingThisLoad = true;
+  try {
+    window.sessionStorage.setItem(GREETING_SESSION_KEY, "1");
+  } catch {
+    // Ignore storage errors in restricted browser contexts
+  }
+}
 
 const SNOWFLAKES = [
   { id: 1, left: "2%", size: 11, duration: "12.5s", delay: "-2s", drift: "18px", depth: "near", glyph: "❄" },
@@ -467,6 +486,7 @@ export default function ChristmasTheme() {
   const [isClosing, setIsClosing] = useState(false);
 
   const dismissGreeting = useCallback(() => {
+    markGreetingSeenInSession();
     setIsClosing(true);
     window.setTimeout(() => {
       setGreetingVisible(false);
@@ -478,14 +498,14 @@ export default function ChristmasTheme() {
     setGreetingVisible(true);
   }, []);
 
-  // Show the Merry Christmas wishes card when the visitor opens the website
+  // Show the Merry Christmas wishes card once per browser session when the visitor opens the website
   useEffect(() => {
-    if (!isClientMounted || isUtilityRoute || hasShownGreetingThisLoad) {
+    if (!isClientMounted || isUtilityRoute || hasSeenGreetingInSession()) {
       return undefined;
     }
 
     const showTimer = window.setTimeout(() => {
-      hasShownGreetingThisLoad = true;
+      markGreetingSeenInSession();
       setIsClosing(false);
       setGreetingVisible(true);
     }, 300);
