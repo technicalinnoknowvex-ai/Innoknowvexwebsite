@@ -1,0 +1,512 @@
+/* [project]/src/components/common/ChristmasTheme/ChristmasTheme.module.css [app-client] (css) */
+.ChristmasTheme-module__DexBQG__overlay {
+  z-index: 1050;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ChristmasTheme-module__DexBQG__lightsStrand {
+  border-top: 2px solid #145c369e;
+  justify-content: space-between;
+  padding: 0 18px;
+  display: flex;
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+}
+
+.ChristmasTheme-module__DexBQG__bulb {
+  border-radius: 50% / 38% 38% 62% 62%;
+  width: 9px;
+  height: 12px;
+  margin-top: 2px;
+  animation: 1.5s ease-in-out infinite alternate ChristmasTheme-module__DexBQG__bulbTwinkle;
+  position: relative;
+}
+
+.ChristmasTheme-module__DexBQG__bulb:before {
+  content: "";
+  background: #174b31;
+  border-radius: 1px;
+  width: 5px;
+  height: 4px;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ChristmasTheme-module__DexBQG__bulb[data-color="gold"] {
+  background: #ffe07d;
+  box-shadow: 0 0 8px 2px #ffd258bf;
+}
+
+.ChristmasTheme-module__DexBQG__bulb[data-color="red"] {
+  background: #ff6978;
+  box-shadow: 0 0 8px 2px #ff5268bf;
+}
+
+.ChristmasTheme-module__DexBQG__bulb[data-color="emerald"] {
+  background: #4be39a;
+  box-shadow: 0 0 8px 2px #3ad68ab8;
+}
+
+.ChristmasTheme-module__DexBQG__bulb[data-color="cyan"] {
+  background: #7fe7ff;
+  box-shadow: 0 0 8px 2px #5cd8ffb8;
+}
+
+.ChristmasTheme-module__DexBQG__sleighTrack {
+  pointer-events: none;
+  height: 118px;
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+
+.ChristmasTheme-module__DexBQG__sleighRig {
+  opacity: 0;
+  filter: drop-shadow(0 8px 14px #08183038);
+  align-items: center;
+  transition: opacity .26s;
+  animation: 20s linear .6s infinite ChristmasTheme-module__DexBQG__sleighFly;
+  display: inline-flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-280px);
+}
+
+.ChristmasTheme-module__DexBQG__sleighRig[data-ready="true"] {
+  opacity: 1;
+}
+
+.ChristmasTheme-module__DexBQG__sleighVideoSource {
+  display: none;
+}
+
+.ChristmasTheme-module__DexBQG__sleighCanvas {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  pointer-events: none;
+  width: 224px;
+  height: auto;
+  display: block;
+  transform: translateY(-10px);
+}
+
+.ChristmasTheme-module__DexBQG__snowField {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ChristmasTheme-module__DexBQG__snowGlyph, .ChristmasTheme-module__DexBQG__snowDot {
+  color: #f0f9ff;
+  text-shadow: 0 1px 4px #1e4e876b, 0 0 10px #7dd3fcdb;
+  will-change: transform;
+  animation-name: ChristmasTheme-module__DexBQG__snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  position: absolute;
+  top: -10%;
+}
+
+.ChristmasTheme-module__DexBQG__snowDot {
+  background: radial-gradient(circle at 40% 40%, #fff 0%, #f0f9ffeb 42%, #bae6fd73 72%, #0000 100%);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #2860a033;
+}
+
+.ChristmasTheme-module__DexBQG__snowDot[data-depth="near"] {
+  filter: blur(.9px);
+}
+
+.ChristmasTheme-module__DexBQG__snowDot[data-depth="mid"] {
+  filter: blur(.3px);
+}
+
+.ChristmasTheme-module__DexBQG__snowGlyph[data-depth="near"] {
+  filter: blur(.25px);
+}
+
+.ChristmasTheme-module__DexBQG__snowDot[data-depth="far"], .ChristmasTheme-module__DexBQG__snowGlyph[data-depth="far"] {
+  opacity: .65;
+}
+
+.ChristmasTheme-module__DexBQG__snowBankWrap {
+  z-index: 880;
+  pointer-events: none;
+  transform-origin: bottom;
+  filter: drop-shadow(0 -2px 5px #3880c429);
+  height: 20px;
+  animation: 16s ease-out both ChristmasTheme-module__DexBQG__snowAccumulate;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.ChristmasTheme-module__DexBQG__snowBankSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ChristmasTheme-module__DexBQG__sideTag {
+  z-index: 890;
+  color: #fff6e0;
+  font: inherit;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  background: radial-gradient(circle at 0%, #ffd86b3d, #0000 55%), linear-gradient(90deg, #0d5236 0%, #a3102b 52%, #0d5236 100%);
+  border: 1px solid #ffd86b9e;
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 11px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  transition: padding-left .18s, filter .18s;
+  animation: 4.2s ease-in-out infinite ChristmasTheme-module__DexBQG__sideTagGlow;
+  display: inline-flex;
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  box-shadow: 5px 8px 22px #040e1c3d, inset 0 0 0 1px #ffffff1a;
+}
+
+.ChristmasTheme-module__DexBQG__sideTag:hover {
+  filter: brightness(1.08);
+  padding-left: 16px;
+}
+
+.ChristmasTheme-module__DexBQG__sideTag:focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid #ffd86b;
+}
+
+.ChristmasTheme-module__DexBQG__sideTagText {
+  display: inline-block;
+}
+
+.ChristmasTheme-module__DexBQG__sideTagEmoji {
+  letter-spacing: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+@keyframes ChristmasTheme-module__DexBQG__sideTagGlow {
+  0%, 100% {
+    box-shadow: 5px 8px 22px #040e1c3d, inset 0 0 0 1px #ffffff1a, 0 0 #ffd86b00;
+  }
+
+  50% {
+    box-shadow: 5px 8px 26px #040e1c4d, inset 0 0 0 1px #ffffff1f, 0 0 14px #ffd86b57;
+  }
+}
+
+.ChristmasTheme-module__DexBQG__greetingBackdrop {
+  z-index: 1200;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  background: #040c186b;
+  transition: opacity .32s;
+  position: fixed;
+  inset: 0;
+}
+
+.ChristmasTheme-module__DexBQG__greetingBackdropExit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ChristmasTheme-module__DexBQG__greetingWrap {
+  z-index: 1201;
+  pointer-events: auto;
+  width: min(460px, 100vw - 28px);
+  max-height: calc(100dvh - 36px);
+  animation: .7s cubic-bezier(.16, 1, .3, 1) both ChristmasTheme-module__DexBQG__cardEnter;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ChristmasTheme-module__DexBQG__greetingExit {
+  pointer-events: none;
+  animation: .38s both ChristmasTheme-module__DexBQG__cardExit;
+}
+
+.ChristmasTheme-module__DexBQG__greetingCard {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  background: radial-gradient(at 50% 0, #ffd77042, #0000 58%), linear-gradient(155deg, #0a2a36f7 0%, #5c1223f7 52%, #0f3a2af7 100%);
+  border: 1.5px solid #ffe3a8c7;
+  border-radius: 26px;
+  justify-items: center;
+  gap: 10px;
+  max-height: calc(100dvh - 36px);
+  padding: 24px 26px 26px;
+  display: grid;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: 0 26px 86px #040c1c9e, 0 0 42px #ffcc5c4d, inset 0 1px #ffffff59;
+}
+
+.ChristmasTheme-module__DexBQG__greetingCard:before {
+  content: "";
+  pointer-events: none;
+  border: 1px solid #ffdc8c57;
+  border-radius: 20px;
+  position: absolute;
+  inset: 7px;
+}
+
+.ChristmasTheme-module__DexBQG__closeBtn {
+  color: #fff3d6;
+  cursor: pointer;
+  background: #ffffff24;
+  border: 1px solid #ffffff42;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  transition: background .16s, transform .16s;
+  display: inline-flex;
+  position: absolute;
+  top: 13px;
+  right: 13px;
+}
+
+.ChristmasTheme-module__DexBQG__closeBtn:hover {
+  background: #ffffff42;
+  transform: scale(1.06);
+}
+
+.ChristmasTheme-module__DexBQG__santaBadgeWrap {
+  margin-top: 2px;
+  animation: 3.4s ease-in-out infinite alternate ChristmasTheme-module__DexBQG__santaFloat;
+}
+
+.ChristmasTheme-module__DexBQG__santaSvg {
+  filter: drop-shadow(0 6px 14px #00000059);
+  width: 112px;
+  height: auto;
+  display: block;
+}
+
+.ChristmasTheme-module__DexBQG__ornamentRow {
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  display: flex;
+}
+
+.ChristmasTheme-module__DexBQG__ornamentLine {
+  background: linear-gradient(90deg, #0000, #ffdc8cb3, #0000);
+  flex: 0 42px;
+  height: 1px;
+}
+
+.ChristmasTheme-module__DexBQG__seasonEyebrow {
+  color: #ffe39e;
+  letter-spacing: .14em;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.ChristmasTheme-module__DexBQG__greetingTitle {
+  color: #0000;
+  letter-spacing: -.04em;
+  text-shadow: 0 4px 20px #ffc44c42;
+  background: linear-gradient(100deg, #fff8dc 10%, #ffd466 48%, #fff3c4 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin: 0;
+  font-size: clamp(30px, 6.5vw, 42px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.ChristmasTheme-module__DexBQG__greetingCopy {
+  color: #fff4e0;
+  max-width: 390px;
+  margin: 0;
+  font-size: clamp(13.5px, 2.2vw, 15.5px);
+  line-height: 1.55;
+}
+
+.ChristmasTheme-module__DexBQG__greetingCopy strong {
+  color: #ffe084;
+}
+
+@keyframes ChristmasTheme-module__DexBQG__bulbTwinkle {
+  0% {
+    opacity: .55;
+    transform: scale(.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__sleighFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-280px, 4px, 0)rotate(-1deg);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate3d(52vw, -5px, 0)rotate(1deg);
+  }
+
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 80px), 2px, 0)rotate(-1deg);
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__santaFloat {
+  from {
+    transform: translateY(2px)rotate(-1.5deg);
+  }
+
+  to {
+    transform: translateY(-5px)rotate(1.5deg);
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__snowfall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0)rotate(0);
+  }
+
+  8% {
+    opacity: .9;
+  }
+
+  30% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -.4), 28vh, 0) rotate(40deg);
+  }
+
+  65% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * .6), 66vh, 0) rotate(95deg);
+  }
+
+  92% {
+    opacity: .85;
+  }
+
+  100% {
+    transform: translate3d(var(--snow-drift, 16px), 100vh, 0) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__snowAccumulate {
+  0% {
+    opacity: .25;
+    transform: translateY(14px)scaleY(.35);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0)scaleY(1);
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__cardEnter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%)scale(.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%)scale(1);
+  }
+}
+
+@keyframes ChristmasTheme-module__DexBQG__cardExit {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%)scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -54%)scale(.94);
+  }
+}
+
+@media (max-width: 640px) {
+  .ChristmasTheme-module__DexBQG__bulb:nth-child(2n) {
+    display: none;
+  }
+
+  .ChristmasTheme-module__DexBQG__sleighTrack {
+    height: 92px;
+    top: 14px;
+  }
+
+  .ChristmasTheme-module__DexBQG__sleighCanvas {
+    width: 170px;
+  }
+
+  .ChristmasTheme-module__DexBQG__snowBankWrap {
+    height: 13px;
+  }
+
+  .ChristmasTheme-module__DexBQG__greetingCard {
+    padding: 20px 16px 22px;
+  }
+
+  .ChristmasTheme-module__DexBQG__sideTag {
+    letter-spacing: .08em;
+    padding: 7px 11px 7px 9px;
+    font-size: 9px;
+  }
+
+  .ChristmasTheme-module__DexBQG__sideTagEmoji {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ChristmasTheme-module__DexBQG__bulb, .ChristmasTheme-module__DexBQG__sleighRig, .ChristmasTheme-module__DexBQG__santaBadgeWrap, .ChristmasTheme-module__DexBQG__snowGlyph, .ChristmasTheme-module__DexBQG__snowDot, .ChristmasTheme-module__DexBQG__snowBankWrap, .ChristmasTheme-module__DexBQG__greetingWrap, .ChristmasTheme-module__DexBQG__sideTag {
+    animation: none;
+  }
+
+  .ChristmasTheme-module__DexBQG__sleighTrack, .ChristmasTheme-module__DexBQG__snowGlyph, .ChristmasTheme-module__DexBQG__snowDot {
+    display: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_common_ChristmasTheme_ChristmasTheme_module_css_1igg3k2._.single.css.map*/

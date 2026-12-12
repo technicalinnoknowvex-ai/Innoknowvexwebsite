@@ -1,0 +1,573 @@
+/* [project]/src/components/home/PartnersSection/PartnersSection.module.css [app-client] (css) */
+.PartnersSection-module__dtdMoW__section {
+  background: radial-gradient(at 50% 62%, #e1f1ff85, #0000 53%), #fff;
+  width: 100%;
+  overflow: hidden;
+}
+
+.PartnersSection-module__dtdMoW__inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 66px 32px 72px;
+}
+
+.PartnersSection-module__dtdMoW__heading {
+  text-align: center;
+  max-width: 790px;
+  margin: 0 auto 28px;
+}
+
+.PartnersSection-module__dtdMoW__eyebrow {
+  color: #087cf0;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.PartnersSection-module__dtdMoW__title {
+  color: #10213e;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  margin: 0;
+  font-size: clamp(27px, 4vw, 42px);
+  font-weight: 820;
+  line-height: 1.1;
+}
+
+.PartnersSection-module__dtdMoW__intro {
+  color: #586d86;
+  text-wrap: pretty;
+  max-width: 650px;
+  margin: 13px auto 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.PartnersSection-module__dtdMoW__networkGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+}
+
+.PartnersSection-module__dtdMoW__panel {
+  background: #ffffffe0;
+  border: 1px solid #e4edf7;
+  border-radius: 20px;
+  min-width: 0;
+  padding: 24px 22px 26px;
+  box-shadow: 0 14px 38px #1137630d;
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__panel {
+  animation: PartnersSection-module__dtdMoW__panelEnter .6s calc(var(--panel-index, 0) * .1s) cubic-bezier(.2, .7, .25, 1) both;
+}
+
+.PartnersSection-module__dtdMoW__panelHeading {
+  text-align: center;
+  max-width: 590px;
+  margin: 0 auto 20px;
+}
+
+.PartnersSection-module__dtdMoW__panelHeading h3 {
+  color: #183451;
+  letter-spacing: -.03em;
+  margin: 0;
+  font-size: clamp(19px, 2.5vw, 24px);
+  font-weight: 780;
+}
+
+.PartnersSection-module__dtdMoW__panelHeading p {
+  color: #697d93;
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.PartnersSection-module__dtdMoW__visualization {
+  isolation: isolate;
+  width: 100%;
+  height: 350px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__visualization {
+  animation: .7s cubic-bezier(.2, .7, .25, 1) 80ms both PartnersSection-module__dtdMoW__visualizationEnter;
+}
+
+.PartnersSection-module__dtdMoW__visualization[data-category="hiring_partner"] {
+  --orbit-color: #088cf129;
+}
+
+.PartnersSection-module__dtdMoW__visualization[data-category="brand"] {
+  --orbit-color: #4588c92e;
+}
+
+.PartnersSection-module__dtdMoW__orbit {
+  z-index: -1;
+  width: var(--orbit-width);
+  height: var(--orbit-height);
+  border: 1px solid var(--orbit-color);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__orbit {
+  animation: PartnersSection-module__dtdMoW__orbitBreathe 8s var(--orbit-delay) ease-in-out infinite;
+}
+
+.PartnersSection-module__dtdMoW__visualization[data-category="hiring_partner"] .PartnersSection-module__dtdMoW__orbit {
+  display: none;
+}
+
+.PartnersSection-module__dtdMoW__connections {
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.PartnersSection-module__dtdMoW__connections line {
+  stroke: #76a9d5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1px;
+  stroke-opacity: .24;
+  stroke-width: .22px;
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__connections line {
+  animation: PartnersSection-module__dtdMoW__drawConnection .85s calc(.18s + var(--node-index, 0) * 55ms) ease-out forwards;
+}
+
+.PartnersSection-module__dtdMoW__nodes {
+  position: absolute;
+  inset: 0;
+}
+
+.PartnersSection-module__dtdMoW__networkNode {
+  z-index: 1;
+  cursor: default;
+  justify-items: center;
+  transition: scale .26s;
+  display: grid;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__networkNode {
+  animation: PartnersSection-module__dtdMoW__nodeFloat 6s calc(var(--node-index) * -.37s) ease-in-out infinite;
+}
+
+.PartnersSection-module__dtdMoW__networkLogo {
+  background: #fff;
+  border: 1px solid #dde9f6eb;
+  border-radius: 13px;
+  justify-content: center;
+  align-items: center;
+  width: 132px;
+  min-height: 68px;
+  padding: 8px 12px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 8px 24px #173f6817;
+}
+
+.PartnersSection-module__dtdMoW__networkNode:hover, .PartnersSection-module__dtdMoW__networkNode:focus-visible {
+  z-index: 5;
+  animation-play-state: paused;
+  scale: 1.1;
+}
+
+.PartnersSection-module__dtdMoW__networkNode:focus-visible {
+  outline-offset: 4px;
+  outline: 3px solid #78baff;
+}
+
+.PartnersSection-module__dtdMoW__partnerTooltip {
+  z-index: 4;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  background: #102b48;
+  border-radius: 5px;
+  max-width: 180px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 650;
+  transition: opacity .17s, transform .17s;
+  position: absolute;
+  top: calc(100% + 7px);
+  transform: translateY(-3px);
+}
+
+.PartnersSection-module__dtdMoW__networkNode:hover .PartnersSection-module__dtdMoW__partnerTooltip, .PartnersSection-module__dtdMoW__networkNode:focus-visible .PartnersSection-module__dtdMoW__partnerTooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.PartnersSection-module__dtdMoW__center {
+  z-index: 2;
+  place-items: center;
+  width: 154px;
+  height: 154px;
+  display: grid;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.PartnersSection-module__dtdMoW__centerRing {
+  border: 1px solid #088cf13d;
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+}
+
+.PartnersSection-module__dtdMoW__section[data-visible="true"] .PartnersSection-module__dtdMoW__centerRing {
+  animation: 4s ease-in-out infinite PartnersSection-module__dtdMoW__centerPulse;
+}
+
+.PartnersSection-module__dtdMoW__centerMark {
+  text-align: center;
+  background: radial-gradient(circle at 50% 25%, #fff, #f2f8ff 78%);
+  border: 1px solid #d9ebfa;
+  border-radius: 50%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 126px;
+  height: 126px;
+  display: flex;
+  position: relative;
+  box-shadow: 0 14px 38px #0e42731c, inset 0 0 0 6px #ffffffd1;
+}
+
+.PartnersSection-module__dtdMoW__centerMark strong {
+  color: #163a5c;
+  letter-spacing: .015em;
+  font-size: 12px;
+  font-weight: 820;
+}
+
+.PartnersSection-module__dtdMoW__centerMark small {
+  color: #6b8096;
+  text-wrap: balance;
+  max-width: 112px;
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.PartnersSection-module__dtdMoW__visualization[data-category="hiring_partner"] .PartnersSection-module__dtdMoW__centerMark {
+  background: linear-gradient(145deg, #fff, #eef7ff);
+  border-radius: 26px;
+}
+
+.PartnersSection-module__dtdMoW__visualization[data-category="hiring_partner"] .PartnersSection-module__dtdMoW__centerRing {
+  border-radius: 28px;
+  transform: rotate(45deg)scale(.83);
+}
+
+.PartnersSection-module__dtdMoW__partnerGrid {
+  padding: 2px 1px 12px;
+  display: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 3% 97%, #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 3% 97%, #0000);
+}
+
+.PartnersSection-module__dtdMoW__partnerGrid:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #78baff;
+}
+
+.PartnersSection-module__dtdMoW__partnerTrack, .PartnersSection-module__dtdMoW__partnerSet {
+  align-items: stretch;
+  gap: 12px;
+  width: max-content;
+  display: flex;
+}
+
+.PartnersSection-module__dtdMoW__partnerTrack {
+  animation: PartnersSection-module__dtdMoW__partnerMarquee var(--marquee-duration, 24s) linear infinite;
+}
+
+.PartnersSection-module__dtdMoW__partnerGrid[data-category="hiring_partner"] .PartnersSection-module__dtdMoW__partnerTrack {
+  animation-direction: reverse;
+}
+
+.PartnersSection-module__dtdMoW__partnerGrid:hover .PartnersSection-module__dtdMoW__partnerTrack, .PartnersSection-module__dtdMoW__partnerGrid:focus-within .PartnersSection-module__dtdMoW__partnerTrack {
+  animation-play-state: paused;
+}
+
+.PartnersSection-module__dtdMoW__partnerLogo {
+  background: #fff;
+  border: 1px solid #e5edf5;
+  border-radius: 12px;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 160px;
+  min-height: 84px;
+  padding: 10px 14px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+  display: flex;
+  box-shadow: 0 5px 16px #173f680d;
+}
+
+.PartnersSection-module__dtdMoW__partnerLogo:hover {
+  border-color: #b7d9f4;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px #175c971a;
+}
+
+.PartnersSection-module__dtdMoW__logoImage {
+  object-fit: contain;
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+
+.PartnersSection-module__dtdMoW__logoName {
+  color: #284868;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 760;
+  line-height: 1.3;
+}
+
+.PartnersSection-module__dtdMoW__message {
+  color: #4c607a;
+  text-align: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  font-size: 13px;
+  display: flex;
+}
+
+.PartnersSection-module__dtdMoW__retry {
+  color: #087cf0;
+  font: inherit;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.PartnersSection-module__dtdMoW__retry:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #78baff;
+}
+
+.PartnersSection-module__dtdMoW__loading {
+  min-height: 220px;
+}
+
+@keyframes PartnersSection-module__dtdMoW__panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__partnerMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__visualizationEnter {
+  from {
+    opacity: .55;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__orbitBreathe {
+  0%, 100% {
+    opacity: .65;
+    scale: .99;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.015;
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__nodeFloat {
+  0%, 100% {
+    translate: 0;
+  }
+
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__centerPulse {
+  0%, 100% {
+    opacity: .45;
+    scale: .94;
+  }
+
+  50% {
+    opacity: .9;
+    scale: 1.03;
+  }
+}
+
+@keyframes PartnersSection-module__dtdMoW__drawConnection {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .PartnersSection-module__dtdMoW__networkGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 760px;
+  }
+
+  .PartnersSection-module__dtdMoW__visualization {
+    max-width: 620px;
+    height: 370px;
+  }
+}
+
+@media (max-width: 760px) {
+  .PartnersSection-module__dtdMoW__inner {
+    padding: 52px 22px 56px;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerTrack, .PartnersSection-module__dtdMoW__partnerSet {
+    gap: 10px;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerLogo {
+    width: clamp(132px, 36vw, 160px);
+    min-height: 82px;
+    padding: 9px 12px;
+  }
+
+  .PartnersSection-module__dtdMoW__logoImage {
+    height: 54px;
+  }
+}
+
+@media (max-width: 580px) {
+  .PartnersSection-module__dtdMoW__inner {
+    padding: 46px 16px 48px;
+  }
+
+  .PartnersSection-module__dtdMoW__heading {
+    margin-bottom: 22px;
+  }
+
+  .PartnersSection-module__dtdMoW__intro {
+    font-size: 13px;
+  }
+
+  .PartnersSection-module__dtdMoW__panel {
+    border-radius: 16px;
+    padding: 20px 14px 18px;
+  }
+
+  .PartnersSection-module__dtdMoW__panelHeading {
+    margin-bottom: 16px;
+  }
+
+  .PartnersSection-module__dtdMoW__panelHeading p, .PartnersSection-module__dtdMoW__visualization {
+    display: none;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerGrid {
+    display: block;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerTrack, .PartnersSection-module__dtdMoW__partnerSet {
+    gap: 9px;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerLogo {
+    border-radius: 10px;
+    width: min(44vw, 160px);
+    min-height: 78px;
+    padding: 8px 10px;
+  }
+
+  .PartnersSection-module__dtdMoW__logoImage {
+    height: 52px;
+  }
+
+  .PartnersSection-module__dtdMoW__logoName {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .PartnersSection-module__dtdMoW__panel, .PartnersSection-module__dtdMoW__visualization, .PartnersSection-module__dtdMoW__orbit, .PartnersSection-module__dtdMoW__networkNode, .PartnersSection-module__dtdMoW__centerRing, .PartnersSection-module__dtdMoW__connections line {
+    animation: none;
+  }
+
+  .PartnersSection-module__dtdMoW__networkNode {
+    translate: none;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerGrid {
+    scrollbar-color: #a9c9e8 transparent;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerTrack {
+    animation: none;
+    transform: none;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerSet[aria-hidden="true"] {
+    display: none;
+  }
+
+  .PartnersSection-module__dtdMoW__partnerLogo, .PartnersSection-module__dtdMoW__partnerTooltip {
+    transition: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_home_PartnersSection_PartnersSection_module_css_1igg3k2._.single.css.map*/

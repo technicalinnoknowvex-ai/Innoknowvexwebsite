@@ -91,9 +91,6 @@ export default function Header({ fixed = false, activeItem = "" }) {
         </nav>
 
         <div className={styles.actions}>
-          <span className={styles.christmasPill} aria-label="Merry Christmas">
-            <span aria-hidden="true">🎅</span> Merry Christmas
-          </span>
           <AuthNavAction />
           <button
             className={styles.mobileMenuButton}

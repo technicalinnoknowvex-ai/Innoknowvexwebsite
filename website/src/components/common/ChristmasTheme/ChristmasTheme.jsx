@@ -1,12 +1,14 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import styles from "./ChristmasTheme.module.css";
 
-const GREETING_SEEN_KEY = "innoknowvex-christmas-greeting-seen";
+const SLEIGH_CLIP_START = 0.95;
+const MAX_SLEIGH_HEIGHT = 270;
 const emptySubscribe = () => () => {};
+let hasShownGreetingThisLoad = false;
 
 const SNOWFLAKES = [
   { id: 1, left: "2%", size: 11, duration: "12.5s", delay: "-2s", drift: "18px", depth: "near", glyph: "❄" },
@@ -106,36 +108,314 @@ function SantaClausIllustration() {
   );
 }
 
+function createSleighStudioKeyer(displayCanvas) {
+  const displayCtx = displayCanvas.getContext("2d", { alpha: true });
+  const workCanvas = document.createElement("canvas");
+  const workCtx = workCanvas.getContext("2d", { willReadFrequently: true });
+  if (!displayCtx || !workCtx) return null;
+
+  let bgMask = new Uint8Array(0);
+  let queue = new Int32Array(0);
+
+  return {
+    render(video) {
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (!vw || !vh) return;
+
+      const scale = vh > MAX_SLEIGH_HEIGHT ? MAX_SLEIGH_HEIGHT / vh : 1;
+      const width = Math.max(1, Math.round(vw * scale));
+      const height = Math.max(1, Math.round(vh * scale));
+      const total = width * height;
+
+      if (workCanvas.width !== width || workCanvas.height !== height) {
+        workCanvas.width = width;
+        workCanvas.height = height;
+        displayCanvas.width = width;
+        displayCanvas.height = height;
+        bgMask = new Uint8Array(total);
+        queue = new Int32Array(total);
+      }
+
+      workCtx.drawImage(video, 0, 0, width, height);
+      const frame = workCtx.getImageData(0, 0, width, height);
+      const pixels = frame.data;
+
+      bgMask.fill(0);
+      let head = 0;
+      let tail = 0;
+
+      // Protect Santa's head/beard and gift ribbons from cream/pocket sweeps while
+      // letting pure-white BFS clear all sky around his hat and gift stack.
+      const santaMinX = Math.floor(width * 0.2);
+      const santaMaxX = Math.floor(width * 0.43);
+      const santaMinY = Math.floor(height * 0.14);
+      const santaMaxY = Math.floor(height * 0.52);
+
+      const isProtectedSantaArea = (x, y) =>
+        x >= santaMinX && x <= santaMaxX && y >= santaMinY && y <= santaMaxY;
+
+      const isOuterBackdropOrCream = (idx, x, y) => {
+        const p = idx * 4;
+        const r = pixels[p];
+        const g = pixels[p + 1];
+        const b = pixels[p + 2];
+        const minC = Math.min(r, g, b);
+        const maxC = Math.max(r, g, b);
+        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+        if (luma >= 228 && maxC - minC <= 18 && minC >= 216) {
+          return true;
+        }
+        if (isProtectedSantaArea(x, y)) {
+          return false;
+        }
+        return luma >= 204 && minC >= 152 && r >= 210 && g >= 198;
+      };
+
+      const trySeed = (idx, x, y) => {
+        if (bgMask[idx] === 0 && isOuterBackdropOrCream(idx, x, y)) {
+          bgMask[idx] = 1;
+          queue[tail++] = idx;
+        }
+      };
+
+      for (let x = 0; x < width; x++) {
+        trySeed(x, x, 0);
+        trySeed((height - 1) * width + x, x, height - 1);
+      }
+      for (let y = 1; y < height - 1; y++) {
+        trySeed(y * width, 0, y);
+        trySeed(y * width + (width - 1), width - 1, y);
+      }
+
+      while (head < tail) {
+        const current = queue[head++];
+        const x = current % width;
+        const y = (current - x) / width;
+
+        if (x > 0) trySeed(current - 1, x - 1, y);
+        if (x + 1 < width) trySeed(current + 1, x + 1, y);
+        if (y > 0) trySeed(current - width, x, y - 1);
+        if (y + 1 < height) trySeed(current + width, x, y + 1);
+      }
+
+      // Also clear trapped white/cream sky between reindeer legs, antlers, reins, and runners
+      for (let y = 0; y < height; y++) {
+        const rowOffset = y * width;
+        for (let x = 0; x < width; x++) {
+          const idx = rowOffset + x;
+          if (bgMask[idx] === 1 || isProtectedSantaArea(x, y)) continue;
+
+          const p = idx * 4;
+          const r = pixels[p];
+          const g = pixels[p + 1];
+          const b = pixels[p + 2];
+          const minC = Math.min(r, g, b);
+          const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          if (luma >= 212 && minC >= 162 && r >= 216 && g >= 204) {
+            bgMask[idx] = 1;
+          }
+        }
+      }
+
+      const markStartX = Math.floor(width * 0.87);
+      const markStartY = Math.floor(height * 0.88);
+
+      for (let y = 0; y < height; y++) {
+        const rowOffset = y * width;
+        for (let x = 0; x < width; x++) {
+          const idx = rowOffset + x;
+          const p = idx * 4;
+
+          if (bgMask[idx] === 1 || (x >= markStartX && y >= markStartY)) {
+            pixels[p + 3] = 0;
+            continue;
+          }
+
+          const touchesBg =
+            (x > 0 && bgMask[idx - 1] === 1) ||
+            (x + 1 < width && bgMask[idx + 1] === 1) ||
+            (y > 0 && bgMask[idx - width] === 1) ||
+            (y + 1 < height && bgMask[idx + width] === 1);
+
+          if (touchesBg && !isProtectedSantaArea(x, y)) {
+            const r = pixels[p];
+            const g = pixels[p + 1];
+            const b = pixels[p + 2];
+            const minC = Math.min(r, g, b);
+            const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            if (luma > 184 && minC > 136) {
+              const alphaScale = Math.max(0, Math.min(1, (214 - luma) / 30));
+              pixels[p + 3] = Math.round(alphaScale * 255);
+            }
+          }
+        }
+      }
+
+      displayCtx.putImageData(frame, 0, 0);
+    },
+  };
+}
+
 function SantaSleighFlyby() {
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return undefined;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const keyer = createSleighStudioKeyer(canvas);
+    if (!keyer) return undefined;
+
+    let rafId = null;
+    let vfcId = null;
+    let isDisposed = false;
+    let hasPaintedFirstFrame = false;
+    let lastDrawTime = 0;
+
+    const drawFrame = () => {
+      if (isDisposed || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if (video.currentTime < SLEIGH_CLIP_START - 0.04) {
+        if (!video.seeking) {
+          video.currentTime = SLEIGH_CLIP_START;
+        }
+        return;
+      }
+      if (Number.isFinite(video.duration) && video.currentTime >= video.duration - 0.06) {
+        video.currentTime = SLEIGH_CLIP_START;
+      }
+      keyer.render(video);
+      if (!hasPaintedFirstFrame) {
+        hasPaintedFirstFrame = true;
+        setIsReady(true);
+      }
+    };
+
+    const startPlayback = () => {
+      if (isDisposed || document.visibilityState === "hidden") return;
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA && video.currentTime < SLEIGH_CLIP_START - 0.04) {
+        video.currentTime = SLEIGH_CLIP_START;
+      }
+      if (video.paused) {
+        video.play().catch(() => {});
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (vfcId !== null && typeof video.cancelVideoFrameCallback === "function") {
+        video.cancelVideoFrameCallback(vfcId);
+        vfcId = null;
+      }
+    };
+
+    const scheduleNextFrame = () => {
+      if (isDisposed) return;
+
+      if (typeof video.requestVideoFrameCallback === "function") {
+        vfcId = video.requestVideoFrameCallback(() => {
+          drawFrame();
+          scheduleNextFrame();
+        });
+        return;
+      }
+
+      rafId = window.requestAnimationFrame((timestamp) => {
+        if (timestamp - lastDrawTime >= 1000 / 28) {
+          lastDrawTime = timestamp;
+          drawFrame();
+        }
+        scheduleNextFrame();
+      });
+    };
+
+    const handleLoadedMetadata = () => {
+      if (video.currentTime < SLEIGH_CLIP_START) {
+        video.currentTime = SLEIGH_CLIP_START;
+      }
+    };
+
+    const handleLoadedData = () => {
+      if (video.currentTime < SLEIGH_CLIP_START - 0.04) {
+        video.currentTime = SLEIGH_CLIP_START;
+        return;
+      }
+      drawFrame();
+      startPlayback();
+    };
+
+    const handleSeeked = () => {
+      drawFrame();
+      startPlayback();
+    };
+
+    const handleEnded = () => {
+      video.currentTime = SLEIGH_CLIP_START;
+      startPlayback();
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        startPlayback();
+      } else {
+        video.pause();
+      }
+    };
+
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("seeked", handleSeeked);
+    video.addEventListener("ended", handleEnded);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+      handleLoadedMetadata();
+    }
+    startPlayback();
+    scheduleNextFrame();
+
+    return () => {
+      isDisposed = true;
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("seeked", handleSeeked);
+      video.removeEventListener("ended", handleEnded);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      stopLoop();
+    };
+  }, []);
+
   return (
     <div className={styles.sleighTrack} aria-hidden="true">
-      <div className={styles.sleighRig}>
-        <svg className={styles.sleighSvg} viewBox="0 0 260 80">
-          {/* Stardust trail */}
-          <path d="M4 52c26 2 48-6 70-2" stroke="#ffd86b" strokeWidth="2" strokeDasharray="3 5" opacity="0.7" fill="none" />
-          {/* Reindeer silhouette */}
-          <g fill="#a96b3e">
-            <ellipse cx="195" cy="48" rx="16" ry="9" />
-            <path d="M206 44l8-14 8 2-5 14z" />
-            <circle cx="222" cy="31" r="4.5" />
-            <circle cx="226.5" cy="31" r="2" fill="#ff4757" />
-            <path d="M214 25l-4-9m0 9l-5-6m9 6l4-9" stroke="#6f4324" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-            <path d="M184 55l-5 13M191 56l-2 13M204 55l5 13M209 53l7 11" stroke="#85502c" strokeWidth="2.4" strokeLinecap="round" />
-          </g>
-          {/* Reins */}
-          <path d="M126 42c24 8 54 6 88-10" stroke="#ffe18c" strokeWidth="1.3" fill="none" opacity="0.85" />
-          {/* Sleigh */}
-          <path d="M62 62c18 4 46 4 64-2" stroke="#ffd86b" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-          <path d="M64 38h52c4 12-4 20-16 20H72c-10 0-12-8-8-20Z" fill="#d72638" />
-          {/* Gift sack in sleigh */}
-          <circle cx="80" cy="34" r="10" fill="#16a34a" />
-          <rect x="88" y="25" width="10" height="10" rx="1.5" fill="#38bdf8" />
-          {/* Mini Santa in sleigh */}
-          <circle cx="105" cy="34" r="6" fill="#ffd4b8" />
-          <path d="M99 31c1-7 11-9 14-2h-14Z" fill="#d72638" />
-          <circle cx="114" cy="30" r="2.2" fill="#fff" />
-        </svg>
-        <span className={styles.sleighTag}>🎅 Gift of Skills!</span>
+      <div className={styles.sleighRig} data-ready={isReady}>
+        <video
+          ref={videoRef}
+          className={styles.sleighVideoSource}
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          muted
+          playsInline
+          preload="auto"
+        >
+          <source src="/christmas/santa-sleigh.mp4" type="video/mp4" />
+        </video>
+        <canvas
+          ref={canvasRef}
+          className={styles.sleighCanvas}
+          height="270"
+          width="480"
+        />
       </div>
     </div>
   );
@@ -185,60 +465,33 @@ export default function ChristmasTheme() {
 
   const [greetingVisible, setGreetingVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
 
   const dismissGreeting = useCallback(() => {
-    setHasInteracted(true);
     setIsClosing(true);
     window.setTimeout(() => {
       setGreetingVisible(false);
-    }, 360);
+    }, 340);
   }, []);
 
-  const reopenGreeting = useCallback(() => {
+  const openGreeting = useCallback(() => {
     setIsClosing(false);
-    setHasInteracted(true);
     setGreetingVisible(true);
   }, []);
 
-  // Auto-open the Merry Christmas card only once per browser session
+  // Show the Merry Christmas wishes card when the visitor opens the website
   useEffect(() => {
-    if (!isClientMounted || isUtilityRoute) return undefined;
-    try {
-      if (window.sessionStorage.getItem(GREETING_SEEN_KEY)) return undefined;
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-
-    const showTimer = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(GREETING_SEEN_KEY, "true");
-      } catch {
-        // Ignore storage failures in restricted contexts
-      }
-      setGreetingVisible(true);
-    }, 250);
-
-    return () => window.clearTimeout(showTimer);
-  }, [isClientMounted, isUtilityRoute]);
-
-  useEffect(() => {
-    if (!isClientMounted || isUtilityRoute || !greetingVisible || hasInteracted) {
+    if (!isClientMounted || isUtilityRoute || hasShownGreetingThisLoad) {
       return undefined;
     }
 
-    const fadeTimer = window.setTimeout(() => {
-      setIsClosing(true);
-    }, 9500);
-    const hideTimer = window.setTimeout(() => {
-      setGreetingVisible(false);
-    }, 10000);
+    const showTimer = window.setTimeout(() => {
+      hasShownGreetingThisLoad = true;
+      setIsClosing(false);
+      setGreetingVisible(true);
+    }, 300);
 
-    return () => {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(hideTimer);
-    };
-  }, [greetingVisible, hasInteracted, isClientMounted, isUtilityRoute]);
+    return () => window.clearTimeout(showTimer);
+  }, [isClientMounted, isUtilityRoute]);
 
   useEffect(() => {
     if (!greetingVisible) return undefined;
@@ -297,54 +550,62 @@ export default function ChristmasTheme() {
       {/* Collected fresh snowfall resting along the bottom edge of the screen */}
       <SnowBank />
 
+      {/* Festive greeting tab pinned to the center-left edge, reading left-to-right */}
+      {!isUtilityRoute && (
+        <button
+          aria-label="Show Merry Christmas wishes"
+          className={styles.sideTag}
+          onClick={openGreeting}
+          type="button"
+        >
+          <span className={styles.sideTagEmoji} aria-hidden="true">🎄</span>
+          <span className={styles.sideTagText}>Merry Christmas</span>
+        </button>
+      )}
+
       {/* Clean Festive Santa Merry Christmas Card */}
       {!isUtilityRoute && greetingVisible && (
         <div
-          aria-label="Merry Christmas wishes from Innoknowvex"
-          className={`${styles.greetingWrap} ${isClosing ? styles.greetingExit : ""}`}
-          role="dialog"
+          className={`${styles.greetingBackdrop} ${isClosing ? styles.greetingBackdropExit : ""}`}
+          onClick={dismissGreeting}
         >
-          <div className={styles.greetingCard}>
-            <button
-              aria-label="Close Merry Christmas greeting"
-              className={styles.closeBtn}
-              onClick={dismissGreeting}
-              type="button"
-            >
-              <X size={16} />
-            </button>
+          <div
+            aria-label="Merry Christmas wishes from Innoknowvex"
+            className={`${styles.greetingWrap} ${isClosing ? styles.greetingExit : ""}`}
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className={styles.greetingCard}>
+              <button
+                aria-label="Close Merry Christmas greeting"
+                className={styles.closeBtn}
+                onClick={dismissGreeting}
+                type="button"
+              >
+                <X size={16} />
+              </button>
 
-            <div className={styles.santaBadgeWrap}>
-              <SantaClausIllustration />
+              <div className={styles.santaBadgeWrap}>
+                <SantaClausIllustration />
+              </div>
+
+              <div className={styles.ornamentRow} aria-hidden="true">
+                <span className={styles.ornamentLine} />
+                <span className={styles.seasonEyebrow}>SEASON&apos;S GREETINGS FROM INNOKNOWVEX</span>
+                <span className={styles.ornamentLine} />
+              </div>
+
+              <h2 className={styles.greetingTitle}>Merry Christmas!</h2>
+              <p className={styles.greetingCopy}>
+                Wishing you a joyful Merry Christmas! May this festive season unwrap{" "}
+                <strong>future-ready skills</strong>, real-world internships &amp; bright career success.
+              </p>
             </div>
-
-            <div className={styles.ornamentRow} aria-hidden="true">
-              <span className={styles.ornamentLine} />
-              <span className={styles.seasonEyebrow}>SEASON&apos;S GREETINGS FROM INNOKNOWVEX</span>
-              <span className={styles.ornamentLine} />
-            </div>
-
-            <h2 className={styles.greetingTitle}>Merry Christmas!</h2>
-            <p className={styles.greetingCopy}>
-              Wishing you a joyful Merry Christmas! May this festive season unwrap{" "}
-              <strong>future-ready skills</strong>, real-world internships &amp; bright career success.
-            </p>
           </div>
         </div>
       )}
 
-      {/* Discreet bottom-left pill so users can re-open Merry Christmas wishes anytime */}
-      {!isUtilityRoute && !greetingVisible && (
-        <button
-          aria-label="Open Merry Christmas wishes"
-          className={styles.reopenPill}
-          onClick={reopenGreeting}
-          type="button"
-        >
-          <span aria-hidden="true">🎅</span>
-          <span>Merry Christmas</span>
-        </button>
-      )}
     </>
   );
 }
