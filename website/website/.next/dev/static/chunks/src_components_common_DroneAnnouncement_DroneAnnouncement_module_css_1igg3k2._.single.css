@@ -1,0 +1,50 @@
+/* [project]/src/components/common/DroneAnnouncement/DroneAnnouncement.module.css [app-client] (css) */
+.DroneAnnouncement-module__hB9JBq__overlay {
+  z-index: 1000;
+  pointer-events: none;
+  contain: paint;
+  visibility: hidden;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.DroneAnnouncement-module__hB9JBq__visible {
+  visibility: visible;
+}
+
+.DroneAnnouncement-module__hB9JBq__flight {
+  aspect-ratio: 16 / 9;
+  will-change: transform;
+  filter: drop-shadow(0 10px 12px #0f172a2e);
+  width: min(56vw, 880px, 88.88vh);
+  position: absolute;
+  top: clamp(180px, 42vh, 420px);
+  left: 0;
+  transform: translate3d(-110%, -50%, 0);
+}
+
+.DroneAnnouncement-module__hB9JBq__source {
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+}
+
+.DroneAnnouncement-module__hB9JBq__canvas {
+  object-fit: contain;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .DroneAnnouncement-module__hB9JBq__flight {
+    width: min(78vw, 67.55vh);
+    top: 36vh;
+  }
+}
+
+/*# sourceMappingURL=src_components_common_DroneAnnouncement_DroneAnnouncement_module_css_1igg3k2._.single.css.map*/

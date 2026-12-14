@@ -20,8 +20,25 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 const SLEIGH_CLIP_START = 0.95;
 const MAX_SLEIGH_HEIGHT = 270;
+const GREETING_SESSION_KEY = "innoknowvex_christmas_greeting_shown";
 const emptySubscribe = ()=>()=>{};
 let hasShownGreetingThisLoad = false;
+function hasSeenGreetingInSession() {
+    if (hasShownGreetingThisLoad) return true;
+    try {
+        return window.sessionStorage.getItem(GREETING_SESSION_KEY) === "1";
+    } catch  {
+        return false;
+    }
+}
+function markGreetingSeenInSession() {
+    hasShownGreetingThisLoad = true;
+    try {
+        window.sessionStorage.setItem(GREETING_SESSION_KEY, "1");
+    } catch  {
+    // Ignore storage errors in restricted browser contexts
+    }
+}
 const SNOWFLAKES = [
     {
         id: 1,
@@ -323,7 +340,7 @@ function SantaClausIllustration() {
                 fill: "url(#santaAura)"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 57,
+                lineNumber: 76,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("defs", {
@@ -339,7 +356,7 @@ function SantaClausIllustration() {
                             stopOpacity: "0.45"
                         }, void 0, false, {
                             fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                            lineNumber: 60,
+                            lineNumber: 79,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
@@ -348,18 +365,18 @@ function SantaClausIllustration() {
                             stopOpacity: "0"
                         }, void 0, false, {
                             fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                            lineNumber: 61,
+                            lineNumber: 80,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 59,
+                    lineNumber: 78,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 58,
+                lineNumber: 77,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -367,7 +384,7 @@ function SantaClausIllustration() {
                 fill: "#d72638"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 66,
+                lineNumber: 85,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -375,7 +392,7 @@ function SantaClausIllustration() {
                 fill: "#fff7ec"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 67,
+                lineNumber: 86,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -387,7 +404,7 @@ function SantaClausIllustration() {
                 fill: "#182230"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 68,
+                lineNumber: 87,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -401,7 +418,7 @@ function SantaClausIllustration() {
                 strokeWidth: "1.5"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 69,
+                lineNumber: 88,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -411,7 +428,7 @@ function SantaClausIllustration() {
                 fill: "#ffd4b8"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 72,
+                lineNumber: 91,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -422,7 +439,7 @@ function SantaClausIllustration() {
                 opacity: "0.65"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 73,
+                lineNumber: 92,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -433,7 +450,7 @@ function SantaClausIllustration() {
                 opacity: "0.65"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 74,
+                lineNumber: 93,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -441,7 +458,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 77,
+                lineNumber: 96,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -449,7 +466,7 @@ function SantaClausIllustration() {
                 fill: "#f3f6fb"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 81,
+                lineNumber: 100,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -459,7 +476,7 @@ function SantaClausIllustration() {
                 fill: "#ff7474"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 82,
+                lineNumber: 101,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -469,7 +486,7 @@ function SantaClausIllustration() {
                 fill: "#172438"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 85,
+                lineNumber: 104,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -479,7 +496,7 @@ function SantaClausIllustration() {
                 fill: "#172438"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 86,
+                lineNumber: 105,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -489,7 +506,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 87,
+                lineNumber: 106,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -499,7 +516,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 88,
+                lineNumber: 107,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -510,7 +527,7 @@ function SantaClausIllustration() {
                 fill: "none"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 89,
+                lineNumber: 108,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -521,7 +538,7 @@ function SantaClausIllustration() {
                 fill: "none"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 90,
+                lineNumber: 109,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -529,7 +546,7 @@ function SantaClausIllustration() {
                 fill: "#d72638"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 93,
+                lineNumber: 112,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -541,7 +558,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 94,
+                lineNumber: 113,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -551,7 +568,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 95,
+                lineNumber: 114,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -565,7 +582,7 @@ function SantaClausIllustration() {
                 strokeWidth: "1.5"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 98,
+                lineNumber: 117,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -576,7 +593,7 @@ function SantaClausIllustration() {
                 fill: "#ffd86b"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 99,
+                lineNumber: 118,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
@@ -587,7 +604,7 @@ function SantaClausIllustration() {
                 fill: "#ffd86b"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 100,
+                lineNumber: 119,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -595,7 +612,7 @@ function SantaClausIllustration() {
                 fill: "#ffd86b"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 101,
+                lineNumber: 120,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -605,7 +622,7 @@ function SantaClausIllustration() {
                 fill: "#ffd4b8"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 102,
+                lineNumber: 121,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -615,7 +632,7 @@ function SantaClausIllustration() {
                 fill: "#ffffff"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 105,
+                lineNumber: 124,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
@@ -625,13 +642,13 @@ function SantaClausIllustration() {
                 fill: "#ffd4b8"
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 106,
+                lineNumber: 125,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-        lineNumber: 51,
+        lineNumber: 70,
         columnNumber: 5
     }, this);
 }
@@ -930,12 +947,12 @@ function SantaSleighFlyby() {
                         type: "video/mp4"
                     }, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 411,
+                        lineNumber: 430,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 402,
+                    lineNumber: 421,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("canvas", {
@@ -945,18 +962,18 @@ function SantaSleighFlyby() {
                     width: "480"
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 413,
+                    lineNumber: 432,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-            lineNumber: 401,
+            lineNumber: 420,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-        lineNumber: 400,
+        lineNumber: 419,
         columnNumber: 5
     }, this);
 }
@@ -977,7 +994,7 @@ function SnowBank() {
                     opacity: "0.82"
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 433,
+                    lineNumber: 452,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -986,7 +1003,7 @@ function SnowBank() {
                     opacity: "0.94"
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 439,
+                    lineNumber: 458,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -994,18 +1011,18 @@ function SnowBank() {
                     fill: "#ffffff"
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 445,
+                    lineNumber: 464,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-            lineNumber: 427,
+            lineNumber: 446,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-        lineNumber: 426,
+        lineNumber: 445,
         columnNumber: 5
     }, this);
 }
@@ -1024,6 +1041,7 @@ function ChristmasTheme() {
     const [isClosing, setIsClosing] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const dismissGreeting = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
         "ChristmasTheme.useCallback[dismissGreeting]": ()=>{
+            markGreetingSeenInSession();
             setIsClosing(true);
             window.setTimeout({
                 "ChristmasTheme.useCallback[dismissGreeting]": ()=>{
@@ -1038,15 +1056,15 @@ function ChristmasTheme() {
             setGreetingVisible(true);
         }
     }["ChristmasTheme.useCallback[openGreeting]"], []);
-    // Show the Merry Christmas wishes card when the visitor opens the website
+    // Show the Merry Christmas wishes card once per browser session when the visitor opens the website
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "ChristmasTheme.useEffect": ()=>{
-            if (!isClientMounted || isUtilityRoute || hasShownGreetingThisLoad) {
+            if (!isClientMounted || isUtilityRoute || hasSeenGreetingInSession()) {
                 return undefined;
             }
             const showTimer = window.setTimeout({
                 "ChristmasTheme.useEffect.showTimer": ()=>{
-                    hasShownGreetingThisLoad = true;
+                    markGreetingSeenInSession();
                     setIsClosing(false);
                     setGreetingVisible(true);
                 }
@@ -1097,17 +1115,17 @@ function ChristmasTheme() {
                                 }
                             }, `${color}-${index}`, false, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 517,
+                                lineNumber: 537,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 515,
+                        lineNumber: 535,
                         columnNumber: 9
                     }, this),
                     !isUtilityRoute && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SantaSleighFlyby, {}, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 526,
+                        lineNumber: 546,
                         columnNumber: 29
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1127,23 +1145,23 @@ function ChristmasTheme() {
                                 children: flake.glyph === "dot" ? null : flake.glyph
                             }, flake.id, false, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 530,
+                                lineNumber: 550,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 528,
+                        lineNumber: 548,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 514,
+                lineNumber: 534,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SnowBank, {}, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 551,
+                lineNumber: 571,
                 columnNumber: 7
             }, this),
             !isUtilityRoute && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1158,7 +1176,7 @@ function ChristmasTheme() {
                         children: "🎄"
                     }, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 561,
+                        lineNumber: 581,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1166,13 +1184,13 @@ function ChristmasTheme() {
                         children: "Merry Christmas"
                     }, void 0, false, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 562,
+                        lineNumber: 582,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 555,
+                lineNumber: 575,
                 columnNumber: 9
             }, this),
             !isUtilityRoute && greetingVisible && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1196,24 +1214,24 @@ function ChristmasTheme() {
                                     size: 16
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                    lineNumber: 586,
+                                    lineNumber: 606,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 580,
+                                lineNumber: 600,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$ChristmasTheme$2f$ChristmasTheme$2e$module$2e$css__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].santaBadgeWrap,
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(SantaClausIllustration, {}, void 0, false, {
                                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                    lineNumber: 590,
+                                    lineNumber: 610,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 589,
+                                lineNumber: 609,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1224,7 +1242,7 @@ function ChristmasTheme() {
                                         className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$ChristmasTheme$2f$ChristmasTheme$2e$module$2e$css__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].ornamentLine
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                        lineNumber: 594,
+                                        lineNumber: 614,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1232,20 +1250,20 @@ function ChristmasTheme() {
                                         children: "SEASON'S GREETINGS FROM INNOKNOWVEX"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                        lineNumber: 595,
+                                        lineNumber: 615,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$common$2f$ChristmasTheme$2f$ChristmasTheme$2e$module$2e$css__$5b$app$2d$client$5d$__$28$css__module$29$__["default"].ornamentLine
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                        lineNumber: 596,
+                                        lineNumber: 616,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 593,
+                                lineNumber: 613,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1253,7 +1271,7 @@ function ChristmasTheme() {
                                 children: "Merry Christmas!"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 599,
+                                lineNumber: 619,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1265,36 +1283,36 @@ function ChristmasTheme() {
                                         children: "future-ready skills"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                        lineNumber: 602,
+                                        lineNumber: 622,
                                         columnNumber: 17
                                     }, this),
                                     ", real-world internships & bright career success."
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                                lineNumber: 600,
+                                lineNumber: 620,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                        lineNumber: 579,
+                        lineNumber: 599,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                    lineNumber: 572,
+                    lineNumber: 592,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-                lineNumber: 568,
+                lineNumber: 588,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/common/ChristmasTheme/ChristmasTheme.jsx",
-        lineNumber: 512,
+        lineNumber: 532,
         columnNumber: 5
     }, this);
 }

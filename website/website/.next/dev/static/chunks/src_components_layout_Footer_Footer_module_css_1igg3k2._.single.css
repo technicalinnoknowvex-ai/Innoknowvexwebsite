@@ -226,6 +226,48 @@ a.Footer-module__hP-FLq__contactItem:hover, a.Footer-module__hP-FLq__contactItem
   margin-top: .7rem;
 }
 
+.Footer-module__hP-FLq__globalInternships {
+  border-top: 1px solid #aecbe824;
+  margin-top: 1.05rem;
+  padding-top: .9rem;
+}
+
+.Footer-module__hP-FLq__globalTitle {
+  color: #47baf3;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin: 0 0 .5rem;
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.Footer-module__hP-FLq__countryLinks {
+  flex-wrap: wrap;
+  gap: .45rem;
+  display: flex;
+}
+
+.Footer-module__hP-FLq__countryLink {
+  color: #dbeeff;
+  background: #0e3056a6;
+  border: 1px solid #7dd3fc42;
+  border-radius: 999px;
+  align-items: center;
+  padding: .28rem .68rem;
+  font-size: .73rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color .16s, border-color .16s, background .16s, transform .16s;
+  display: inline-flex;
+}
+
+.Footer-module__hP-FLq__countryLink:hover, .Footer-module__hP-FLq__countryLink:focus-visible {
+  color: #fff;
+  background: #165692d9;
+  border-color: #55c4fa;
+  transform: translateY(-1px);
+}
+
 .Footer-module__hP-FLq__linkColumn {
   min-width: 0;
 }
@@ -353,7 +395,7 @@ a.Footer-module__hP-FLq__contactItem:hover, a.Footer-module__hP-FLq__contactItem
     transform: scaleX(1);
   }
 
-  .Footer-module__hP-FLq__socialLink, .Footer-module__hP-FLq__contactItem, .Footer-module__hP-FLq__linkList a {
+  .Footer-module__hP-FLq__socialLink, .Footer-module__hP-FLq__contactItem, .Footer-module__hP-FLq__countryLink, .Footer-module__hP-FLq__linkList a {
     transition: none;
   }
 }
