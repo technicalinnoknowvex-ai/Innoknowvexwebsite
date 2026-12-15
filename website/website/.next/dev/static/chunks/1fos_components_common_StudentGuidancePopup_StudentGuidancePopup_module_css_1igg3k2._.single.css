@@ -1,0 +1,515 @@
+/* [project]/src/components/common/StudentGuidancePopup/StudentGuidancePopup.module.css [app-client] (css) */
+.StudentGuidancePopup-module__LyXW4a__contactButton {
+  color: #a8e2ff;
+  cursor: pointer;
+  width: fit-content;
+  min-height: 38px;
+  font: inherit;
+  background: #47baf31a;
+  border: 1px solid #47baf36b;
+  border-radius: 8px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 750;
+  transition: background .18s, border-color .18s;
+  display: inline-flex;
+}
+
+.StudentGuidancePopup-module__LyXW4a__contactButton:hover {
+  background: #47baf333;
+  border-color: #55c4fa;
+}
+
+.StudentGuidancePopup-module__LyXW4a__backdrop {
+  z-index: 2000;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  background: #051327ad;
+  place-items: center;
+  padding: 24px;
+  animation: .18s both StudentGuidancePopup-module__LyXW4a__fadeIn;
+  display: grid;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+}
+
+.StudentGuidancePopup-module__LyXW4a__dialog {
+  background: #fff;
+  border: 1px solid #ffffffb3;
+  border-radius: 22px;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  width: min(920px, 100%);
+  max-height: min(760px, 100dvh - 48px);
+  animation: .22s both StudentGuidancePopup-module__LyXW4a__riseIn;
+  display: grid;
+  position: relative;
+  overflow: auto;
+  box-shadow: 0 28px 90px #000e2352;
+}
+
+.StudentGuidancePopup-module__LyXW4a__introPanel {
+  color: #fff;
+  background: radial-gradient(circle at 0 100%, #5cc2ff52, #0000 42%), linear-gradient(150deg, #0c3a73, #075db4 62%, #087fc8);
+  flex-direction: column;
+  padding: 48px 36px 36px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.StudentGuidancePopup-module__LyXW4a__introPanel:after {
+  aspect-ratio: 1;
+  content: "";
+  pointer-events: none;
+  border: 1px solid #ffffff24;
+  border-radius: 50%;
+  width: 250px;
+  position: absolute;
+  bottom: 70px;
+  right: -95px;
+  box-shadow: 0 0 0 32px #ffffff0d, 0 0 0 64px #ffffff0a;
+}
+
+.StudentGuidancePopup-module__LyXW4a__eyebrow, .StudentGuidancePopup-module__LyXW4a__formEyebrow {
+  color: #9bdbff;
+  letter-spacing: .16em;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.StudentGuidancePopup-module__LyXW4a__introPanel h2 {
+  z-index: 1;
+  letter-spacing: -.055em;
+  margin: 20px 0 13px;
+  font-size: clamp(29px, 4vw, 39px);
+  font-weight: 850;
+  line-height: 1.06;
+  position: relative;
+}
+
+.StudentGuidancePopup-module__LyXW4a__introPanel > p {
+  z-index: 1;
+  color: #d8ebfb;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  position: relative;
+}
+
+.StudentGuidancePopup-module__LyXW4a__highlights {
+  z-index: 1;
+  color: #f1f8ff;
+  gap: 16px;
+  margin: 30px 0 22px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 650;
+  list-style: none;
+  display: grid;
+  position: relative;
+}
+
+.StudentGuidancePopup-module__LyXW4a__highlights li {
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.StudentGuidancePopup-module__LyXW4a__highlights li span {
+  color: #bceaff;
+  background: #ffffff1f;
+  border: 1px solid #b0e6ff80;
+  border-radius: 50%;
+  flex: 0 0 22px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__noPressure {
+  z-index: 1;
+  color: #c2e5fc;
+  margin-top: auto;
+  font-size: 11px;
+  font-weight: 650;
+  position: relative;
+}
+
+.StudentGuidancePopup-module__LyXW4a__formPanel {
+  padding: 42px 38px 30px;
+  position: relative;
+}
+
+.StudentGuidancePopup-module__LyXW4a__desktopClose, .StudentGuidancePopup-module__LyXW4a__mobileClose {
+  color: #3f5770;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  font: inherit;
+  background: #f7faff;
+  border: 1px solid #e4edf5;
+  border-radius: 50%;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+  transition: background .15s, color .15s;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__desktopClose:hover, .StudentGuidancePopup-module__LyXW4a__mobileClose:hover {
+  color: #087cf0;
+  background: #eaf5ff;
+}
+
+.StudentGuidancePopup-module__LyXW4a__desktopClose {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.StudentGuidancePopup-module__LyXW4a__mobileClose {
+  display: none;
+}
+
+.StudentGuidancePopup-module__LyXW4a__formHeading {
+  margin-bottom: 22px;
+}
+
+.StudentGuidancePopup-module__LyXW4a__formEyebrow {
+  color: #087cf0;
+}
+
+.StudentGuidancePopup-module__LyXW4a__formHeading h3 {
+  color: #0b2545;
+  letter-spacing: -.045em;
+  margin: 7px 0 4px;
+  font-size: 26px;
+  font-weight: 850;
+}
+
+.StudentGuidancePopup-module__LyXW4a__formHeading p {
+  color: #60748b;
+  margin: 0;
+  font-size: 13px;
+}
+
+.StudentGuidancePopup-module__LyXW4a__form {
+  gap: 14px;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__fieldRow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__field {
+  color: #243e5b;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 750;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__field input, .StudentGuidancePopup-module__LyXW4a__field select {
+  color: #183452;
+  width: 100%;
+  min-height: 43px;
+  font: inherit;
+  background: #fbfdff;
+  border: 1px solid #dce7f1;
+  border-radius: 9px;
+  outline: none;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.StudentGuidancePopup-module__LyXW4a__field input::placeholder {
+  color: #9aabbd;
+}
+
+.StudentGuidancePopup-module__LyXW4a__field input:focus, .StudentGuidancePopup-module__LyXW4a__field select:focus {
+  border-color: #3097ef;
+  box-shadow: 0 0 0 3px #3097ef21;
+}
+
+.StudentGuidancePopup-module__LyXW4a__consent {
+  color: #52677f;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 10px;
+  line-height: 1.5;
+  display: flex;
+}
+
+.StudentGuidancePopup-module__LyXW4a__consent input {
+  accent-color: #087cf0;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin: 1px 0 0;
+}
+
+.StudentGuidancePopup-module__LyXW4a__honeypot {
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+
+.StudentGuidancePopup-module__LyXW4a__error {
+  color: #b42318;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.StudentGuidancePopup-module__LyXW4a__submitButton {
+  color: #fff;
+  cursor: pointer;
+  min-height: 47px;
+  font: inherit;
+  background: linear-gradient(100deg, #087cf0, #075fc8);
+  border: 0;
+  border-radius: 9px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform .15s, box-shadow .15s;
+  display: flex;
+  box-shadow: 0 7px 16px #087cf038;
+}
+
+.StudentGuidancePopup-module__LyXW4a__submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px #087cf04d;
+}
+
+.StudentGuidancePopup-module__LyXW4a__submitButton:disabled {
+  cursor: wait;
+  opacity: .72;
+}
+
+.StudentGuidancePopup-module__LyXW4a__privacyNote {
+  color: #8797a8;
+  text-align: center;
+  margin: -6px 0 0;
+  font-size: 9px;
+}
+
+.StudentGuidancePopup-module__LyXW4a__success {
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 42px 8px 20px;
+  display: flex;
+}
+
+.StudentGuidancePopup-module__LyXW4a__successIcon {
+  color: #17884e;
+  background: #e8f8ef;
+  border-radius: 50%;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 27px;
+  font-weight: 800;
+  display: grid;
+}
+
+.StudentGuidancePopup-module__LyXW4a__success h3 {
+  color: #0b2545;
+  margin: 17px 0 6px;
+  font-size: 25px;
+  font-weight: 850;
+}
+
+.StudentGuidancePopup-module__LyXW4a__success p {
+  color: #60748b;
+  max-width: 300px;
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.StudentGuidancePopup-module__LyXW4a__success .StudentGuidancePopup-module__LyXW4a__submitButton {
+  width: min(230px, 100%);
+}
+
+.StudentGuidancePopup-module__LyXW4a__dialog :is(button, input, select):focus-visible, .StudentGuidancePopup-module__LyXW4a__contactButton:focus-visible {
+  outline-offset: 3px;
+  outline: 3px solid #39a0f5;
+}
+
+@keyframes StudentGuidancePopup-module__LyXW4a__fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes StudentGuidancePopup-module__LyXW4a__riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px)scale(.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .StudentGuidancePopup-module__LyXW4a__backdrop {
+    align-items: end;
+    padding: 12px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__dialog {
+    border-radius: 18px;
+    grid-template-columns: 1fr;
+    width: min(520px, 100%);
+    max-height: min(760px, 100dvh - 24px);
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__introPanel {
+    padding: 25px 23px 20px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__introPanel h2 {
+    max-width: 360px;
+    margin: 12px 0 7px;
+    font-size: 27px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__introPanel > p {
+    max-width: 440px;
+    font-size: 12px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 9px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__highlights li {
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__highlights li span {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__noPressure {
+    display: none;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__formPanel {
+    padding: 23px 23px 22px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__desktopClose {
+    display: none;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__mobileClose {
+    z-index: 2;
+    color: #fff;
+    background: #ffffff1f;
+    border-color: #ffffff47;
+    display: grid;
+    position: absolute;
+    top: 15px;
+    right: 16px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__formHeading {
+    margin-bottom: 15px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__formHeading h3 {
+    font-size: 22px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__form {
+    gap: 11px;
+  }
+}
+
+@media (max-width: 420px) {
+  .StudentGuidancePopup-module__LyXW4a__backdrop {
+    padding: 8px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__dialog {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__introPanel {
+    padding: 21px 18px 17px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__introPanel h2 {
+    max-width: 290px;
+    font-size: 24px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__highlights {
+    font-size: 8px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__highlights li {
+    gap: 4px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__formPanel {
+    padding: 19px 18px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__fieldRow {
+    gap: 8px;
+  }
+
+  .StudentGuidancePopup-module__LyXW4a__field input, .StudentGuidancePopup-module__LyXW4a__field select {
+    min-height: 41px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .StudentGuidancePopup-module__LyXW4a__contactButton, .StudentGuidancePopup-module__LyXW4a__backdrop, .StudentGuidancePopup-module__LyXW4a__dialog, .StudentGuidancePopup-module__LyXW4a__field input, .StudentGuidancePopup-module__LyXW4a__field select, .StudentGuidancePopup-module__LyXW4a__submitButton {
+    transition: none;
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=1fos_components_common_StudentGuidancePopup_StudentGuidancePopup_module_css_1igg3k2._.single.css.map*/

@@ -1,0 +1,106 @@
+/* [project]/src/components/home/StatisticsSection/StatisticsSection.module.css [app-client] (css) */
+.StatisticsSection-module__Ct9cRa__section {
+  background: #fff;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 12px 30px;
+}
+
+.StatisticsSection-module__Ct9cRa__statistics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+  display: grid;
+}
+
+.StatisticsSection-module__Ct9cRa__statistic {
+  color: #078ff0;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  min-width: 0;
+  padding: 8px 14px;
+  display: grid;
+}
+
+.StatisticsSection-module__Ct9cRa__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.StatisticsSection-module__Ct9cRa__copy {
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  display: grid;
+}
+
+.StatisticsSection-module__Ct9cRa__value {
+  color: #102746;
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  font-size: 23px;
+  font-weight: 850;
+  line-height: 1;
+  display: block;
+}
+
+.StatisticsSection-module__Ct9cRa__label {
+  color: #38516e;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+@media (max-width: 720px) {
+  .StatisticsSection-module__Ct9cRa__section {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__value {
+    font-size: 23px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__statistic {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 420px) {
+  .StatisticsSection-module__Ct9cRa__section {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__statistic {
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 3px 7px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__value {
+    font-size: 20px;
+  }
+
+  .StatisticsSection-module__Ct9cRa__label {
+    font-size: 10px;
+  }
+}
+
+/*# sourceMappingURL=src_components_home_StatisticsSection_StatisticsSection_module_css_1igg3k2._.single.css.map*/

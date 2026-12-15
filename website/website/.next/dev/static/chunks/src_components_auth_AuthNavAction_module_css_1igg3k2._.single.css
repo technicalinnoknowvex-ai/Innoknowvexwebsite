@@ -1,0 +1,56 @@
+/* [project]/src/components/auth/AuthNavAction.module.css [app-client] (css) */
+.AuthNavAction-module__TALQya__profileMenu {
+  position: relative;
+}
+
+.AuthNavAction-module__TALQya__menuPanel {
+  z-index: 60;
+  background: #fff;
+  border: 1px solid #dce7f0;
+  border-radius: 12px;
+  gap: 4px;
+  width: min(280px, 100vw - 24px);
+  padding: 8px;
+  display: grid;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  box-shadow: 0 14px 34px #1032502e;
+}
+
+.AuthNavAction-module__TALQya__accountDetails {
+  color: #18334f;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #e8eef4;
+  gap: 4px;
+  padding: 10px 11px 12px;
+  display: grid;
+}
+
+.AuthNavAction-module__TALQya__accountDetails strong {
+  font-size: 14px;
+}
+
+.AuthNavAction-module__TALQya__accountDetails span {
+  color: #718198;
+  font-size: 12px;
+}
+
+.AuthNavAction-module__TALQya__menuPanel a {
+  color: #29415c;
+  border-radius: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  display: flex;
+}
+
+.AuthNavAction-module__TALQya__menuPanel a:hover, .AuthNavAction-module__TALQya__menuPanel a:focus-visible {
+  color: #0876c3;
+  background: #edf7ff;
+}
+
+/*# sourceMappingURL=src_components_auth_AuthNavAction_module_css_1igg3k2._.single.css.map*/
