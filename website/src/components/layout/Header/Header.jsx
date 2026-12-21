@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import AuthNavAction from "../../auth/AuthNavAction";
 import christmasOffer from "../../../data/christmasOffer";
 import brandLogo from "../../../assets/images/hero/logo.png";
+import ChristmasCornerOrnaments from "./ChristmasCornerOrnaments";
 import styles from "./Header.module.css";
 
 function formatPrice(amount) {
@@ -165,6 +166,7 @@ export default function Header({ fixed = false, activeItem = "" }) {
           </button>
         </div>
       </div>
+      <ChristmasCornerOrnaments />
     </header>
   );
 }
