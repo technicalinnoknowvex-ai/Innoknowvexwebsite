@@ -4,7 +4,36 @@ import {
   followUpPrompts,
   isLikelySpeechEcho,
   prepareSpeechText,
+  readStoredConversationId,
+  storeConversationId,
 } from "../src/components/orvexa/orvexa-interactions.mjs";
+
+test("persists the active conversation id and clears it for a new chat", () => {
+  const memory = new Map();
+  const storage = {
+    getItem: (key) => (memory.has(key) ? memory.get(key) : null),
+    setItem: (key, value) => memory.set(key, String(value)),
+    removeItem: (key) => memory.delete(key),
+  };
+
+  assert.equal(readStoredConversationId(storage), null);
+  storeConversationId(storage, "conversation-123");
+  assert.equal(readStoredConversationId(storage), "conversation-123");
+  storeConversationId(storage, null);
+  assert.equal(readStoredConversationId(storage), null);
+});
+
+test("handles unavailable conversation storage without throwing", () => {
+  const brokenStorage = {
+    getItem: () => { throw new Error("blocked"); },
+    setItem: () => { throw new Error("blocked"); },
+    removeItem: () => { throw new Error("blocked"); },
+  };
+
+  assert.equal(readStoredConversationId(brokenStorage), null);
+  assert.doesNotThrow(() => storeConversationId(brokenStorage, "conversation-123"));
+  assert.doesNotThrow(() => storeConversationId(brokenStorage, null));
+});
 
 test("suggests career follow-ups for resume questions", () => {
   assert.match(followUpPrompts("Can you review my resume?")[0], /resume/i);

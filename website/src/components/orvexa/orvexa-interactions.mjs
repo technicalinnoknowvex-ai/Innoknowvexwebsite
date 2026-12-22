@@ -1,3 +1,28 @@
+export const ACTIVE_CONVERSATION_STORAGE_KEY = "innoknowvex_orvexa_active_conversation";
+
+export function readStoredConversationId(storage) {
+  if (!storage) return null;
+  try {
+    const value = storage.getItem(ACTIVE_CONVERSATION_STORAGE_KEY);
+    return typeof value === "string" && value.trim() ? value.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function storeConversationId(storage, conversationId) {
+  if (!storage) return;
+  try {
+    if (typeof conversationId === "string" && conversationId.trim()) {
+      storage.setItem(ACTIVE_CONVERSATION_STORAGE_KEY, conversationId.trim());
+    } else {
+      storage.removeItem(ACTIVE_CONVERSATION_STORAGE_KEY);
+    }
+  } catch {
+    // Storage can be unavailable in private browsing; the chat still works in memory.
+  }
+}
+
 export function followUpPrompts(question = "") {
   const normalized = String(question).toLowerCase();
   if (/resume|cv|linkedin|interview|career|job/.test(normalized)) {

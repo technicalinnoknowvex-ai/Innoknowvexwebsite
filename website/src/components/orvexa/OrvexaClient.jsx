@@ -14,6 +14,8 @@ import {
   followUpPrompts,
   isLikelySpeechEcho,
   prepareSpeechText,
+  readStoredConversationId,
+  storeConversationId,
 } from "./orvexa-interactions.mjs";
 
 const EMPTY_PROFILE = {
@@ -30,6 +32,32 @@ const EMPTY_PROFILE = {
   onboarding_completed: false,
 };
 const ORVEXA_RETURN_PATH = "/orvexa?openChat=1";
+
+function activeConversationStorage() {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+function clearStoredActiveConversation() {
+  storeConversationId(activeConversationStorage(), null);
+}
+
+const MARKDOWN_COMPONENTS = {
+  a: ({ node, ...props }) => {
+    void node;
+    const opensSeparately = /^(https?:\/\/|\/)/i.test(props.href || "");
+    return (
+      <a
+        {...props}
+        {...(opensSeparately ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      />
+    );
+  },
+};
 
 function profileToDraft(profile = EMPTY_PROFILE) {
   return {
@@ -134,6 +162,7 @@ export default function OrvexaPage({
   const [activeConversationId, setActiveConversationId] = useState(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isLoadingHistory, setIsLoadingHistory] = useState(false);
+  const [isRestoringConversation, setIsRestoringConversation] = useState(false);
   const [loadingConversationId, setLoadingConversationId] = useState(null);
   const [historyError, setHistoryError] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -176,6 +205,14 @@ export default function OrvexaPage({
   const voiceBargeInTimerRef = useRef(null);
   const voiceSpeechStartTimeRef = useRef(0);
   const mediaStreamRef = useRef(null);
+  const activeConversationIdRef = useRef(null);
+  const conversationTouchedRef = useRef(false);
+
+  const updateActiveConversationId = useCallback((conversationId) => {
+    const nextId = conversationId || null;
+    activeConversationIdRef.current = nextId;
+    setActiveConversationId(nextId);
+  }, []);
 
   const stopVoiceOutput = useCallback(() => {
     if (typeof window !== "undefined" && window.speechSynthesis) {
@@ -390,12 +427,13 @@ export default function OrvexaPage({
         setCurrentUser(loadedUser?.user || loadedUser || null);
         setProfile(nextProfile);
         setProfileDraft(profileToDraft(nextProfile));
-        setSkipProfileSetup(nextProfile.onboarding_completed);
+        setSkipProfileSetup(Boolean(nextProfile.onboarding_completed || activeConversationIdRef.current));
         setProfileStatus(nextProfile.onboarding_completed ? "complete" : "incomplete");
       } catch (error) {
         if (!isCurrent) return;
         if (error.status === 401) {
           authApi.clearAuthStorage();
+          clearStoredActiveConversation();
           setProfileStatus("signed-out");
           return;
         }
@@ -425,6 +463,7 @@ export default function OrvexaPage({
         if (!isCurrent) return;
         if (error.status === 401) {
           authApi.clearAuthStorage();
+          clearStoredActiveConversation();
           setProfileStatus("signed-out");
           setSkipProfileSetup(false);
           return;
@@ -439,6 +478,55 @@ export default function OrvexaPage({
       isCurrent = false;
     };
   }, [stage]);
+
+  useEffect(() => {
+    if (stage !== "chat") return undefined;
+    const accessToken = getAccessToken();
+    if (!accessToken || activeConversationIdRef.current || conversationTouchedRef.current) {
+      return undefined;
+    }
+    const storedConversationId = readStoredConversationId(activeConversationStorage());
+    if (!storedConversationId) return undefined;
+
+    let isCurrent = true;
+    const frameId = window.requestAnimationFrame(() => {
+      if (!isCurrent) return;
+      setIsRestoringConversation(true);
+      assistantApi.getAssistantConversationMessages(accessToken, storedConversationId)
+        .then((savedMessages) => {
+          if (!isCurrent || conversationTouchedRef.current) return;
+          activeConversationIdRef.current = storedConversationId;
+          setActiveConversationId(storedConversationId);
+          setMessages(savedMessages.map(({ id, role, content }) => ({
+            id,
+            role,
+            content,
+          })));
+          if (savedMessages.length) setSkipProfileSetup(true);
+        })
+        .catch((error) => {
+          if (!isCurrent) return;
+          if (error.status === 401) {
+            authApi.clearAuthStorage();
+            clearStoredActiveConversation();
+            setProfileStatus("signed-out");
+            setSkipProfileSetup(false);
+            return;
+          }
+          if (error.status === 403 || error.status === 404) {
+            clearStoredActiveConversation();
+          }
+        })
+        .finally(() => {
+          if (isCurrent) setIsRestoringConversation(false);
+        });
+    });
+
+    return () => {
+      isCurrent = false;
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [stage, assistantApi, authApi, getAccessToken]);
 
   const startRobotGreeting = useCallback(() => {
     const video = videoRef.current;
@@ -624,7 +712,9 @@ export default function OrvexaPage({
   const startNewConversation = () => {
     if (isSending || loadingConversationId) return;
     endVoiceSession();
-    setActiveConversationId(null);
+    conversationTouchedRef.current = true;
+    updateActiveConversationId(null);
+    clearStoredActiveConversation();
     setMessages([]);
     setDraft("");
     setNotice("");
@@ -646,6 +736,7 @@ export default function OrvexaPage({
       return;
     }
 
+    conversationTouchedRef.current = true;
     setLoadingConversationId(conversation.id);
     setHistoryError("");
     setNotice("");
@@ -654,7 +745,8 @@ export default function OrvexaPage({
         accessToken,
         conversation.id,
       );
-      setActiveConversationId(conversation.id);
+      updateActiveConversationId(conversation.id);
+      storeConversationId(activeConversationStorage(), conversation.id);
       setMessages(savedMessages.map(({ id, role, content }) => ({
         id,
         role,
@@ -665,6 +757,7 @@ export default function OrvexaPage({
     } catch (error) {
       if (error.status === 401) {
         authApi.clearAuthStorage();
+        clearStoredActiveConversation();
         setProfileStatus("signed-out");
         setSkipProfileSetup(false);
       } else {
@@ -687,6 +780,7 @@ export default function OrvexaPage({
       return;
     }
 
+    conversationTouchedRef.current = true;
     setDraft("");
     stopVoiceOutput();
     setNotice("");
@@ -697,10 +791,11 @@ export default function OrvexaPage({
       const result = await assistantApi.sendAssistantMessage(
         accessToken,
         message,
-        activeConversationId,
+        activeConversationIdRef.current || activeConversationId,
         { voiceMode: speakReply },
       );
-      setActiveConversationId(result.conversationId);
+      updateActiveConversationId(result.conversationId);
+      storeConversationId(activeConversationStorage(), result.conversationId);
       if (!result.conversationId) {
         setNotice(
           "Your reply was received, but saved chat history is unavailable until the latest backend is deployed.",
@@ -732,6 +827,7 @@ export default function OrvexaPage({
       if (speakReply && voiceModeActiveRef.current) setVoiceSessionStatus("error");
       if (error.status === 401) {
         authApi.clearAuthStorage();
+        clearStoredActiveConversation();
         setProfileStatus("signed-out");
         setSkipProfileSetup(false);
       }
@@ -973,6 +1069,7 @@ export default function OrvexaPage({
     } catch (error) {
       if (error.status === 401) {
         authApi.clearAuthStorage();
+        clearStoredActiveConversation();
         setProfileStatus("signed-out");
       } else {
         setProfileError("We couldn’t save your learner profile. Please check your answers and try again.");
@@ -1298,11 +1395,13 @@ export default function OrvexaPage({
                     ref={conversationRef}
                     className={`${styles.conversation} ${(["incomplete", "complete", "signed-out", "error"].includes(profileStatus) && !skipProfileSetup) ? styles.conversationForm : ""} ${messages.length ? styles.conversationChat : ""}`}
                   >
-                    {profileStatus === "loading" && (
-                      <div className={styles.profileMessage} role="status">Loading your learner profile…</div>
+                    {((profileStatus === "loading" && messages.length === 0) || isRestoringConversation) && (
+                      <div className={styles.profileMessage} role="status">
+                        {isRestoringConversation ? "Loading your chat…" : "Loading your learner profile…"}
+                      </div>
                     )}
 
-                    {profileStatus === "signed-out" && !skipProfileSetup && (
+                    {!isRestoringConversation && profileStatus === "signed-out" && !skipProfileSetup && (
                       <div className={styles.profileMessage}>
                         <p className={styles.eyebrow}>PERSONAL GUIDANCE STARTS WITH YOU</p>
                         <h3>Sign in to start<br /><span>your ORVEXA journey.</span></h3>
@@ -1314,7 +1413,7 @@ export default function OrvexaPage({
                       </div>
                     )}
 
-                    {profileStatus === "error" && !skipProfileSetup && (
+                    {!isRestoringConversation && profileStatus === "error" && !skipProfileSetup && (
                       <div className={styles.profileMessage}>
                         <p className={styles.eyebrow}>LEARNER PROFILE</p>
                         <h3>We couldn’t load<br /><span>your saved profile.</span></h3>
@@ -1331,7 +1430,7 @@ export default function OrvexaPage({
                       </div>
                     )}
 
-                    {(profileStatus === "incomplete" || isEditingProfile) && !skipProfileSetup && (
+                    {!isRestoringConversation && (profileStatus === "incomplete" || isEditingProfile) && !skipProfileSetup && (
                       <section className={styles.onboarding} aria-labelledby="onboarding-title">
                         <p className={styles.eyebrow}>YOUR AMBITION. OUR STARTING POINT.</p>
                         <h3 id="onboarding-title">{profileStep < 4 ? "Let’s get to know you." : "Review your answers."}</h3>
@@ -1483,7 +1582,7 @@ export default function OrvexaPage({
                       </section>
                     )}
 
-                    {profileStatus === "complete" && !isEditingProfile && !skipProfileSetup && (
+                    {!isRestoringConversation && profileStatus === "complete" && !isEditingProfile && !skipProfileSetup && (
                       <section className={styles.onboarding} aria-labelledby="saved-profile-title">
                         <span className={styles.welcomeIcon} data-orvexa-art="true"><span className={styles.orbitMotion}><OrbitMark className={styles.welcomeOrbit} /></span></span>
                         <p className={styles.eyebrow}>YOUR AMBITION. OUR STARTING POINT.</p>
@@ -1516,7 +1615,12 @@ export default function OrvexaPage({
                                   <span>ORVEXA</span>
                                 </div>
                                 <div className={styles.markdownMessage}>
-                                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
+                                  <ReactMarkdown
+                                    remarkPlugins={[remarkGfm]}
+                                    components={MARKDOWN_COMPONENTS}
+                                  >
+                                    {message.content}
+                                  </ReactMarkdown>
                                 </div>
                                 <button
                                   type="button"
@@ -1560,7 +1664,7 @@ export default function OrvexaPage({
                       </div>
                     )}
 
-                    {skipProfileSetup && messages.length === 0 && (
+                    {!isRestoringConversation && skipProfileSetup && messages.length === 0 && (
                       <div className={styles.profileMessage}>
                         <span className={styles.welcomeIcon} data-orvexa-art="true"><span className={styles.orbitMotion}><OrbitMark className={styles.welcomeOrbit} /></span></span>
                         <p className={styles.eyebrow}>YOUR AMBITION. OUR STARTING POINT.</p>
@@ -1575,7 +1679,7 @@ export default function OrvexaPage({
                       </div>
                     )}
                   </div>
-                  {skipProfileSetup && profileStatus !== "signed-out" && profileStatus !== "loading" && profileStatus !== "error" && (
+                  {!isRestoringConversation && skipProfileSetup && profileStatus !== "signed-out" && profileStatus !== "loading" && profileStatus !== "error" && (
                     <div className={styles.composerArea}>
                       {profileStatus === "incomplete" && (
                         <div className={styles.profileNotice} role="status">
