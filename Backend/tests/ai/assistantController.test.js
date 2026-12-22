@@ -1264,3 +1264,18 @@ test("instructs Groq to open normal conversations warmly and friendly", async ()
   assert.match(dependencies.getPrompt(), /friendly conversational opening/i);
   assert.match(dependencies.getProviderMessages()[0].content, /friendly conversational greeting or welcoming line/i);
 });
+
+test("instructs Groq to vary friendly address terms like friend and bro", async () => {
+  const dependencies = createDependencies();
+
+  await dependencies.chat({
+    body: { message: "Hi, can you suggest a course for me?" },
+    user: { id: "learner-id" },
+    accessToken: "learner-token",
+  }, createResponse());
+
+  const prompt = dependencies.getPrompt();
+  assert.match(prompt, /use their name when known/i);
+  assert.match(prompt, /do not repeat it in every message/i);
+  assert.match(prompt, /'friend' or 'bro'/i);
+});
