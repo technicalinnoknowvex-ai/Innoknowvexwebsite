@@ -4,6 +4,7 @@ import OrvexaClient from "./OrvexaClient";
 import Header from "../layout/Header/Header";
 import {
   clearAuthStorage,
+  getCurrentUser,
   getStudentPortfolio,
   updateStudentPortfolio,
 } from "../../lib/auth-api";
@@ -11,6 +12,7 @@ import * as assistantApi from "../../lib/assistant-api";
 
 const authApi = {
   clearAuthStorage,
+  getCurrentUser,
   getStudentPortfolio,
   updateStudentPortfolio,
 };

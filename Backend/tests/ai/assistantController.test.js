@@ -1217,3 +1217,50 @@ test("continues chat successfully when conversation history storage is unavailab
   assert.ok(response.body.data.reply);
   assert.equal(response.body.data.conversationId, null);
 });
+
+test("formats pricing replies with course titles, percentage discounts, savings, and friendly tone", async () => {
+  const dependencies = createDependencies({
+    courses: [{ title: "Digital Marketing", slug: "digital-marketing" }],
+    pricingRows: [{
+      course_name: "digital-marketing",
+      self_actual_price: 9999,
+      self_current_price: 5999,
+      mentor_actual_price: 13999,
+      mentor_current_price: 8999,
+      professional_actual_price: 19999,
+      professional_current_price: 11999,
+      currency: "INR",
+    }],
+    fetchImpl: async () => { throw new Error("Groq should not be called for a price lookup."); },
+  });
+  const response = createResponse();
+
+  await dependencies.chat({
+    body: { message: "What are the digital marketing prices?" },
+    user: { id: "learner-id" },
+    accessToken: "learner-token",
+  }, response);
+
+  const reply = response.body.data.reply;
+  assert.match(reply, /I'd be happy to help with that!/);
+  assert.match(reply, /\*\*Digital Marketing\*\*/);
+  assert.doesNotMatch(reply, /digital-marketing/);
+  assert.doesNotMatch(reply, /\b(?:Current:|Actual:)\b/);
+  assert.match(reply, /\*\*Self-learning\*\*: Actual price ₹9,999\.00, discounted price \*\*₹5,999\.00\*\* — \*\*40% OFF\*\* \(you save ₹4,000\.00\)/);
+  assert.match(reply, /\*\*Mentor-paced\*\*: Actual price ₹13,999\.00, discounted price \*\*₹8,999\.00\*\* — \*\*36% OFF\*\* \(you save ₹5,000\.00\)/);
+  assert.match(reply, /\*\*Professional\*\*: Actual price ₹19,999\.00, discounted price \*\*₹11,999\.00\*\* — \*\*40% OFF\*\* \(you save ₹8,000\.00\)/);
+  assert.doesNotMatch(reply, /Original:|~~/);
+});
+
+test("instructs Groq to open normal conversations warmly and friendly", async () => {
+  const dependencies = createDependencies();
+
+  await dependencies.chat({
+    body: { message: "Hi, how can I build a career in AI?" },
+    user: { id: "learner-id" },
+    accessToken: "learner-token",
+  }, createResponse());
+
+  assert.match(dependencies.getPrompt(), /friendly conversational opening/i);
+  assert.match(dependencies.getProviderMessages()[0].content, /friendly conversational greeting or welcoming line/i);
+});

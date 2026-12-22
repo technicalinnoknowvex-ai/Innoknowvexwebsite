@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/src/components/common/DroneAnnouncement/DroneAnnouncement.module.css"],"sourcesContent":[".overlay {\r\n  position: fixed;\r\n  z-index: 1000;\r\n  inset: 0;\r\n  overflow: hidden;\r\n  pointer-events: none;\r\n  contain: paint;\r\n  visibility: hidden;\r\n}\r\n\r\n.visible {\r\n  visibility: visible;\r\n}\r\n\r\n.flight {\r\n  position: absolute;\r\n  top: clamp(180px, 42vh, 420px);\r\n  left: 0;\r\n  width: min(56vw, 880px, 88.88vh);\r\n  aspect-ratio: 16 / 9;\r\n  transform: translate3d(-110%, -50%, 0);\r\n  will-change: transform;\r\n  filter: drop-shadow(0 10px 12px rgb(15 23 42 / 18%));\r\n}\r\n\r\n.source {\r\n  position: absolute;\r\n  width: 1px;\r\n  height: 1px;\r\n  opacity: 0;\r\n  pointer-events: none;\r\n}\r\n\r\n.canvas {\r\n  display: block;\r\n  width: 100%;\r\n  height: 100%;\r\n  object-fit: contain;\r\n  pointer-events: none;\r\n}\r\n\r\n@media (max-width: 700px) {\r\n  .flight {\r\n    top: 36vh;\r\n    width: min(78vw, 67.55vh);\r\n  }\r\n}\r\n"],"names":[],"mappings":"AAAA;;;;;;;;;;AAUA;;;;AAIA;;;;;;;;;;;AAWA;;;;;;;;AAQA;;;;;;;;AAQA;EACE"}}]
+}
